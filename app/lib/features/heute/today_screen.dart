@@ -12,6 +12,7 @@ import '../../widgets/record_button.dart';
 import '../../widgets/reveal.dart';
 import '../../widgets/step_card.dart';
 import '../bewegung/movement_card.dart';
+import '../erkenntnisse/insight_card.dart';
 import '../zitate/quote_card.dart';
 import 'day_timeline.dart';
 import 'quick_note_sheet.dart';
@@ -29,7 +30,7 @@ const Key quickTextKey = Key('quick-text');
 /// Startbildschirm: große Aufnahmetaste und die kleinere Aktion "Schreiben",
 /// darunter die kleinen Aktionen "Sprachnotiz" und "Kurznotiz" (D22), die
 /// Karte der Spracherkennung, solange das Modell lädt oder fehlt (W5), das
-/// Zitat zum Tag (D20), "Dein Schritt für heute", die fällige Bewegungspause
+/// Zitat zum Tag (D20), die Erkenntnis des Tages aus den Büchern (D27), "Dein Schritt für heute", die fällige Bewegungspause
 /// "Zeit für Bewegung" (D24), der Tag als Zeitleiste
 /// "Dein Tag" aus den Stücken des heutigen Eintrags (D22) und die Rückblicke
 /// "Vor einem Jahr" und "Vor einem Monat". Wege, Lesebuch, Zitatenschatz,
@@ -154,11 +155,13 @@ class TodayScreen extends ConsumerWidget {
             // Modell lädt oder fehlt (W5); bereit: nichts.
             const Reveal(index: 3, child: SttStatusCard()),
             const Reveal(index: 4, child: QuoteCard()),
-            const Reveal(index: 5, child: StepCard()),
+            // Erkenntnis des Tages aus den Büchern (D27).
+            const Reveal(index: 5, child: InsightCard()),
+            const Reveal(index: 6, child: StepCard()),
             // Fällige Bewegungspause (D24); fehlt ohne Pause.
-            const Reveal(index: 6, child: MovementCard()),
+            const Reveal(index: 7, child: MovementCard()),
             Reveal(
-              index: 7,
+              index: 8,
               child: switch (today) {
                 // Ohne Stücke (kein Eintrag oder nur interne Notizen wie
                 // das Häkchen am Schritt) bleibt die leise Zeile.
@@ -196,7 +199,7 @@ class TodayScreen extends ConsumerWidget {
             ),
             for (final (i, lookback) in lookbacks.indexed)
               Reveal(
-                index: 8 + i,
+                index: 9 + i,
                 child: Padding(
                   padding: const EdgeInsets.only(top: 24),
                   child: Column(

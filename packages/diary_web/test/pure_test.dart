@@ -111,6 +111,35 @@ void main() {
       expect(lines[lines.length - 2], 'END:VCALENDAR');
       expect(IcsReminder.movementFileName, endsWith('.ics'));
       expect(() => IcsReminder.buildMany([]), throwsArgumentError);
+
+      // Einmalige Termine (D27): fester Tag, keine Regel, eigener Titel.
+      final dated = IcsReminder.buildMany(
+        [
+          IcsEvent(
+            hour: 7,
+            minute: 30,
+            title: 'Erster Gedanke',
+            description: 'Aus einem Buch',
+            date: DateTime(2026, 11, 15),
+          ),
+          IcsEvent(
+            hour: 7,
+            minute: 30,
+            title: 'Zweiter Gedanke',
+            date: DateTime(2026, 11, 16),
+          ),
+        ],
+        start: DateTime(2026, 1, 1),
+        stamp: DateTime.utc(2026, 11, 15, 8),
+        uidPrefix: 'x',
+      );
+      expect(dated, isNot(contains('RRULE')));
+      expect(dated, contains('DTSTART:20261115T073000'));
+      expect(dated, contains('DTSTART:20261116T073000'));
+      expect(dated, contains('SUMMARY:Erster Gedanke'));
+      expect(dated, contains('SUMMARY:Zweiter Gedanke'));
+      expect('BEGIN:VEVENT'.allMatches(dated).length, 2);
+      expect('BEGIN:VALARM'.allMatches(dated).length, 2);
     });
 
     test('Uhrzeit mit führender Null', () {

@@ -293,6 +293,12 @@ void main() {
       );
       await tester.pumpWidget(screen(const MoreScreen(), recent));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(moreBackupRowKey),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       expect(find.byKey(backupReminderCardKey), findsNothing);
       expect(find.textContaining('Letztes Backup: '), findsOneWidget);
       expect(find.textContaining('älter als eine Woche'), findsNothing);

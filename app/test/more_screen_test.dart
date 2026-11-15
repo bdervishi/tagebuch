@@ -18,16 +18,20 @@ import 'test_app.dart';
 /// Rollt die Liste von "Mehr", bis [finder] sichtbar ist (seit der Zeile
 /// "Projekte" liegt die Backup-Zeile im Testfenster unter dem Rand).
 Future<void> _scrollMoreTo(WidgetTester tester, Finder finder) async {
-  await tester.scrollUntilVisible(
-    finder,
-    200,
-    scrollable: find
-        .descendant(
-          of: find.byType(MoreScreen),
-          matching: find.byType(Scrollable),
-        )
-        .first,
-  );
+  final scrollable = find
+      .descendant(
+        of: find.byType(MoreScreen),
+        matching: find.byType(Scrollable),
+      )
+      .first;
+  // Erst nach unten suchen, sonst nach oben (die Liste baut nur den
+  // sichtbaren Teil, eine weiter oben liegende Zeile ist nicht gebaut).
+  try {
+    await tester.scrollUntilVisible(finder, 200, scrollable: scrollable);
+  } on StateError {
+    await tester.scrollUntilVisible(finder, -200, scrollable: scrollable);
+  }
+  await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
 }
 
@@ -124,9 +128,11 @@ void main() {
     )!;
     expect(find.text('Zitate'), findsOneWidget);
     expect(find.text('„${quote.de}“ · ${quote.author}'), findsOneWidget);
+    await _scrollMoreTo(tester, find.byKey(moreWeekRowKey));
     expect(find.text('Woche'), findsOneWidget);
     expect(find.text('Die letzten sieben Tage im Rückblick'), findsOneWidget);
 
+    await _scrollMoreTo(tester, find.byKey(moreGoalsRowKey));
     await tester.tap(find.byKey(moreGoalsRowKey));
     await tester.pumpAndSettle();
     expect(find.byType(GoalsScreen), findsOneWidget);
@@ -134,16 +140,19 @@ void main() {
     await _back(tester);
     expect(find.byType(MoreScreen), findsOneWidget);
 
+    await _scrollMoreTo(tester, find.byKey(moreBooksRowKey));
     await tester.tap(find.byKey(moreBooksRowKey));
     await tester.pumpAndSettle();
     expect(find.byType(BooksScreen), findsOneWidget);
     await _back(tester);
 
+    await _scrollMoreTo(tester, find.byKey(moreQuotesRowKey));
     await tester.tap(find.byKey(moreQuotesRowKey));
     await tester.pumpAndSettle();
     expect(find.byType(QuotesScreen), findsOneWidget);
     await _back(tester);
 
+    await _scrollMoreTo(tester, find.byKey(moreWeekRowKey));
     await tester.tap(find.byKey(moreWeekRowKey));
     await tester.pumpAndSettle();
     expect(find.byType(WeekReviewScreen), findsOneWidget);
@@ -187,6 +196,7 @@ void main() {
       find.text('Quote collection, themes and your own quotes'),
       findsOneWidget,
     );
+    await _scrollMoreTo(tester, find.byKey(moreWeekRowKey));
     expect(find.text('Week'), findsOneWidget);
     await _scrollMoreTo(tester, find.byKey(moreBackupRowKey));
     expect(find.text('Backup and device transfer'), findsOneWidget);

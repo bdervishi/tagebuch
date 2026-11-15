@@ -428,3 +428,10 @@ Umgesetzt in der PWA und in den Kernpaketen; Entscheidung und Begründung in `en
 - Im Tagebuch: Der Eintrag zeigt Projektnotizen als Notizkarten mit Etikett "Projektname · Gemacht" (bearbeiten und löschen wie jede Notiz), "Dein Tag" zeigt sie als Stücke des Tages, der Wochenrückblick hat den Abschnitt "Projekte diese Woche", die Suche findet den Text wie bei allen Notizen. Zeile "Projekte" auf "Mehr": "2 Projekte · zuletzt 28. Okt.: App".
 
 **Bewusst nicht gebaut.** Kein Fortschritt, keine Etappen (dafür gibt es Wege, D19), keine Frist, keine Zeiterfassung, keine Statistik "Tage am Projekt", keine Erinnerung an "lange nichts festgehalten", keine Sprachnotiz je Projekt (die Sprachnotiz des Tages bleibt der Weg zum Sprechen; eine Zuordnung zum Projekt ist ein möglicher späterer Chip).
+
+## Umsetzungsstand: Erkenntnisse aus Büchern (D27, 15. 11. 2026)
+
+Umgesetzt in der PWA; Entscheidung und Begründung in `entscheidungen.md`, D27. Zwölf Bücher aus einem Video des Inhabers, in drei Regalen (Alltag, Millionär, Milliardär), je acht bis zwölf eigene Zusammenfassungen zentraler Gedanken (keine wörtlichen Zitate). Jeden Tag eine davon auf "Heute" als Karte unter dem Zitat, das Milliardär-Regal am häufigsten; Bildschirm "Erkenntnisse" unter "Mehr" mit allen Regalen und Büchern. "Täglich erinnern" erzeugt eine Kalenderdatei mit einem Termin je Tag für ein Jahr (Titel = Erkenntnis, Alarm zur gewählten Uhrzeit), weil die Web-App selbst keine Benachrichtigung senden kann; die Datei enthält nur Sätze der Sammlung. Abschaltbar in den Einstellungen unter Rückblick. Texte in `app_de.arb`/`app_en.arb`, Regeln für die Sammlung in `app/assets/insights/README.md`.
+
+**Bewusst nicht gebaut.** Keine wörtlichen Zitate, keine Markierungen oder Themenfilter, keine Verknüpfung mit dem Lesebuch, keine Zählung, kein Finanzrat.
+

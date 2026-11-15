@@ -13,6 +13,7 @@ class IcsEvent {
     required this.title,
     this.description,
     this.byDay,
+    this.date,
   });
 
   final int hour;
@@ -20,6 +21,10 @@ class IcsEvent {
   final String title;
   final String? description;
   final Set<int>? byDay;
+
+  /// Tag eines einmaligen Termins ohne Wiederholung (D27: die Erkenntnis
+  /// eines Tages); `null` für wiederholte Termine.
+  final DateTime? date;
 }
 
 /// Kalenderdatei für die tägliche Erinnerung (D16, Punkt 6) und für die
@@ -74,7 +79,8 @@ abstract final class IcsReminder {
   /// Erzeugt eine ICS-Datei mit einem VEVENT je Termin in [events]: täglich
   /// oder, mit `byDay`, wöchentlich an den genannten Wochentagen
   /// (`RRULE:FREQ=WEEKLY;BYDAY=MO,TU,…`); der erste Termin liegt dann auf dem
-  /// nächsten passenden Tag ab [start]. Jeder Termin dauert 15 Minuten und
+  /// nächsten passenden Tag ab [start]. Mit `date` ein einmaliger Termin an
+  /// diesem Tag ohne Regel. Jeder Termin dauert 15 Minuten und
   /// zeigt zu Beginn einen Alarm. [uidPrefix] (Tests) ersetzt den erzeugten
   /// Kennungsstamm; bei mehreren Terminen wird der Index angehängt.
   static String buildMany(
@@ -110,7 +116,7 @@ abstract final class IcsReminder {
         'DTSTAMP:${_utc(now)}',
         'DTSTART:${_local(begin)}',
         'DURATION:PT15M',
-        rrule(e.byDay),
+        if (e.date == null) rrule(e.byDay),
         'SUMMARY:${escape(e.title)}',
         if (e.description != null) 'DESCRIPTION:${escape(e.description!)}',
         'TRANSP:TRANSPARENT',
@@ -138,6 +144,10 @@ abstract final class IcsReminder {
   }
 
   static DateTime _firstOccurrence(DateTime start, IcsEvent e) {
+    final date = e.date;
+    if (date != null) {
+      return DateTime(date.year, date.month, date.day, e.hour, e.minute);
+    }
     var day = DateTime(start.year, start.month, start.day);
     final byDay = e.byDay;
     if (byDay != null && byDay.isNotEmpty) {

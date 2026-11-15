@@ -117,7 +117,19 @@ void main() {
         expect(find.textContaining('1 Projekt · zuletzt'), findsOneWidget);
         expect(find.textContaining('Tagebuch-App'), findsOneWidget);
 
-        // Wochenrückblick: "Projekte diese Woche".
+        // Wochenrückblick: "Projekte diese Woche" (die Zeile liegt im
+        // Testfenster unter dem Rand).
+        await tester.scrollUntilVisible(
+          find.byKey(moreWeekRowKey),
+          200,
+          scrollable: find
+              .descendant(
+                of: find.byType(MoreScreen),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(moreWeekRowKey));
         await tester.pumpAndSettle();
         expect(find.byType(WeekReviewScreen), findsOneWidget);

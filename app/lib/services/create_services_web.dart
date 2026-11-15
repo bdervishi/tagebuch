@@ -172,6 +172,7 @@ class WebPlatformFeatures implements PlatformFeatures {
             title: e.title,
             description: e.description,
             byDay: e.weekdays,
+            date: e.date,
           ),
       ]),
       mimeType: IcsReminder.mimeType,

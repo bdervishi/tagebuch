@@ -7,6 +7,7 @@ import '../features/daten/backup_screen.dart';
 import '../features/daten/restore_screen.dart';
 import '../features/daten/transfer_screen.dart';
 import '../features/eintrag/entry_screen.dart';
+import '../features/erkenntnisse/insights_screen.dart';
 import '../features/lesebuch/book_detail_screen.dart';
 import '../features/lesebuch/books_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -67,6 +68,9 @@ abstract final class AppRoutes {
 
   /// Zitatenschatz (D20).
   static const String quotes = '/quotes';
+
+  /// Erkenntnisse aus Büchern (D27).
+  static const String insights = '/insights';
 
   /// Projekte (D26); Details mit Projekt-ID als [String].
   static const String projects = '/projects';
@@ -148,6 +152,11 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const ProjectsScreen(),
+        );
+      case insights:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const InsightsScreen(),
         );
       case project:
         final id = settings.arguments;
@@ -255,6 +264,10 @@ abstract final class AppRoutes {
   /// Öffnet die Details eines Wegs.
   static Future<void> openGoal(BuildContext context, String goalId) =>
       Navigator.of(context).pushNamed(goal, arguments: goalId);
+
+  /// Öffnet die Erkenntnisse aus Büchern (D27).
+  static Future<void> openInsights(BuildContext context) =>
+      Navigator.of(context).pushNamed(insights);
 
   /// Öffnet den Bildschirm "Projekte" (D26).
   static Future<void> openProjects(BuildContext context) =>

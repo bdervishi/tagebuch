@@ -13,6 +13,7 @@ import '../../widgets/surface_card.dart';
 import '../bewegung/movement_providers.dart';
 import '../bewegung/movement_texts.dart';
 import '../daten/transfer_support.dart';
+import '../erkenntnisse/insight_providers.dart';
 import '../zitate/quote_providers.dart';
 
 /// Widget-Keys der Zeilen (für Tests).
@@ -21,6 +22,7 @@ const Key moreProjectsRowKey = Key('more-projects');
 const Key moreBooksRowKey = Key('more-books');
 const Key moreMovementRowKey = Key('more-movement');
 const Key moreQuotesRowKey = Key('more-quotes');
+const Key moreInsightsRowKey = Key('more-insights');
 const Key moreWeekRowKey = Key('more-week');
 const Key moreBackupRowKey = Key('more-backup');
 
@@ -95,6 +97,16 @@ class MoreScreen extends ConsumerWidget {
             Reveal(
               index: 5,
               child: _MoreRow(
+                key: moreInsightsRowKey,
+                icon: Icons.auto_stories_outlined,
+                title: l10n.insightsTitle,
+                state: _insightState(context, ref, l10n),
+                onTap: () => AppRoutes.openInsights(context),
+              ),
+            ),
+            Reveal(
+              index: 6,
+              child: _MoreRow(
                 key: moreWeekRowKey,
                 icon: Icons.view_week_outlined,
                 title: l10n.weekButton,
@@ -103,7 +115,7 @@ class MoreScreen extends ConsumerWidget {
               ),
             ),
             Reveal(
-              index: 6,
+              index: 7,
               child: _MoreRow(
                 key: moreBackupRowKey,
                 icon: Icons.save_alt,
@@ -113,7 +125,7 @@ class MoreScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 8),
-            const Reveal(index: 7, child: BackupReminderCard()),
+            const Reveal(index: 8, child: BackupReminderCard()),
           ],
         ),
       ),
@@ -223,6 +235,23 @@ class MoreScreen extends ConsumerWidget {
     if (quote == null) return l10n.moreQuotesEmpty;
     final lang = Localizations.localeOf(context).languageCode;
     return '„${quote.text(lang)}“ · ${quote.author}';
+  }
+
+  /// Die Erkenntnis von heute in einer Zeile mit Buch; ausgeschaltet oder
+  /// ohne Sammlung eine Beschreibung.
+  String _insightState(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) {
+    final now =
+        ref.watch(appServicesProvider).value?.clock.now() ?? DateTime.now();
+    final daily = ref.watch(
+      insightForProvider(DateTime(now.year, now.month, now.day)),
+    );
+    if (daily == null) return l10n.moreInsightsEmpty;
+    final lang = Localizations.localeOf(context).languageCode;
+    return '${daily.insight.text(lang)} · ${daily.book.title}';
   }
 
   /// "Letztes Backup: Datum", mit Hinweis ab sieben Tagen, oder "noch keins".

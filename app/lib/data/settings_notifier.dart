@@ -48,6 +48,7 @@ class AppSettings {
     this.transcriptionEnabled = true,
     this.guidedReview = true,
     this.quotesEnabled = true,
+    this.insightsEnabled = true,
     this.quoteThemes = const {},
     this.quoteFavorites = const {},
     this.ownQuotes = const [],
@@ -83,6 +84,9 @@ class AppSettings {
   /// Zitate (Kommaliste von IDs) und eigene Zitate (JSON-Liste); alles liegt
   /// wie jede Einstellung verschlüsselt im Store und im Backup.
   static const keyQuotesEnabled = 'quotesEnabled';
+
+  /// Erkenntnis des Tages aus den Büchern (D27), Standard an.
+  static const keyInsightsEnabled = 'insightsEnabled';
   static const keyQuoteThemes = 'quoteThemes';
   static const keyQuoteFavorites = 'quoteFavorites';
   static const keyOwnQuotes = 'ownQuotes';
@@ -150,6 +154,9 @@ class AppSettings {
 
   /// Zitat zum Tag auf "Heute" (Standard an).
   final bool quotesEnabled;
+
+  /// Erkenntnis des Tages auf "Heute" (D27).
+  final bool insightsEnabled;
 
   /// Gewählte Themen; leer = alle.
   final Set<String> quoteThemes;
@@ -222,6 +229,7 @@ class AppSettings {
       transcriptionEnabled: await repo.get(keyTranscription) != 'false',
       guidedReview: await repo.get(keyGuidedReview) != 'false',
       quotesEnabled: await repo.get(keyQuotesEnabled) != 'false',
+      insightsEnabled: await repo.get(keyInsightsEnabled) != 'false',
       quoteThemes: _splitList(await repo.get(keyQuoteThemes)),
       quoteFavorites: _splitList(await repo.get(keyQuoteFavorites)),
       ownQuotes: _decodeQuotes(await repo.get(keyOwnQuotes)),
@@ -293,6 +301,7 @@ class AppSettings {
     bool? transcriptionEnabled,
     bool? guidedReview,
     bool? quotesEnabled,
+    bool? insightsEnabled,
     Set<String>? quoteThemes,
     Set<String>? quoteFavorites,
     List<Quote>? ownQuotes,
@@ -321,6 +330,7 @@ class AppSettings {
       transcriptionEnabled: transcriptionEnabled ?? this.transcriptionEnabled,
       guidedReview: guidedReview ?? this.guidedReview,
       quotesEnabled: quotesEnabled ?? this.quotesEnabled,
+      insightsEnabled: insightsEnabled ?? this.insightsEnabled,
       quoteThemes: quoteThemes ?? this.quoteThemes,
       quoteFavorites: quoteFavorites ?? this.quoteFavorites,
       ownQuotes: ownQuotes ?? this.ownQuotes,
@@ -409,6 +419,11 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
   Future<void> setGuidedReview(bool value) => _update(
     _current.copyWith(guidedReview: value),
     (repo) => repo.set(AppSettings.keyGuidedReview, '$value'),
+  );
+
+  Future<void> setInsightsEnabled(bool value) => _update(
+    _current.copyWith(insightsEnabled: value),
+    (repo) => repo.set(AppSettings.keyInsightsEnabled, '$value'),
   );
 
   Future<void> setQuotesEnabled(bool value) => _update(

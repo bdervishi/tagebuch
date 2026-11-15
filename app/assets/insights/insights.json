@@ -1,0 +1,808 @@
+{
+ "version": 1,
+ "license": "Eigene, freie Zusammenfassungen zentraler Gedanken der genannten Bücher (CC0 für die Formulierungen hier); keine wörtlichen Zitate, keine Übersetzungen geschützter Texte. Die Bücher selbst sind urheberrechtlich geschützt; die Nennung von Titel und Autor ist Quellenangabe.",
+ "tiers": [
+  {
+   "key": "normal",
+   "de": "Regal: Alltag",
+   "en": "Shelf: everyday",
+   "weight": 1
+  },
+  {
+   "key": "millionaire",
+   "de": "Regal: Millionär",
+   "en": "Shelf: millionaire",
+   "weight": 2
+  },
+  {
+   "key": "billionaire",
+   "de": "Regal: Milliardär",
+   "en": "Shelf: billionaire",
+   "weight": 3
+  }
+ ],
+ "books": [
+  {
+   "id": "rich_dad",
+   "title": "Rich Dad Poor Dad",
+   "author": "Robert T. Kiyosaki",
+   "year": 1997,
+   "tier": "normal"
+  },
+  {
+   "id": "think_grow_rich",
+   "title": "Think and Grow Rich",
+   "author": "Napoleon Hill",
+   "year": 1937,
+   "tier": "normal"
+  },
+  {
+   "id": "four_hour",
+   "title": "The 4-Hour Workweek",
+   "author": "Timothy Ferriss",
+   "year": 2007,
+   "tier": "normal"
+  },
+  {
+   "id": "deep_work",
+   "title": "Deep Work",
+   "author": "Cal Newport",
+   "year": 2016,
+   "tier": "millionaire"
+  },
+  {
+   "id": "48_laws",
+   "title": "The 48 Laws of Power",
+   "author": "Robert Greene",
+   "year": 1998,
+   "tier": "millionaire"
+  },
+  {
+   "id": "psychology_money",
+   "title": "The Psychology of Money",
+   "author": "Morgan Housel",
+   "year": 2020,
+   "tier": "millionaire"
+  },
+  {
+   "id": "atomic_habits",
+   "title": "Atomic Habits",
+   "author": "James Clear",
+   "year": 2018,
+   "tier": "millionaire"
+  },
+  {
+   "id": "zero_to_one",
+   "title": "Zero to One",
+   "author": "Peter Thiel mit Blake Masters",
+   "year": 2014,
+   "tier": "billionaire"
+  },
+  {
+   "id": "lessons_history",
+   "title": "The Lessons of History",
+   "author": "Will und Ariel Durant",
+   "year": 1968,
+   "tier": "billionaire"
+  },
+  {
+   "id": "100m_offers",
+   "title": "$100M Offers",
+   "author": "Alex Hormozi",
+   "year": 2021,
+   "tier": "billionaire"
+  },
+  {
+   "id": "intelligent_investor",
+   "title": "The Intelligent Investor",
+   "author": "Benjamin Graham",
+   "year": 1949,
+   "tier": "billionaire"
+  },
+  {
+   "id": "black_swan",
+   "title": "The Black Swan",
+   "author": "Nassim Nicholas Taleb",
+   "year": 2007,
+   "tier": "billionaire"
+  }
+ ],
+ "insights": [
+  {
+   "id": "rich_dad-01",
+   "book": "rich_dad",
+   "de": "Ein Vermögenswert bringt dir Geld ein, eine Verbindlichkeit nimmt es dir. Kaufe mehr von Ersterem.",
+   "en": "An asset puts money in your pocket, a liability takes it out. Buy more of the former."
+  },
+  {
+   "id": "rich_dad-02",
+   "book": "rich_dad",
+   "de": "Die Reichen arbeiten nicht für Geld; sie lassen Geld für sich arbeiten.",
+   "en": "The rich don't work for money; they make money work for them."
+  },
+  {
+   "id": "rich_dad-03",
+   "book": "rich_dad",
+   "de": "Was du über Geld weißt, bestimmt mehr als das, was du verdienst.",
+   "en": "What you know about money matters more than how much you earn."
+  },
+  {
+   "id": "rich_dad-04",
+   "book": "rich_dad",
+   "de": "Das eigene Haus ist eine Ausgabe, solange es dich jeden Monat Geld kostet.",
+   "en": "Your home is an expense as long as it costs you money every month."
+  },
+  {
+   "id": "rich_dad-05",
+   "book": "rich_dad",
+   "de": "Zahle dich zuerst selbst: Erst sparen und investieren, dann Rechnungen.",
+   "en": "Pay yourself first: save and invest before you pay the bills."
+  },
+  {
+   "id": "rich_dad-06",
+   "book": "rich_dad",
+   "de": "Angst und Gier steuern die meisten Geldentscheidungen. Denke, bevor du reagierst.",
+   "en": "Fear and greed drive most money decisions. Think before you react."
+  },
+  {
+   "id": "rich_dad-07",
+   "book": "rich_dad",
+   "de": "Arbeite, um zu lernen, nicht nur, um zu verdienen.",
+   "en": "Work to learn, not just to earn."
+  },
+  {
+   "id": "rich_dad-08",
+   "book": "rich_dad",
+   "de": "Jeder Euro, den du ausgibst, ist ein Mitarbeiter, den du entlässt.",
+   "en": "Every euro you spend is an employee you let go."
+  },
+  {
+   "id": "think_grow_rich-01",
+   "book": "think_grow_rich",
+   "de": "Ein klares Ziel, ein Datum und ein Plan: Alles andere ist ein Wunsch.",
+   "en": "A clear goal, a date and a plan: anything else is a wish."
+  },
+  {
+   "id": "think_grow_rich-02",
+   "book": "think_grow_rich",
+   "de": "Was du dir anhaltend vorstellst und glaubst, dem näherst du dich an.",
+   "en": "What you persistently picture and believe, you move toward."
+  },
+  {
+   "id": "think_grow_rich-03",
+   "book": "think_grow_rich",
+   "de": "Entschlossenheit: schnell entscheiden, langsam ändern.",
+   "en": "Decisiveness: decide quickly, change your mind slowly."
+  },
+  {
+   "id": "think_grow_rich-04",
+   "book": "think_grow_rich",
+   "de": "Ausdauer ist die Eigenschaft, die Talent am häufigsten ersetzt.",
+   "en": "Persistence is the trait that most often substitutes for talent."
+  },
+  {
+   "id": "think_grow_rich-05",
+   "book": "think_grow_rich",
+   "de": "Umgib dich mit Menschen, die dein Ziel ernst nehmen; der Kreis trägt dich.",
+   "en": "Surround yourself with people who take your goal seriously; the circle carries you."
+  },
+  {
+   "id": "think_grow_rich-06",
+   "book": "think_grow_rich",
+   "de": "Jede Niederlage trägt den Samen eines gleich großen Vorteils, wenn du ihn suchst.",
+   "en": "Every setback carries the seed of an equal advantage, if you look for it."
+  },
+  {
+   "id": "think_grow_rich-07",
+   "book": "think_grow_rich",
+   "de": "Wissen wird erst zu Macht, wenn es in einen Plan und in Handeln fließt.",
+   "en": "Knowledge becomes power only when it flows into a plan and into action."
+  },
+  {
+   "id": "think_grow_rich-08",
+   "book": "think_grow_rich",
+   "de": "Zweifel und Angst sind Gewohnheiten; auch sie lassen sich abgewöhnen.",
+   "en": "Doubt and fear are habits; they can be unlearned too."
+  },
+  {
+   "id": "four_hour-01",
+   "book": "four_hour",
+   "de": "Frage nicht, wie du mehr schaffst, sondern was du ganz weglassen kannst.",
+   "en": "Don't ask how to do more; ask what you can drop entirely."
+  },
+  {
+   "id": "four_hour-02",
+   "book": "four_hour",
+   "de": "Beschäftigt sein ist eine Form von Faulheit: Es erspart das Nachdenken über Prioritäten.",
+   "en": "Being busy is a form of laziness: it spares you from thinking about priorities."
+  },
+  {
+   "id": "four_hour-03",
+   "book": "four_hour",
+   "de": "Definiere den schlimmsten Fall; meist ist er erträglich und umkehrbar.",
+   "en": "Define the worst case; usually it is bearable and reversible."
+  },
+  {
+   "id": "four_hour-04",
+   "book": "four_hour",
+   "de": "Zwei Fragen am Morgen: Wenn ich heute nur das schaffe, bin ich zufrieden?",
+   "en": "Two questions each morning: if this is all I get done today, will I be satisfied?"
+  },
+  {
+   "id": "four_hour-05",
+   "book": "four_hour",
+   "de": "Arbeit dehnt sich auf die Zeit aus, die du ihr gibst. Gib ihr weniger.",
+   "en": "Work expands to fill the time you give it. Give it less."
+  },
+  {
+   "id": "four_hour-06",
+   "book": "four_hour",
+   "de": "E-Mails zweimal am Tag lesen, nicht zweihundertmal.",
+   "en": "Check email twice a day, not two hundred times."
+  },
+  {
+   "id": "four_hour-07",
+   "book": "four_hour",
+   "de": "Teste eine Idee klein und günstig, bevor du dein Leben darauf baust.",
+   "en": "Test an idea small and cheap before you build your life on it."
+  },
+  {
+   "id": "four_hour-08",
+   "book": "four_hour",
+   "de": "Zeit und Beweglichkeit sind die eigentliche Währung, nicht der Kontostand.",
+   "en": "Time and mobility are the real currency, not the account balance."
+  },
+  {
+   "id": "deep_work-01",
+   "book": "deep_work",
+   "de": "Tiefe Arbeit ist selten und wertvoll; wer sie beherrscht, wird schwer ersetzbar.",
+   "en": "Deep work is rare and valuable; whoever masters it becomes hard to replace."
+  },
+  {
+   "id": "deep_work-02",
+   "book": "deep_work",
+   "de": "Konzentration ist eine Fähigkeit, die man trainiert, nicht eine Stimmung, die man abwartet.",
+   "en": "Focus is a skill you train, not a mood you wait for."
+  },
+  {
+   "id": "deep_work-03",
+   "book": "deep_work",
+   "de": "Plane feste Blöcke ohne Unterbrechung ein und schütze sie wie Termine mit anderen.",
+   "en": "Schedule fixed uninterrupted blocks and protect them like meetings with others."
+  },
+  {
+   "id": "deep_work-04",
+   "book": "deep_work",
+   "de": "Jede Ablenkung hinterlässt einen Rest Aufmerksamkeit, der die nächste Stunde trübt.",
+   "en": "Every distraction leaves a residue of attention that clouds the next hour."
+  },
+  {
+   "id": "deep_work-05",
+   "book": "deep_work",
+   "de": "Langeweile aushalten, statt sofort zum Telefon zu greifen, baut den Fokus wieder auf.",
+   "en": "Enduring boredom instead of reaching for the phone rebuilds focus."
+  },
+  {
+   "id": "deep_work-06",
+   "book": "deep_work",
+   "de": "Beende den Arbeitstag bewusst mit einem Ritual; danach ist Schluss.",
+   "en": "End the workday deliberately with a ritual; after that, you are done."
+  },
+  {
+   "id": "deep_work-07",
+   "book": "deep_work",
+   "de": "Seichte Arbeit fühlt sich produktiv an und ist es meist nicht.",
+   "en": "Shallow work feels productive and usually isn't."
+  },
+  {
+   "id": "deep_work-08",
+   "book": "deep_work",
+   "de": "Messe, wie viele tiefe Stunden du wirklich hattest, nicht wie lange du da warst.",
+   "en": "Measure how many deep hours you really had, not how long you were present."
+  },
+  {
+   "id": "48_laws-01",
+   "book": "48_laws",
+   "de": "Überstrahle nie den Vorgesetzten; lass ihn gut aussehen, dann trägt er dich.",
+   "en": "Never outshine the master; make them look good and they will carry you."
+  },
+  {
+   "id": "48_laws-02",
+   "book": "48_laws",
+   "de": "Sage weniger, als nötig ist. Wer zu viel redet, gibt Macht ab.",
+   "en": "Say less than necessary. Whoever talks too much gives power away."
+  },
+  {
+   "id": "48_laws-03",
+   "book": "48_laws",
+   "de": "Schütze deinen Ruf mit deinem Leben; er geht dir überall voraus.",
+   "en": "Guard your reputation with your life; it precedes you everywhere."
+  },
+  {
+   "id": "48_laws-04",
+   "book": "48_laws",
+   "de": "Plane bis zum Ende, nicht nur bis zum ersten Erfolg.",
+   "en": "Plan all the way to the end, not just to the first success."
+  },
+  {
+   "id": "48_laws-05",
+   "book": "48_laws",
+   "de": "Lass andere für dich arbeiten und nimm das Verdienst nur, wo es dir zusteht.",
+   "en": "Let others do the work, but take credit only where it is truly yours."
+  },
+  {
+   "id": "48_laws-06",
+   "book": "48_laws",
+   "de": "Handle kühn: Zögern lädt Widerstand ein, Entschlossenheit zieht Respekt an.",
+   "en": "Act boldly: hesitation invites resistance, resolve attracts respect."
+  },
+  {
+   "id": "48_laws-07",
+   "book": "48_laws",
+   "de": "Verlange Unterstützung über Interessen, nie über Dankbarkeit oder Mitleid.",
+   "en": "Win support through interests, never through gratitude or pity."
+  },
+  {
+   "id": "48_laws-08",
+   "book": "48_laws",
+   "de": "Bleibe formlos: Wer sich festlegt, wird berechenbar und angreifbar.",
+   "en": "Stay formless: whoever commits to a shape becomes predictable and vulnerable."
+  },
+  {
+   "id": "psychology_money-01",
+   "book": "psychology_money",
+   "de": "Mit Geld gut umzugehen hat mehr mit Verhalten zu tun als mit Intelligenz.",
+   "en": "Doing well with money has more to do with behaviour than with intelligence."
+  },
+  {
+   "id": "psychology_money-02",
+   "book": "psychology_money",
+   "de": "Niemand ist verrückt: Jeder handelt nach den Erfahrungen, die er mit Geld gemacht hat.",
+   "en": "Nobody is crazy: everyone acts on the experiences they have had with money."
+  },
+  {
+   "id": "psychology_money-03",
+   "book": "psychology_money",
+   "de": "Reich werden und reich bleiben sind zwei verschiedene Fähigkeiten. Die zweite heißt Demut.",
+   "en": "Getting wealthy and staying wealthy are two different skills. The second is called humility."
+  },
+  {
+   "id": "psychology_money-04",
+   "book": "psychology_money",
+   "de": "Der Zinseszins braucht vor allem Zeit. Fang an und bleib lange dabei.",
+   "en": "Compounding needs time above all. Start now and stay in for a long time."
+  },
+  {
+   "id": "psychology_money-05",
+   "book": "psychology_money",
+   "de": "Vermögen ist das, was du nicht siehst: das nicht gekaufte Auto, die nicht gebuchte Reise.",
+   "en": "Wealth is what you don't see: the car not bought, the trip not booked."
+  },
+  {
+   "id": "psychology_money-06",
+   "book": "psychology_money",
+   "de": "Das höchste Gut, das Geld kaufen kann, ist Kontrolle über die eigene Zeit.",
+   "en": "The highest good money can buy is control over your own time."
+  },
+  {
+   "id": "psychology_money-07",
+   "book": "psychology_money",
+   "de": "Lass Spielraum für Fehler; dann überstehst du auch, was du nicht vorhersehen konntest.",
+   "en": "Leave room for error; then you survive even what you could not foresee."
+  },
+  {
+   "id": "psychology_money-08",
+   "book": "psychology_money",
+   "de": "Genug zu haben ist eine Entscheidung, keine Zahl.",
+   "en": "Having enough is a decision, not a number."
+  },
+  {
+   "id": "atomic_habits-01",
+   "book": "atomic_habits",
+   "de": "Jeden Tag ein Prozent besser: Über ein Jahr ist das fast das Siebenunddreißigfache.",
+   "en": "One percent better each day: over a year that is almost thirty-seven times."
+  },
+  {
+   "id": "atomic_habits-02",
+   "book": "atomic_habits",
+   "de": "Du steigst nicht auf das Niveau deiner Ziele, sondern fällst auf das deiner Systeme.",
+   "en": "You don't rise to the level of your goals; you fall to the level of your systems."
+  },
+  {
+   "id": "atomic_habits-03",
+   "book": "atomic_habits",
+   "de": "Mach es offensichtlich, attraktiv, einfach und befriedigend. Das ist jede Gewohnheit.",
+   "en": "Make it obvious, attractive, easy and satisfying. That is every habit."
+  },
+  {
+   "id": "atomic_habits-04",
+   "book": "atomic_habits",
+   "de": "Beginne mit zwei Minuten. Die Gewohnheit zu erscheinen kommt vor der Gewohnheit zu leisten.",
+   "en": "Start with two minutes. The habit of showing up comes before the habit of performing."
+  },
+  {
+   "id": "atomic_habits-05",
+   "book": "atomic_habits",
+   "de": "Frage bei jeder Handlung: Was würde die Person tun, die ich werden will?",
+   "en": "With every action ask: what would the person I want to become do?"
+  },
+  {
+   "id": "atomic_habits-06",
+   "book": "atomic_habits",
+   "de": "Nie zweimal hintereinander aussetzen. Ein Fehltag ist ein Zufall, zwei sind ein neues Muster.",
+   "en": "Never miss twice. One missed day is an accident, two are a new pattern."
+  },
+  {
+   "id": "atomic_habits-07",
+   "book": "atomic_habits",
+   "de": "Gestalte die Umgebung so, dass das Gute im Weg steht und das Schlechte versteckt ist.",
+   "en": "Shape your environment so the good is in the way and the bad is out of sight."
+  },
+  {
+   "id": "atomic_habits-08",
+   "book": "atomic_habits",
+   "de": "Hänge die neue Gewohnheit an eine bestehende: Nach dem Kaffee schreibe ich drei Zeilen.",
+   "en": "Stack the new habit onto an existing one: after the coffee I write three lines."
+  },
+  {
+   "id": "zero_to_one-01",
+   "book": "zero_to_one",
+   "de": "Kopieren bringt dich von eins auf n. Etwas Neues schaffen bringt dich von null auf eins.",
+   "en": "Copying takes you from one to n. Creating something new takes you from zero to one."
+  },
+  {
+   "id": "zero_to_one-02",
+   "book": "zero_to_one",
+   "de": "Welche wichtige Wahrheit siehst du, der nur wenige zustimmen?",
+   "en": "What important truth do very few people agree with you on?"
+  },
+  {
+   "id": "zero_to_one-03",
+   "book": "zero_to_one",
+   "de": "Wettbewerb ist für Verlierer; baue etwas so Gutes, dass es keinen Vergleich hat.",
+   "en": "Competition is for losers; build something so good it has no comparison."
+  },
+  {
+   "id": "zero_to_one-04",
+   "book": "zero_to_one",
+   "de": "Beginne klein und beherrsche einen kleinen Markt vollständig, bevor du wächst.",
+   "en": "Start small and dominate a small market completely before you grow."
+  },
+  {
+   "id": "zero_to_one-05",
+   "book": "zero_to_one",
+   "de": "Ein Monopol entsteht aus zehnfach besserer Technik, Netzwerkeffekten, Skalierung und Marke.",
+   "en": "A monopoly comes from technology ten times better, network effects, scale and brand."
+  },
+  {
+   "id": "zero_to_one-06",
+   "book": "zero_to_one",
+   "de": "Die Zukunft ist nicht Zufall. Wer einen bestimmten Plan hat, schlägt den, der nur hofft.",
+   "en": "The future is not chance. Whoever has a definite plan beats whoever merely hopes."
+  },
+  {
+   "id": "zero_to_one-07",
+   "book": "zero_to_one",
+   "de": "Das Potenzgesetz: Ein einziger Treffer zählt mehr als alle anderen Versuche zusammen.",
+   "en": "The power law: a single hit counts more than all the other attempts combined."
+  },
+  {
+   "id": "zero_to_one-08",
+   "book": "zero_to_one",
+   "de": "Jedes große Unternehmen hat ein Geheimnis, das andere übersehen. Suche danach.",
+   "en": "Every great company is built on a secret others overlook. Look for it."
+  },
+  {
+   "id": "zero_to_one-09",
+   "book": "zero_to_one",
+   "de": "Vertrieb ist nicht unter deiner Würde: Ein Produkt, das niemand kennt, existiert nicht.",
+   "en": "Sales is not beneath you: a product nobody knows about does not exist."
+  },
+  {
+   "id": "zero_to_one-10",
+   "book": "zero_to_one",
+   "de": "Gründer: Streit im Team über Besitz, Rollen und Ziele vor dem Start klären, nicht danach.",
+   "en": "Founders: settle ownership, roles and goals before you start, not after."
+  },
+  {
+   "id": "zero_to_one-11",
+   "book": "zero_to_one",
+   "de": "Frage dich, ob dein Unternehmen in zehn Jahren noch wertvoll ist; der Wert liegt weit vorn.",
+   "en": "Ask whether your company will still be valuable in ten years; the value lies far ahead."
+  },
+  {
+   "id": "zero_to_one-12",
+   "book": "zero_to_one",
+   "de": "Das beste Problem ist eines, das du als Einziger lösen kannst und willst.",
+   "en": "The best problem is one only you can and want to solve."
+  },
+  {
+   "id": "lessons_history-01",
+   "book": "lessons_history",
+   "de": "Die Geschichte lehrt vor allem Bescheidenheit: Die meisten unserer Gewissheiten hatten andere vor uns.",
+   "en": "History teaches humility above all: most of our certainties were held by others before us."
+  },
+  {
+   "id": "lessons_history-02",
+   "book": "lessons_history",
+   "de": "Ungleichheit wächst in jeder Gesellschaft, bis sie durch Reform oder Umsturz ausgeglichen wird.",
+   "en": "Inequality grows in every society until it is levelled by reform or upheaval."
+  },
+  {
+   "id": "lessons_history-03",
+   "book": "lessons_history",
+   "de": "Freiheit und Gleichheit sind Gegner: Mehr von der einen heißt weniger von der anderen.",
+   "en": "Freedom and equality are rivals: more of one means less of the other."
+  },
+  {
+   "id": "lessons_history-04",
+   "book": "lessons_history",
+   "de": "Zivilisation ist ein dünner Firnis, getragen von Ordnung, Arbeit und Weitergabe des Wissens.",
+   "en": "Civilisation is a thin veneer carried by order, work and the passing on of knowledge."
+  },
+  {
+   "id": "lessons_history-05",
+   "book": "lessons_history",
+   "de": "Was eine Zeit für Fortschritt hält, hat eine frühere oft schon versucht. Lies die Vorgeschichte.",
+   "en": "What one age calls progress an earlier age often tried. Read the backstory."
+  },
+  {
+   "id": "lessons_history-06",
+   "book": "lessons_history",
+   "de": "Geld und Macht wandern zu denen, die Fähigkeiten besitzen, die gerade gefragt sind.",
+   "en": "Money and power flow to those who hold the skills that are in demand right now."
+  },
+  {
+   "id": "lessons_history-07",
+   "book": "lessons_history",
+   "de": "Der Charakter des Menschen ändert sich langsamer als seine Werkzeuge.",
+   "en": "Human character changes more slowly than human tools."
+  },
+  {
+   "id": "lessons_history-08",
+   "book": "lessons_history",
+   "de": "Wer die Vergangenheit kennt, erschrickt weniger über die Gegenwart.",
+   "en": "Whoever knows the past is less startled by the present."
+  },
+  {
+   "id": "lessons_history-09",
+   "book": "lessons_history",
+   "de": "Jede Generation rebelliert gegen die Ordnung der vorigen und baut dann ihre eigene.",
+   "en": "Every generation rebels against the order of the last and then builds its own."
+  },
+  {
+   "id": "lessons_history-10",
+   "book": "lessons_history",
+   "de": "Kriege, Krisen und Blasen wiederholen sich, weil die Erinnerung mit den Menschen stirbt.",
+   "en": "Wars, crises and bubbles recur because memory dies with the people."
+  },
+  {
+   "id": "lessons_history-11",
+   "book": "lessons_history",
+   "de": "Das Erbe der Zivilisation ist nicht Besitz, sondern Wissen, das weitergegeben wird.",
+   "en": "The heritage of civilisation is not property but knowledge handed on."
+  },
+  {
+   "id": "lessons_history-12",
+   "book": "lessons_history",
+   "de": "Ordnung ist die Mutter der Freiheit; Chaos bringt den starken Mann hervor.",
+   "en": "Order is the mother of freedom; chaos breeds the strongman."
+  },
+  {
+   "id": "100m_offers-01",
+   "book": "100m_offers",
+   "de": "Mach ein Angebot, das so gut ist, dass sich die Leute dumm fühlen, Nein zu sagen.",
+   "en": "Make an offer so good people feel foolish saying no."
+  },
+  {
+   "id": "100m_offers-02",
+   "book": "100m_offers",
+   "de": "Wert = Traumergebnis mal Wahrscheinlichkeit, geteilt durch Zeit und Aufwand. Drehe an allen vier.",
+   "en": "Value = dream outcome times likelihood, divided by time and effort. Work all four levers."
+  },
+  {
+   "id": "100m_offers-03",
+   "book": "100m_offers",
+   "de": "Ein hungriger Markt verzeiht ein mittelmäßiges Angebot. Ein toter Markt rettet kein gutes.",
+   "en": "A starving market forgives a mediocre offer. A dead market saves no good one."
+  },
+  {
+   "id": "100m_offers-04",
+   "book": "100m_offers",
+   "de": "Konkurriere nicht über den Preis, sondern über den Wert; dann gibt es keinen Vergleich.",
+   "en": "Don't compete on price, compete on value; then there is no comparison."
+  },
+  {
+   "id": "100m_offers-05",
+   "book": "100m_offers",
+   "de": "Liste jedes Problem, das der Kunde unterwegs hat, und löse jedes einzelne im Angebot.",
+   "en": "List every problem the customer meets along the way and solve each in the offer."
+  },
+  {
+   "id": "100m_offers-06",
+   "book": "100m_offers",
+   "de": "Knappheit, Dringlichkeit, Boni und Garantien machen aus einem guten Angebot ein unwiderstehliches.",
+   "en": "Scarcity, urgency, bonuses and guarantees turn a good offer into an irresistible one."
+  },
+  {
+   "id": "100m_offers-07",
+   "book": "100m_offers",
+   "de": "Benenne dein Angebot so, dass klar ist, für wen es ist und was es bringt.",
+   "en": "Name your offer so it is clear who it is for and what it delivers."
+  },
+  {
+   "id": "100m_offers-08",
+   "book": "100m_offers",
+   "de": "Teurer verkaufen erlaubt es dir, mehr zu liefern, und mehr liefern rechtfertigt den Preis.",
+   "en": "Charging more lets you deliver more, and delivering more justifies the price."
+  },
+  {
+   "id": "100m_offers-09",
+   "book": "100m_offers",
+   "de": "Verkaufe Ergebnisse, nicht Stunden. Niemand will deinen Aufwand, alle wollen das Resultat.",
+   "en": "Sell outcomes, not hours. Nobody wants your effort; everybody wants the result."
+  },
+  {
+   "id": "100m_offers-10",
+   "book": "100m_offers",
+   "de": "Der Preis, den du nennst, erzählt dem Kunden, wie viel das Ergebnis wert ist.",
+   "en": "The price you quote tells the customer how much the result is worth."
+  },
+  {
+   "id": "100m_offers-11",
+   "book": "100m_offers",
+   "de": "Jeder Kauf ist die Antwort auf eine Frage: Lohnt es sich? Mach die Antwort offensichtlich.",
+   "en": "Every purchase answers one question: is it worth it? Make the answer obvious."
+  },
+  {
+   "id": "100m_offers-12",
+   "book": "100m_offers",
+   "de": "Sammle die Einwände, bevor sie kommen, und baue die Antworten ins Angebot ein.",
+   "en": "Collect the objections before they come and build the answers into the offer."
+  },
+  {
+   "id": "intelligent_investor-01",
+   "book": "intelligent_investor",
+   "de": "Investieren heißt: nach gründlicher Analyse Kapital sichern und angemessen verzinsen. Alles andere ist Spekulation.",
+   "en": "Investing means securing capital and a fair return after thorough analysis. Everything else is speculation."
+  },
+  {
+   "id": "intelligent_investor-02",
+   "book": "intelligent_investor",
+   "de": "Der Markt ist ein launischer Partner: Nutze seine Stimmungen, folge ihnen nicht.",
+   "en": "The market is a moody partner: use its moods, don't follow them."
+  },
+  {
+   "id": "intelligent_investor-03",
+   "book": "intelligent_investor",
+   "de": "Sicherheitsmarge: Kaufe deutlich unter dem Wert, damit auch Fehler dich nicht ruinieren.",
+   "en": "Margin of safety: buy well below value so even mistakes cannot ruin you."
+  },
+  {
+   "id": "intelligent_investor-04",
+   "book": "intelligent_investor",
+   "de": "Dein größter Gegner beim Investieren bist du selbst, nicht der Markt.",
+   "en": "Your biggest opponent in investing is yourself, not the market."
+  },
+  {
+   "id": "intelligent_investor-05",
+   "book": "intelligent_investor",
+   "de": "Eine Aktie ist ein Anteil an einem Unternehmen, kein Los. Kenne das Geschäft.",
+   "en": "A share is a piece of a business, not a lottery ticket. Know the business."
+  },
+  {
+   "id": "intelligent_investor-06",
+   "book": "intelligent_investor",
+   "de": "Der defensive Anleger braucht Disziplin und Regeln, nicht Brillanz.",
+   "en": "The defensive investor needs discipline and rules, not brilliance."
+  },
+  {
+   "id": "intelligent_investor-07",
+   "book": "intelligent_investor",
+   "de": "Prognosen über Kurse sind wertlos; Prognosen über Geschäfte sind möglich.",
+   "en": "Forecasts of prices are worthless; forecasts of businesses are possible."
+  },
+  {
+   "id": "intelligent_investor-08",
+   "book": "intelligent_investor",
+   "de": "Regelmäßig feste Beträge anlegen schlägt den Versuch, den richtigen Moment zu treffen.",
+   "en": "Investing fixed amounts regularly beats trying to hit the right moment."
+  },
+  {
+   "id": "intelligent_investor-09",
+   "book": "intelligent_investor",
+   "de": "Ein hoher Preis macht aus einer guten Firma eine schlechte Anlage.",
+   "en": "A high price turns a good company into a bad investment."
+  },
+  {
+   "id": "intelligent_investor-10",
+   "book": "intelligent_investor",
+   "de": "Pessimismus im Markt ist die Zeit zum Kaufen, Euphorie die Zeit zur Vorsicht.",
+   "en": "Market pessimism is the time to buy, euphoria the time for caution."
+  },
+  {
+   "id": "intelligent_investor-11",
+   "book": "intelligent_investor",
+   "de": "Verluste zu vermeiden zählt mehr als Gewinne zu jagen.",
+   "en": "Avoiding losses counts more than chasing gains."
+  },
+  {
+   "id": "intelligent_investor-12",
+   "book": "intelligent_investor",
+   "de": "Was du nicht verstehst, kaufst du nicht, egal wie überzeugend die Geschichte klingt.",
+   "en": "What you don't understand you don't buy, however convincing the story."
+  },
+  {
+   "id": "black_swan-01",
+   "book": "black_swan",
+   "de": "Das Seltene und Unerwartete prägt die Welt mehr als alles Vorhersehbare.",
+   "en": "The rare and unexpected shapes the world more than anything predictable."
+  },
+  {
+   "id": "black_swan-02",
+   "book": "black_swan",
+   "de": "Tausend weiße Schwäne beweisen nicht, dass es keine schwarzen gibt.",
+   "en": "A thousand white swans do not prove there are no black ones."
+  },
+  {
+   "id": "black_swan-03",
+   "book": "black_swan",
+   "de": "Wir erfinden im Nachhinein Geschichten, die alles erklären. Traue der Erzählung nicht.",
+   "en": "Afterwards we invent stories that explain everything. Don't trust the narrative."
+  },
+  {
+   "id": "black_swan-04",
+   "book": "black_swan",
+   "de": "Setze dich so auf, dass dich das Unerwartete nicht umwirft, sondern nach vorn bringt.",
+   "en": "Position yourself so the unexpected does not topple you but carries you forward."
+  },
+  {
+   "id": "black_swan-05",
+   "book": "black_swan",
+   "de": "Hantel-Strategie: sehr sicher auf der einen Seite, kleine mutige Wetten auf der anderen, nichts dazwischen.",
+   "en": "Barbell strategy: very safe on one side, small bold bets on the other, nothing in between."
+  },
+  {
+   "id": "black_swan-06",
+   "book": "black_swan",
+   "de": "Experten in der Welt des Zufalls irren so oft wie Laien, nur mit mehr Selbstsicherheit.",
+   "en": "Experts in the domain of chance err as often as laypeople, only with more confidence."
+  },
+  {
+   "id": "black_swan-07",
+   "book": "black_swan",
+   "de": "Wer die Zukunft vorhersagen will, sollte zuerst zählen, wie oft er bisher danebenlag.",
+   "en": "Whoever wants to predict the future should first count how often they were wrong before."
+  },
+  {
+   "id": "black_swan-08",
+   "book": "black_swan",
+   "de": "Was du nicht weißt, zählt mehr als das, was du weißt.",
+   "en": "What you don't know matters more than what you know."
+  },
+  {
+   "id": "black_swan-09",
+   "book": "black_swan",
+   "de": "Herumprobieren mit begrenztem Risiko schlägt den perfekten Plan.",
+   "en": "Tinkering with limited downside beats the perfect plan."
+  },
+  {
+   "id": "black_swan-10",
+   "book": "black_swan",
+   "de": "Wer Schulden hat, ist zerbrechlich; wer Reserven hat, kann sich den Zufall leisten.",
+   "en": "Whoever has debt is fragile; whoever has reserves can afford chance."
+  },
+  {
+   "id": "black_swan-11",
+   "book": "black_swan",
+   "de": "Beurteile Entscheidungen nach dem, was man wissen konnte, nicht nach dem Ausgang.",
+   "en": "Judge decisions by what could be known, not by the outcome."
+  },
+  {
+   "id": "black_swan-12",
+   "book": "black_swan",
+   "de": "Lies das, was seit hundert Jahren gelesen wird; es überlebt aus gutem Grund.",
+   "en": "Read what has been read for a hundred years; it survives for good reason."
+  }
+ ]
+}

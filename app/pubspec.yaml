@@ -124,6 +124,7 @@ flutter:
   # Gebündelte Übungen für Bewegungspausen (D24; eigene Texte ohne medizinische Versprechen, assets/movement/README.md).
   assets:
     - assets/quotes/quotes.json
+    - assets/insights/insights.json
     - assets/movement/exercises.json
 
   # Gebündelte Schrift (SIL Open Font License, assets/fonts/OFL-Inter.txt), damit Flutter Web

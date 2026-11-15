@@ -23,6 +23,8 @@ const Key backupRestoreKey = Key('settings-backup-restore');
 const Key deviceTransferKey = Key('settings-device-transfer');
 const Key guidedReviewKey = Key('settings-guided-review');
 const Key quotesEnabledKey = Key('settings-quotes-enabled');
+const Key insightsEnabledKey = Key('settings-insights-enabled');
+const Key insightsManageKey = Key('settings-insights-manage');
 const Key quotesManageKey = Key('settings-quotes-manage');
 const Key appLockSwitchKey = Key('settings-app-lock');
 const Key appLockChangePinKey = Key('settings-app-lock-pin');
@@ -222,6 +224,20 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(l10n.quotesManage),
               subtitle: Text(l10n.quotesManageSubtitle),
               onTap: () => AppRoutes.openQuotes(context),
+            ),
+            SwitchListTile(
+              key: insightsEnabledKey,
+              title: Text(l10n.insightsEnabled),
+              subtitle: Text(l10n.insightsEnabledSubtitle),
+              value: settings.insightsEnabled,
+              onChanged: notifier.setInsightsEnabled,
+            ),
+            ListTile(
+              key: insightsManageKey,
+              leading: const Icon(Icons.auto_stories_outlined),
+              title: Text(l10n.insightsTitle),
+              subtitle: Text(l10n.insightsManageSubtitle),
+              onTap: () => AppRoutes.openInsights(context),
             ),
             const Divider(),
             _SectionHeader(l10n.sectionAudio),

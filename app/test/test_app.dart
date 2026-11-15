@@ -10,6 +10,8 @@ import 'package:tagebuch_app/app/app.dart';
 import 'package:tagebuch_app/app/routes.dart';
 import 'package:tagebuch_app/app/shell.dart';
 import 'package:tagebuch_app/data/settings_notifier.dart';
+import 'package:tagebuch_app/features/erkenntnisse/insight_library.dart';
+import 'package:tagebuch_app/features/erkenntnisse/insight_providers.dart';
 import 'package:tagebuch_app/features/bewegung/movement_library.dart';
 import 'package:tagebuch_app/features/bewegung/movement_providers.dart';
 import 'package:tagebuch_app/features/heute/today_screen.dart';
@@ -94,6 +96,7 @@ class TestServices {
     this.fileTranscriber,
     this.quoteLibrary,
     this.movementLibrary,
+    this.insightLibrary,
     this.clock = const SystemClock(),
     AudioRecorderPort? recorder,
     Future<void> Function()? sttReset,
@@ -270,6 +273,9 @@ class TestServices {
   /// Übungsliste für Tests (D24); ohne Angabe leer (Pausen sind ohnehin
   /// standardmäßig aus).
   final MovementLibrary? movementLibrary;
+
+  /// Erkenntnisse aus Büchern (D27); ohne Angabe leer, also keine Karte.
+  final InsightLibrary? insightLibrary;
   final InMemoryAudioFiles audioFiles = InMemoryAudioFiles();
 
   /// Buchdateien des E-Readers (D25), nur im Speicher.
@@ -300,6 +306,10 @@ class TestServices {
       (ref) async =>
           movementLibrary ??
           const MovementLibrary(exercises: [], categories: []),
+    ),
+    // Erkenntnisse (D27): wie der Zitatenschatz fest statt aus dem Asset.
+    insightLibraryProvider.overrideWith(
+      (ref) async => insightLibrary ?? InsightLibrary.empty,
     ),
     platformFeaturesProvider.overrideWithValue(services.features),
   ];

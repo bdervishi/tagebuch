@@ -25,9 +25,11 @@ class StorageStatus {
   int get freeBytes => quotaBytes > usageBytes ? quotaBytes - usageBytes : 0;
 }
 
-/// Ein Termin für eine Kalenderdatei (D24): Uhrzeit, Titel, Beschreibung und
-/// optional die Wochentage der Wiederholung (`DateTime.weekday`); ohne
-/// [weekdays] täglich. Nur Titel und Uhrzeit, nie Tagebuchinhalte.
+/// Ein Termin für eine Kalenderdatei (D24, D27): Uhrzeit, Titel,
+/// Beschreibung und optional die Wochentage der Wiederholung
+/// (`DateTime.weekday`); ohne [weekdays] täglich. Mit [date] ein einzelner
+/// Termin an diesem Tag ohne Wiederholung (Erkenntnis des Tages, D27). Nur
+/// Titel und Uhrzeit, nie Tagebuchinhalte.
 class CalendarEventSpec {
   const CalendarEventSpec({
     required this.hour,
@@ -35,6 +37,7 @@ class CalendarEventSpec {
     required this.title,
     this.description,
     this.weekdays,
+    this.date,
   });
 
   final int hour;
@@ -42,6 +45,9 @@ class CalendarEventSpec {
   final String title;
   final String? description;
   final Set<int>? weekdays;
+
+  /// Tag eines einmaligen Termins; `null` für wiederholte Termine.
+  final DateTime? date;
 }
 
 /// Schnellaktion beim Start (Android: Symbol lange drücken, Manifest
