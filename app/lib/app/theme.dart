@@ -112,6 +112,9 @@ ThemeData buildAppTheme(Brightness brightness) {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       hintStyle: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
     ),
+    // Tastaturfokus auf Ink-Flächen deutlicher als der Material-Standard
+    // (Karten und Aufnahmetaste zeichnen zusätzlich einen Rahmen, docs/13).
+    focusColor: scheme.primary.withValues(alpha: 0.18),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: scheme.surface,
       surfaceTintColor: Colors.transparent,
@@ -119,8 +122,11 @@ ThemeData buildAppTheme(Brightness brightness) {
       indicatorColor: scheme.secondaryContainer,
       indicatorShape: const StadiumBorder(),
       height: 72,
+      // Ohne Sperrung, damit "Einstellungen" bei 360 Pixel Breite in eine
+      // Zeile passt (docs/14, Fund UX-003).
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => text.labelMedium?.copyWith(
+          letterSpacing: 0,
           fontWeight: states.contains(WidgetState.selected)
               ? FontWeight.w600
               : FontWeight.w500,

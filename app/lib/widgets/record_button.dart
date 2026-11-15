@@ -10,7 +10,7 @@ const Key recordButtonKey = Key('record-button');
 /// leisen Ringen darum und einem farbigen Schatten, der sie von der Fläche
 /// abhebt. Deutlich größer als 48 dp. Rückmeldung beim Drücken über
 /// [Pressable]; sonst keine Bewegung (die Taste wird jeden Tag gesehen).
-class RecordButton extends StatelessWidget {
+class RecordButton extends StatefulWidget {
   const RecordButton({
     super.key,
     required this.onPressed,
@@ -27,18 +27,31 @@ class RecordButton extends StatelessWidget {
   final double size;
 
   @override
+  State<RecordButton> createState() => _RecordButtonState();
+}
+
+class _RecordButtonState extends State<RecordButton> {
+  /// Tastaturfokus: deutlicher Ring außen um den Kern (WCAG 2.2 "Focus
+  /// Visible"); nur bei Tastatur oder Screenreader sichtbar.
+  bool _focused = false;
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dark = theme.brightness == Brightness.dark;
+    final size = widget.size;
     final outer = size + 56;
     final middle = size + 28;
+    final showFocus =
+        _focused &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
     // Ein Semantik-Knoten für die ganze Taste: Beschriftung und die
     // Tipp-Aktion des InkWell zusammen (wie bei ListTile).
     return MergeSemantics(
       child: Semantics(
         button: true,
-        label: semanticLabel,
+        label: widget.semanticLabel,
         child: Pressable(
           child: SizedBox(
             width: outer,
@@ -51,6 +64,9 @@ class RecordButton extends StatelessWidget {
                 DecoratedBox(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
+                    border: showFocus
+                        ? Border.all(color: scheme.onSurface, width: 3)
+                        : null,
                     boxShadow: [
                       BoxShadow(
                         color: scheme.primary.withValues(
@@ -68,12 +84,13 @@ class RecordButton extends StatelessWidget {
                     clipBehavior: Clip.antiAlias,
                     animationDuration: Motion.press,
                     child: InkWell(
-                      onTap: onPressed,
+                      onTap: widget.onPressed,
+                      onFocusChange: (f) => setState(() => _focused = f),
                       child: SizedBox(
                         width: size,
                         height: size,
                         child: Icon(
-                          icon,
+                          widget.icon,
                           size: size * 0.44,
                           color: scheme.onPrimary,
                         ),

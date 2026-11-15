@@ -5,6 +5,7 @@ import '../data/settings_notifier.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/schutz/lock_gate.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/content_width.dart';
 import 'routes.dart';
 import 'shell.dart';
 import 'theme.dart';
@@ -31,8 +32,11 @@ class TagebuchApp extends StatelessWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       home: const RootScreen(),
       onGenerateRoute: AppRoutes.onGenerateRoute,
-      builder: (context, child) =>
-          AppLockGate(child: child ?? const SizedBox.shrink()),
+      // Große Bildschirme: Inhalt zentriert in Lesebreite (docs/13); die
+      // Sperre (D23) liegt darüber und deckt die ganze Fläche.
+      builder: (context, child) => AppLockGate(
+        child: ContentWidth(child: child ?? const SizedBox.shrink()),
+      ),
     );
   }
 }

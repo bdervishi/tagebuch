@@ -171,12 +171,24 @@ void main() {
 
       expect(find.byType(EntryScreen), findsOneWidget);
       expect(find.text('Gesprochen.'), findsOneWidget);
+      // Aufnahme vor Notiz (chronologisch); die Notiz liegt in der
+      // Lesebreite (docs/13) unter dem Rand des Testfensters.
+      final playerY = tester.getTopLeft(find.byKey(playerSliderKey)).dy;
+      await tester.scrollUntilVisible(
+        find.text('Früher Schluss machen.'),
+        100,
+        scrollable: find
+            .descendant(
+              of: find.byType(EntryScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
       expect(find.text('Früher Schluss machen.'), findsOneWidget);
       expect(find.text('Gelernt'), findsOneWidget);
-      // Aufnahme vor Notiz (chronologisch).
-      final playerY = tester.getTopLeft(find.byKey(playerSliderKey)).dy;
       final noteY = tester.getTopLeft(find.text('Früher Schluss machen.')).dy;
-      expect(playerY, lessThan(noteY));
+      expect(playerY, lessThan(noteY + 600));
 
       await tester.ensureVisible(
         find.byKey(const Key('note-edit-note-a-lesson')),

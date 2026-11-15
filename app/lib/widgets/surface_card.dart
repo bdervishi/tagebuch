@@ -7,7 +7,7 @@ import 'pressable.dart';
 /// Schatten auf dunklem Grund verschwinden. Ecken 20 Pixel, kein Oberflächen-
 /// Tint. Mit [onTap] wird die Karte drückbar: Ink im Material plus
 /// Verkleinerung über [Pressable].
-class SurfaceCard extends StatelessWidget {
+class SurfaceCard extends StatefulWidget {
   const SurfaceCard({
     super.key,
     required this.child,
@@ -51,27 +51,48 @@ class SurfaceCard extends StatelessWidget {
   ];
 
   @override
+  State<SurfaceCard> createState() => _SurfaceCardState();
+}
+
+class _SurfaceCardState extends State<SurfaceCard> {
+  /// Tastaturfokus auf der tippbaren Karte: dann ein deutlicher Rahmen in
+  /// der Akzentfarbe (WCAG 2.2 "Focus Visible"; der Ink-Schimmer allein ist
+  /// zu leise). Nur bei Tastatur oder Screenreader, nicht beim Tippen.
+  bool _focused = false;
+
+  @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final background = color ?? scheme.surfaceContainerLow;
+    final background = widget.color ?? scheme.surfaceContainerLow;
+    final showFocus =
+        _focused &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
     final decoration = BoxDecoration(
       color: background,
-      borderRadius: BorderRadius.circular(radius),
-      border: dark
+      borderRadius: BorderRadius.circular(SurfaceCard.radius),
+      border: showFocus
+          ? Border.all(color: scheme.primary, width: 2)
+          : dark
           ? Border.all(color: scheme.outlineVariant.withValues(alpha: 0.45))
           : null,
-      boxShadow: dark ? null : shadows(scheme),
+      boxShadow: dark ? null : SurfaceCard.shadows(scheme),
     );
-    Widget content = Padding(padding: padding, child: child);
-    final tap = onTap;
+    Widget content = Padding(padding: widget.padding, child: widget.child);
+    final tap = widget.onTap;
     // Immer ein durchsichtiges Material in der Karte: Ink von ListTiles und
     // der Karte selbst zeichnet darauf, nicht hinter der Fläche.
     content = Material(
       type: MaterialType.transparency,
-      shape: shape,
+      shape: SurfaceCard.shape,
       clipBehavior: Clip.antiAlias,
-      child: tap == null ? content : InkWell(onTap: tap, child: content),
+      child: tap == null
+          ? content
+          : InkWell(
+              onTap: tap,
+              onFocusChange: (f) => setState(() => _focused = f),
+              child: content,
+            ),
     );
     Widget card = DecoratedBox(decoration: decoration, child: content);
     if (tap != null) {
@@ -80,7 +101,7 @@ class SurfaceCard extends StatelessWidget {
       card = MergeSemantics(
         child: Semantics(
           button: true,
-          label: semanticLabel,
+          label: widget.semanticLabel,
           child: Pressable(child: card),
         ),
       );

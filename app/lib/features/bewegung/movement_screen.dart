@@ -57,7 +57,7 @@ class MovementScreen extends ConsumerWidget {
                 autofocus: true,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
-                  hintText: l10n.movementOwnTitleHint,
+                  labelText: l10n.movementOwnTitleHint,
                 ),
               ),
               const SizedBox(height: 12),
@@ -66,7 +66,7 @@ class MovementScreen extends ConsumerWidget {
                 controller: minutes,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  hintText: l10n.movementOwnMinutesHint,
+                  labelText: l10n.movementOwnMinutesHint,
                 ),
               ),
               const SizedBox(height: 12),

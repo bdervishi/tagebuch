@@ -86,6 +86,8 @@ Was nur auf dem Gerät prüfbar ist: haftende Hover-Zustände, Tipp-Verzögerung
 
 ## 11. Prüfliste vor dem Commit
 
+Ergänzend gilt der UX-Standard in `13-ux-standard.md` (Zustände, Labels, Tastatur, Fokus, 200 % Text, Lesebreite) mit dem Audit in `14-ux-audit.md`.
+
 | Prüfen | Erwartung |
 |---|---|
 | Neue Animation | Zweck benannt, Dauer aus `Motion`, Kurve aus `Motion`, Reduce-Motion-Pfad vorhanden |

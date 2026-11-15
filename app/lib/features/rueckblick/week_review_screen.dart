@@ -203,7 +203,12 @@ class _ProjectsSection extends StatelessWidget {
           children: [
             Icon(Icons.work_outline, size: 20, color: scheme.primary),
             const SizedBox(width: 8),
-            Text(l10n.weekProjectsHeading, style: theme.textTheme.titleSmall),
+            Expanded(
+              child: Text(
+                l10n.weekProjectsHeading,
+                style: theme.textTheme.titleSmall,
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -296,7 +301,12 @@ class _MovementSection extends StatelessWidget {
           children: [
             Icon(Icons.directions_walk, size: 20, color: scheme.primary),
             const SizedBox(width: 8),
-            Text(l10n.weekMovementHeading, style: theme.textTheme.titleSmall),
+            Expanded(
+              child: Text(
+                l10n.weekMovementHeading,
+                style: theme.textTheme.titleSmall,
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -416,7 +426,12 @@ class _GoalsSection extends StatelessWidget {
           children: [
             Icon(Icons.route_outlined, size: 20, color: scheme.primary),
             const SizedBox(width: 8),
-            Text(l10n.weekGoalsHeading, style: theme.textTheme.titleSmall),
+            Expanded(
+              child: Text(
+                l10n.weekGoalsHeading,
+                style: theme.textTheme.titleSmall,
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -499,7 +514,7 @@ class _Section extends StatelessWidget {
           children: [
             Icon(icon, size: 20, color: scheme.primary),
             const SizedBox(width: 8),
-            Text(title, style: theme.textTheme.titleSmall),
+            Expanded(child: Text(title, style: theme.textTheme.titleSmall)),
           ],
         ),
         const SizedBox(height: 8),

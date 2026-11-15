@@ -289,7 +289,7 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _addMilestone(),
                 decoration: InputDecoration(
-                  hintText: l10n.goalAddMilestoneHint,
+                  labelText: l10n.goalAddMilestoneHint,
                   prefixIcon: const Icon(Icons.add, size: 20),
                   suffixIcon: IconButton(
                     key: goalAddMilestoneButtonKey,

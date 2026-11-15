@@ -71,10 +71,12 @@ class InsightTile extends StatelessWidget {
                 color: scheme.primary,
               ),
               const SizedBox(width: 8),
-              Text(
-                daily.tier.name(lang),
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: scheme.primary,
+              Expanded(
+                child: Text(
+                  daily.tier.name(lang),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: scheme.primary,
+                  ),
                 ),
               ),
             ],
