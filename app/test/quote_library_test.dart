@@ -27,6 +27,16 @@ void main() {
     expect(themeKeys, containsAll(['calm', 'gratitude', 'courage', 'goals']));
   });
 
+  test('Leitsatz des Inhabers ist im Topf (Fokus auf die eigene Aufgabe)', () {
+    final motto = library.byId('q105')!;
+    expect(motto.author, 'Leitsatz des Inhabers');
+    expect(motto.de, contains('richte den Blick auf dich'));
+    expect(motto.en, contains('focus on yourself'));
+    expect(motto.themes, containsAll(['discipline', 'goals']));
+    // Er nimmt an der Tagesauswahl teil wie jedes andere Zitat.
+    expect(library.pool(const {'goals'}), contains(motto));
+  });
+
   test(
     'Zitat des Tages ist deterministisch, morgens und abends verschieden',
     () {
