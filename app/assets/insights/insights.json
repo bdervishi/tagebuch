@@ -18,7 +18,7 @@
    "key": "billionaire",
    "de": "Regal: Milliardär",
    "en": "Shelf: billionaire",
-   "weight": 3
+   "weight": 4
   }
  ],
  "books": [
@@ -104,6 +104,48 @@
    "title": "The Black Swan",
    "author": "Nassim Nicholas Taleb",
    "year": 2007,
+   "tier": "billionaire"
+  },
+  {
+   "id": "denkst_du_noch",
+   "title": "Denkst du noch oder lebst du schon?",
+   "author": "Lia Morgenstern",
+   "year": 2024,
+   "tier": "normal"
+  },
+  {
+   "id": "vielleicht_jetzt",
+   "title": "Vielleicht ist irgendwann jetzt",
+   "author": "Lia Morgenstern",
+   "year": 2024,
+   "tier": "normal"
+  },
+  {
+   "id": "alles_gut",
+   "title": "Was, wenn alles gut wird?",
+   "author": "Lia Morgenstern",
+   "year": 2025,
+   "tier": "normal"
+  },
+  {
+   "id": "unbezwingbar",
+   "title": "Unbezwingbar",
+   "author": "Jaro Stein",
+   "year": 2025,
+   "tier": "millionaire"
+  },
+  {
+   "id": "eristik",
+   "title": "Die Kunst, Recht zu behalten",
+   "author": "Arthur Schopenhauer",
+   "year": 1864,
+   "tier": "millionaire"
+  },
+  {
+   "id": "zarathustra",
+   "title": "Also sprach Zarathustra",
+   "author": "Friedrich Nietzsche",
+   "year": 1883,
    "tier": "billionaire"
   }
  ],
@@ -803,6 +845,336 @@
    "book": "black_swan",
    "de": "Lies das, was seit hundert Jahren gelesen wird; es überlebt aus gutem Grund.",
    "en": "Read what has been read for a hundred years; it survives for good reason."
+  },
+  {
+   "id": "denkst_du_noch-01",
+   "book": "denkst_du_noch",
+   "de": "Eine Gedankenspirale erkennst du daran, dass sie dieselbe Sorge zum zehnten Mal durchkaut, ohne dass etwas Neues herauskommt.",
+   "en": "You recognise a thought spiral by the way it chews the same worry for the tenth time without anything new coming out."
+  },
+  {
+   "id": "denkst_du_noch-02",
+   "book": "denkst_du_noch",
+   "de": "Nachdenken löst Probleme, Grübeln vervielfacht sie. Am Ende steht ein nächster Schritt oder nur ein schwereres Gefühl.",
+   "en": "Thinking solves problems, brooding multiplies them. At the end there is a next step, or only a heavier feeling."
+  },
+  {
+   "id": "denkst_du_noch-03",
+   "book": "denkst_du_noch",
+   "de": "Ein Gedanke ist eine Vermutung, keine Tatsache. Du darfst ihn prüfen, statt ihm zu glauben.",
+   "en": "A thought is a guess, not a fact. You may examine it instead of believing it."
+  },
+  {
+   "id": "denkst_du_noch-04",
+   "book": "denkst_du_noch",
+   "de": "Die meisten Sorgen handeln von einer Zukunft, die nie eintritt. Was jetzt gerade wirklich ist, ist meist tragbar.",
+   "en": "Most worries are about a future that never arrives. What is actually here right now is usually bearable."
+  },
+  {
+   "id": "denkst_du_noch-05",
+   "book": "denkst_du_noch",
+   "de": "Wer den Kopf zur Ruhe bringen will, fängt beim Körper an: Atem, Füße auf dem Boden, ein Blick aus dem Fenster.",
+   "en": "To quiet the head, start with the body: breath, feet on the floor, a look out of the window."
+  },
+  {
+   "id": "denkst_du_noch-06",
+   "book": "denkst_du_noch",
+   "de": "Gib der Sorge eine feste Zeit am Tag. Außerhalb dieser Zeit darf sie warten.",
+   "en": "Give worry a fixed time of day. Outside that time, it can wait."
+  },
+  {
+   "id": "denkst_du_noch-07",
+   "book": "denkst_du_noch",
+   "de": "Du musst nicht jeden Gedanken zu Ende denken. Manche dürfen vorbeiziehen wie Wolken.",
+   "en": "You do not have to think every thought through to the end. Some may pass by like clouds."
+  },
+  {
+   "id": "denkst_du_noch-08",
+   "book": "denkst_du_noch",
+   "de": "Perfekt vorbereitet sein ist oft nur ein anderer Name für Aufschieben. Ein kleiner Anfang beendet mehr Grübeln als jede Planung.",
+   "en": "Being perfectly prepared is often just another name for putting off. A small start ends more brooding than any plan."
+  },
+  {
+   "id": "denkst_du_noch-09",
+   "book": "denkst_du_noch",
+   "de": "Was du nicht ändern kannst, darfst du loslassen. Was du ändern kannst, verdient eine Handlung statt einer weiteren Runde Sorgen.",
+   "en": "What you cannot change, you may let go. What you can change deserves an action instead of another round of worry."
+  },
+  {
+   "id": "vielleicht_jetzt-01",
+   "book": "vielleicht_jetzt",
+   "de": "Irgendwann ist kein Datum. Wer auf den richtigen Moment wartet, wartet meist auf sich selbst.",
+   "en": "Someday is not a date. Whoever waits for the right moment is usually waiting for themselves."
+  },
+  {
+   "id": "vielleicht_jetzt-02",
+   "book": "vielleicht_jetzt",
+   "de": "Ein Wunsch, den du seit Jahren verschiebst, verdient wenigstens einen ersten kleinen Schritt in dieser Woche.",
+   "en": "A wish you have postponed for years deserves at least one small first step this week."
+  },
+  {
+   "id": "vielleicht_jetzt-03",
+   "book": "vielleicht_jetzt",
+   "de": "Später ist der Ort, an dem Träume alt werden. Jetzt ist der einzige Ort, an dem sie anfangen können.",
+   "en": "Later is where dreams grow old. Now is the only place where they can begin."
+  },
+  {
+   "id": "vielleicht_jetzt-04",
+   "book": "vielleicht_jetzt",
+   "de": "Eigene Wünsche ernst zu nehmen heißt nicht, egoistisch zu sein, sondern ehrlich.",
+   "en": "Taking your own wishes seriously is not selfish, it is honest."
+  },
+  {
+   "id": "vielleicht_jetzt-05",
+   "book": "vielleicht_jetzt",
+   "de": "Nicht alles muss groß sein. Ein bewusster Abend, ein Spaziergang, ein Anruf sind schon gelebtes Leben.",
+   "en": "Not everything has to be big. A mindful evening, a walk, a phone call are already life being lived."
+  },
+  {
+   "id": "vielleicht_jetzt-06",
+   "book": "vielleicht_jetzt",
+   "de": "Die Angst vor dem Anfang ist fast immer größer als der Anfang selbst.",
+   "en": "The fear of beginning is almost always bigger than the beginning itself."
+  },
+  {
+   "id": "vielleicht_jetzt-07",
+   "book": "vielleicht_jetzt",
+   "de": "Zeit vergeht ohnehin. Die Frage ist nur, ob du sie mit Warten oder mit Leben füllst.",
+   "en": "Time passes anyway. The only question is whether you fill it with waiting or with living."
+  },
+  {
+   "id": "vielleicht_jetzt-08",
+   "book": "vielleicht_jetzt",
+   "de": "Du musst dein Leben nicht umkrempeln, um es bewusster zu führen. Oft reicht es, eine Sache heute statt morgen zu tun.",
+   "en": "You need not overturn your life to live it more consciously. Often it is enough to do one thing today instead of tomorrow."
+  },
+  {
+   "id": "vielleicht_jetzt-09",
+   "book": "vielleicht_jetzt",
+   "de": "Frag dich am Abend nicht nur, was du geschafft hast, sondern was du wirklich erlebt hast.",
+   "en": "In the evening, ask not only what you got done, but what you truly experienced."
+  },
+  {
+   "id": "alles_gut-01",
+   "book": "alles_gut",
+   "de": "Was, wenn es gut wird? ist eine ebenso erlaubte Frage wie: Was, wenn es schiefgeht? Stell sie öfter.",
+   "en": "What if it turns out well? is as legitimate a question as What if it goes wrong? Ask it more often."
+  },
+  {
+   "id": "alles_gut-02",
+   "book": "alles_gut",
+   "de": "Zuversicht ist kein Gefühl, auf das du warten musst. Sie ist eine Entscheidung, die du an schweren Tagen neu triffst.",
+   "en": "Confidence is not a feeling you have to wait for. It is a decision you make again on hard days."
+  },
+  {
+   "id": "alles_gut-03",
+   "book": "alles_gut",
+   "de": "Auch der schwerste Tag hat Stunden, die gut waren. Sie zu bemerken, ist Übung, keine Naivität.",
+   "en": "Even the hardest day has hours that were good. Noticing them is practice, not naivety."
+  },
+  {
+   "id": "alles_gut-04",
+   "book": "alles_gut",
+   "de": "Du musst nicht glauben, dass alles gut wird. Es reicht, heute so zu handeln, als könnte es.",
+   "en": "You need not believe that everything will be fine. It is enough to act today as if it could be."
+  },
+  {
+   "id": "alles_gut-05",
+   "book": "alles_gut",
+   "de": "Innerer Frieden entsteht nicht, wenn alle Probleme gelöst sind, sondern wenn du aufhörst, gegen den Moment zu kämpfen.",
+   "en": "Inner peace does not come when all problems are solved, but when you stop fighting the moment."
+  },
+  {
+   "id": "alles_gut-06",
+   "book": "alles_gut",
+   "de": "Sprich mit dir so, wie du mit einem Freund sprechen würdest, der gerade einen schlechten Tag hat.",
+   "en": "Speak to yourself the way you would speak to a friend who is having a bad day."
+  },
+  {
+   "id": "alles_gut-07",
+   "book": "alles_gut",
+   "de": "Vieles, was heute unlösbar wirkt, hat sich früher schon einmal gelöst. Erinnere dich daran.",
+   "en": "Much of what seems unsolvable today has solved itself before. Remember that."
+  },
+  {
+   "id": "alles_gut-08",
+   "book": "alles_gut",
+   "de": "Ein Impuls am Morgen kann den Ton des Tages setzen. Wähle ihn bewusst, statt ihn dem Zufall zu überlassen.",
+   "en": "One impulse in the morning can set the tone of the day. Choose it deliberately instead of leaving it to chance."
+  },
+  {
+   "id": "alles_gut-09",
+   "book": "alles_gut",
+   "de": "Dankbarkeit für das Kleine ist keine Flucht vor dem Großen, sondern der Boden, auf dem du es trägst.",
+   "en": "Gratitude for small things is no escape from big ones, but the ground on which you carry them."
+  },
+  {
+   "id": "unbezwingbar-01",
+   "book": "unbezwingbar",
+   "de": "Ein Ziel ohne Termin und ohne nächsten Schritt ist ein Wunsch. Mach aus jedem Wunsch einen Plan mit Datum.",
+   "en": "A goal without a date and a next step is a wish. Turn every wish into a plan with a date."
+  },
+  {
+   "id": "unbezwingbar-02",
+   "book": "unbezwingbar",
+   "de": "Disziplin heißt, es auch an den Tagen zu tun, an denen die Motivation nicht mitkommt. Genau diese Tage zählen doppelt.",
+   "en": "Discipline means doing it on the days when motivation does not show up. Those days count double."
+  },
+  {
+   "id": "unbezwingbar-03",
+   "book": "unbezwingbar",
+   "de": "Selbstzweifel sind Meinungen, keine Urteile. Prüfe sie wie jede andere Behauptung.",
+   "en": "Self-doubt is an opinion, not a verdict. Examine it like any other claim."
+  },
+  {
+   "id": "unbezwingbar-04",
+   "book": "unbezwingbar",
+   "de": "Rückschläge sind Informationen über den Weg, nicht über deinen Wert.",
+   "en": "Setbacks are information about the path, not about your worth."
+  },
+  {
+   "id": "unbezwingbar-05",
+   "book": "unbezwingbar",
+   "de": "Große Ziele werden in kleinen Tagesportionen erreicht. Frag abends: Habe ich heute meine Portion geliefert?",
+   "en": "Big goals are reached in small daily portions. Ask in the evening: did I deliver my portion today?"
+  },
+  {
+   "id": "unbezwingbar-06",
+   "book": "unbezwingbar",
+   "de": "Das Leben, das du verdienst, bekommst du nicht geschenkt, du baust es. Deshalb gehört es dir.",
+   "en": "The life you deserve is not handed to you, you build it. That is why it is yours."
+  },
+  {
+   "id": "unbezwingbar-07",
+   "book": "unbezwingbar",
+   "de": "Umgib dich mit Menschen, die an dein Ziel glauben, und erzähle es nicht denen, die es kleinreden.",
+   "en": "Surround yourself with people who believe in your goal, and do not tell it to those who belittle it."
+  },
+  {
+   "id": "unbezwingbar-08",
+   "book": "unbezwingbar",
+   "de": "Wenn es schwierig wird, bist du nicht am Ende, sondern an der Stelle, an der die meisten aufgeben. Geh einen Schritt weiter.",
+   "en": "When it gets hard, you are not at the end but at the point where most people quit. Take one more step."
+  },
+  {
+   "id": "unbezwingbar-09",
+   "book": "unbezwingbar",
+   "de": "Unbezwingbar ist nicht, wer nie fällt, sondern wer jedes Mal wieder aufsteht und weitergeht.",
+   "en": "Unconquerable is not the one who never falls, but the one who gets up every time and goes on."
+  },
+  {
+   "id": "eristik-01",
+   "book": "eristik",
+   "de": "Recht haben und Recht behalten sind zwei Dinge. Im Streit gewinnt oft, wer die Kunstgriffe kennt, nicht wer die Wahrheit hat.",
+   "en": "Being right and winning the argument are two things. In a dispute, the one who knows the tricks often wins, not the one with the truth."
+  },
+  {
+   "id": "eristik-02",
+   "book": "eristik",
+   "de": "Die Eitelkeit lässt niemanden gern zugeben, dass er falsch lag. Rechne damit, bei dir selbst zuerst.",
+   "en": "Vanity lets no one admit gladly that they were wrong. Expect it, in yourself first."
+  },
+  {
+   "id": "eristik-03",
+   "book": "eristik",
+   "de": "Wer deine Behauptung übertreibt oder verallgemeinert, bekämpft nicht dich, sondern eine Puppe. Hol das Gespräch zu deinem Satz zurück.",
+   "en": "Whoever exaggerates or generalises your claim is fighting a puppet, not you. Bring the conversation back to your sentence."
+  },
+  {
+   "id": "eristik-04",
+   "book": "eristik",
+   "de": "Wird jemand plötzlich persönlich und grob, hat er in der Sache meist verloren. Bleib bei der Sache.",
+   "en": "When someone suddenly turns personal and rude, they have usually lost on the substance. Stay on the substance."
+  },
+  {
+   "id": "eristik-05",
+   "book": "eristik",
+   "de": "Ein schöner Name für die eigene Sache und ein hässlicher für die des Gegners ersetzt kein Argument, wirkt aber oft wie eines.",
+   "en": "A pretty name for your own cause and an ugly one for the opponent's replaces no argument, but often works like one."
+  },
+  {
+   "id": "eristik-06",
+   "book": "eristik",
+   "de": "Wer die Zuhörer gewinnt, hat scheinbar gewonnen. Deshalb werden Streitgespräche vor Publikum selten um die Wahrheit geführt.",
+   "en": "Whoever wins the audience appears to have won. That is why debates in front of a crowd are rarely about truth."
+  },
+  {
+   "id": "eristik-07",
+   "book": "eristik",
+   "de": "Themenwechsel, Wortschwall und Fragen in verwirrender Reihenfolge sind Tricks, keine Gründe. Erkenne sie, und sie verlieren ihre Macht.",
+   "en": "Changing the subject, torrents of words and questions in confusing order are tricks, not reasons. Recognise them and they lose their power."
+  },
+  {
+   "id": "eristik-08",
+   "book": "eristik",
+   "de": "Diskutiere nur mit Menschen, die Gründe hören wollen. Mit allen anderen ist Schweigen die klügere Antwort.",
+   "en": "Argue only with people who want to hear reasons. With everyone else, silence is the wiser answer."
+  },
+  {
+   "id": "eristik-09",
+   "book": "eristik",
+   "de": "Die Kunstgriffe zu kennen, dient weniger dem Angriff als der Verteidigung: Du merkst, wenn sie gegen dich gebraucht werden.",
+   "en": "Knowing the tricks serves defence more than attack: you notice when they are used against you."
+  },
+  {
+   "id": "zarathustra-01",
+   "book": "zarathustra",
+   "de": "Der Mensch ist etwas, das überwunden werden soll: nicht bleiben, wer du bist, sondern werden, wer du sein kannst.",
+   "en": "Man is something to be overcome: not staying who you are, but becoming who you can be."
+  },
+  {
+   "id": "zarathustra-02",
+   "book": "zarathustra",
+   "de": "Den Weg gibt es nicht. Es gibt nur deinen Weg, und den findest du nur, indem du ihn gehst.",
+   "en": "The way does not exist. There is only your way, and you find it only by walking it."
+  },
+  {
+   "id": "zarathustra-03",
+   "book": "zarathustra",
+   "de": "Wer schaffen will, muss zuerst Werte zerbrechen können, auch die eigenen von gestern.",
+   "en": "Whoever wants to create must first be able to break values, including their own from yesterday."
+  },
+  {
+   "id": "zarathustra-04",
+   "book": "zarathustra",
+   "de": "Alles Große geschieht abseits vom Markt. Fliehe in deine Einsamkeit, wenn der Lärm der Meinungen dich klein macht.",
+   "en": "Everything great happens away from the marketplace. Flee into your solitude when the noise of opinions makes you small."
+  },
+  {
+   "id": "zarathustra-05",
+   "book": "zarathustra",
+   "de": "Je höher du steigen willst, desto tiefer müssen deine Wurzeln reichen, auch ins Dunkle.",
+   "en": "The higher you want to climb, the deeper your roots must reach, even into the dark."
+  },
+  {
+   "id": "zarathustra-06",
+   "book": "zarathustra",
+   "de": "Man vergilt einem Lehrer schlecht, wenn man immer nur Schüler bleibt. Irgendwann musst du deinen Vorbildern widersprechen.",
+   "en": "You repay a teacher poorly by remaining only a pupil. At some point you must contradict your models."
+  },
+  {
+   "id": "zarathustra-07",
+   "book": "zarathustra",
+   "de": "Sich selbst lieben lernen ist die feinste und längste Kunst: es bei sich aushalten, ohne wegzulaufen.",
+   "en": "Learning to love yourself is the finest and longest art: bearing your own company without running away."
+  },
+  {
+   "id": "zarathustra-08",
+   "book": "zarathustra",
+   "de": "Nicht die Höhe macht schwindlig, sondern der Abhang. Wer hoch will, muss den Blick nach unten aushalten.",
+   "en": "It is not the height that makes you dizzy, but the slope. Whoever wants to go high must bear the look downward."
+  },
+  {
+   "id": "zarathustra-09",
+   "book": "zarathustra",
+   "de": "Ein Ja zum Leben schließt das Schwere ein: Wer sein Leben noch einmal genau so wollen könnte, lebt es ganz.",
+   "en": "A yes to life includes the hard parts: whoever could want their life exactly as it was again lives it fully."
+  },
+  {
+   "id": "zarathustra-10",
+   "book": "zarathustra",
+   "de": "Genügsamkeit kann lauter zum Himmel schreien als jede Sünde. Verlange mehr von dir.",
+   "en": "Contentment can cry to heaven louder than any sin. Demand more of yourself."
   }
  ]
 }

@@ -9,36 +9,35 @@ void main() {
     library = await InsightLibrary.load();
   });
 
-  test(
-    'Datei: zwölf Bücher in drei Regalen, über 100 Erkenntnisse, alles belegt',
-    () {
-      expect(library.books.length, 12);
-      expect(library.tiers.map((t) => t.key), [
-        'normal',
-        'millionaire',
-        'billionaire',
-      ]);
-      expect(library.booksInTier('billionaire').length, 5);
-      expect(library.insights.length, greaterThanOrEqualTo(100));
-      final ids = <String>{};
-      final bookIds = {for (final b in library.books) b.id};
-      for (final i in library.insights) {
-        expect(ids.add(i.id), isTrue, reason: 'doppelte ID ${i.id}');
-        expect(bookIds, contains(i.bookId), reason: i.id);
-        expect(i.de.trim(), isNotEmpty);
-        expect(i.en.trim(), isNotEmpty);
-        expect(i.de.length, lessThan(170), reason: '${i.id} zu lang');
-      }
-      for (final b in library.books) {
-        expect(
-          library.insightsOf(b.id).length,
-          greaterThanOrEqualTo(8),
-          reason: b.id,
-        );
-        expect(library.tierByKey(b.tier), isNotNull, reason: b.id);
-      }
-    },
-  );
+  test('Datei: achtzehn Bücher in drei Regalen, über 150 Erkenntnisse, alles belegt', () {
+    expect(library.books.length, 18);
+    expect(library.tiers.map((t) => t.key), [
+      'normal',
+      'millionaire',
+      'billionaire',
+    ]);
+    expect(library.booksInTier('billionaire').length, 6);
+    expect(library.booksInTier('millionaire').length, 6);
+    expect(library.booksInTier('normal').length, 6);
+    expect(library.insights.length, greaterThanOrEqualTo(150));
+    final ids = <String>{};
+    final bookIds = {for (final b in library.books) b.id};
+    for (final i in library.insights) {
+      expect(ids.add(i.id), isTrue, reason: 'doppelte ID ${i.id}');
+      expect(bookIds, contains(i.bookId), reason: i.id);
+      expect(i.de.trim(), isNotEmpty);
+      expect(i.en.trim(), isNotEmpty);
+      expect(i.de.length, lessThan(170), reason: '${i.id} zu lang');
+    }
+    for (final b in library.books) {
+      expect(
+        library.insightsOf(b.id).length,
+        greaterThanOrEqualTo(8),
+        reason: b.id,
+      );
+      expect(library.tierByKey(b.tier), isNotNull, reason: b.id);
+    }
+  });
 
   test('Erkenntnis des Tages: deterministisch, Nachbartage verschieden', () {
     final day = DateTime(2026, 11, 15);
@@ -61,7 +60,7 @@ void main() {
     expect(counts['millionaire']!, greaterThan(counts['normal']!));
     expect(counts['billionaire']!, greaterThan(365 ~/ 2));
     // Jedes Buch kommt im Jahr vor, keine zwei Tage hintereinander dasselbe.
-    expect({for (final d in schedule) d.book.id}.length, 12);
+    expect({for (final d in schedule) d.book.id}.length, 18);
     for (var i = 1; i < schedule.length; i++) {
       expect(schedule[i].book.id, isNot(schedule[i - 1].book.id));
     }

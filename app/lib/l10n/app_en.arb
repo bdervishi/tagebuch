@@ -452,7 +452,7 @@
   "@insightsPerBook": {"placeholders": {"count": {"type": "int"}}},
   "insightsLicenseNote": "The sentences here are our own free summaries of central ideas, not verbatim quotes. The books are worth reading in full.",
   "insightOpenSemantics": "Open insights",
-  "moreInsightsEmpty": "One thought a day from twelve books; turned off in settings.",
+  "moreInsightsEmpty": "One thought a day from eighteen books; turned off in settings.",
   "insightCalendarTitle": "Remind me daily",
   "insightCalendarBody": "The web app cannot send notifications itself. Instead you get a calendar file with one event per day for a year: its title is the insight of the day, so it appears on the lock screen at the chosen time.",
   "insightCalendarTime": "Time",

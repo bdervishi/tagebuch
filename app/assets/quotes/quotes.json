@@ -1375,6 +1375,120 @@
     "reflection"
    ],
    "motto": true
+  },
+  {
+   "id": "q106",
+   "author": "Friedrich Nietzsche",
+   "years": "1844–1900",
+   "de": "Das ist nun mein Weg, wo ist der eure? Den Weg nämlich, den gibt es nicht.",
+   "en": "This is now my way, where is yours? For the way, that does not exist.",
+   "source": "Also sprach Zarathustra III, Vom Geist der Schwere 2",
+   "themes": [
+    "beginning",
+    "reflection"
+   ],
+   "original": "de"
+  },
+  {
+   "id": "q107",
+   "author": "Friedrich Nietzsche",
+   "years": "1844–1900",
+   "de": "Man muss sich selber lieben lernen, mit einer heilen und gesunden Liebe: dass man es bei sich selber aushalte und nicht umherschweife.",
+   "en": "One must learn to love oneself, with a whole and healthy love: so that one can bear to stay with oneself and not roam about.",
+   "source": "Also sprach Zarathustra III, Vom Geist der Schwere 2",
+   "themes": [
+    "kindness",
+    "calm"
+   ],
+   "original": "de"
+  },
+  {
+   "id": "q108",
+   "author": "Friedrich Nietzsche",
+   "years": "1844–1900",
+   "de": "Man vergilt einem Lehrer schlecht, wenn man immer nur der Schüler bleibt.",
+   "en": "One repays a teacher badly if one always remains only a pupil.",
+   "source": "Also sprach Zarathustra I, Von der schenkenden Tugend 3",
+   "themes": [
+    "learning"
+   ],
+   "original": "de"
+  },
+  {
+   "id": "q109",
+   "author": "Friedrich Nietzsche",
+   "years": "1844–1900",
+   "de": "Abseits vom Markte und vom Ruhme begibt sich alles Große.",
+   "en": "Away from the marketplace and from fame, everything great takes place.",
+   "source": "Also sprach Zarathustra I, Von den Fliegen des Marktes",
+   "themes": [
+    "calm",
+    "goals"
+   ],
+   "original": "de"
+  },
+  {
+   "id": "q110",
+   "author": "Friedrich Nietzsche",
+   "years": "1844–1900",
+   "de": "Wo man nicht mehr lieben kann, da soll man vorübergehen.",
+   "en": "Where one can no longer love, one should pass by.",
+   "source": "Also sprach Zarathustra III, Vom Vorübergehen",
+   "themes": [
+    "kindness",
+    "calm"
+   ],
+   "original": "de"
+  },
+  {
+   "id": "q111",
+   "author": "Friedrich Nietzsche",
+   "years": "1844–1900",
+   "de": "Je mehr er hinauf in die Höhe und Helle will, um so stärker streben seine Wurzeln erdwärts, abwärts, ins Dunkle, Tiefe.",
+   "en": "The more he wants to rise into height and light, the more strongly his roots strive earthward, downward, into the dark, the deep.",
+   "source": "Also sprach Zarathustra I, Vom Baum am Berge",
+   "themes": [
+    "patience",
+    "reflection"
+   ],
+   "original": "de"
+  },
+  {
+   "id": "q112",
+   "author": "Arthur Schopenhauer",
+   "years": "1788–1860",
+   "de": "Eristische Dialektik ist die Kunst zu disputieren, und zwar so zu disputieren, dass man Recht behält.",
+   "en": "Eristic dialectic is the art of disputing, and disputing in such a way that one keeps the upper hand.",
+   "source": "Die Kunst, Recht zu behalten (Eristische Dialektik), Einleitung",
+   "themes": [
+    "learning"
+   ],
+   "original": "de"
+  },
+  {
+   "id": "q113",
+   "author": "Arthur Schopenhauer",
+   "years": "1788–1860",
+   "de": "Wären wir von Grund aus ehrlich, so würden wir bei jeder Debatte bloß darauf ausgehen, die Wahrheit zu Tage zu fördern.",
+   "en": "If we were thoroughly honest, in every debate we would aim at nothing but bringing the truth to light.",
+   "source": "Die Kunst, Recht zu behalten (Eristische Dialektik), Einleitung",
+   "themes": [
+    "reflection",
+    "learning"
+   ],
+   "original": "de"
+  },
+  {
+   "id": "q114",
+   "author": "Arthur Schopenhauer",
+   "years": "1788–1860",
+   "de": "Wenn man merkt, dass der Gegner überlegen ist und man Unrecht behalten wird, so werde man persönlich, beleidigend, grob.",
+   "en": "When one notices that the opponent is superior and one is going to lose, one becomes personal, insulting, rude.",
+   "source": "Die Kunst, Recht zu behalten (Eristische Dialektik), Kunstgriff 38",
+   "themes": [
+    "reflection"
+   ],
+   "original": "de"
   }
  ]
 }

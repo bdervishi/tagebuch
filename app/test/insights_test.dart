@@ -35,7 +35,7 @@ void main() {
       await tester.tap(find.byKey(insightCardKey));
       await tester.pumpAndSettle();
       expect(find.byType(InsightsScreen), findsOneWidget);
-      expect(find.text('Regal: Milliardär · 5 Bücher'), findsOneWidget);
+      expect(find.text('Regal: Milliardär · 6 Bücher'), findsOneWidget);
       // Ein Buch aufklappen zeigt seine Erkenntnisse.
       await tester.scrollUntilVisible(
         find.byKey(insightBookTileKey('zero_to_one')),

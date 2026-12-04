@@ -517,7 +517,7 @@
   "@insightsPerBook": {"placeholders": {"count": {"type": "int"}}},
   "insightsLicenseNote": "Die Sätze hier sind eigene, freie Zusammenfassungen zentraler Gedanken, keine wörtlichen Zitate. Die Bücher lohnen sich im Ganzen.",
   "insightOpenSemantics": "Erkenntnisse öffnen",
-  "moreInsightsEmpty": "Ein Gedanke am Tag aus zwölf Büchern; ausgeschaltet in den Einstellungen.",
+  "moreInsightsEmpty": "Ein Gedanke am Tag aus achtzehn Büchern; ausgeschaltet in den Einstellungen.",
   "insightCalendarTitle": "Täglich erinnern",
   "insightCalendarBody": "Die Web-App kann selbst keine Benachrichtigung schicken. Stattdessen bekommst du eine Kalenderdatei mit einem Termin je Tag für ein Jahr: Der Titel ist die Erkenntnis des Tages, so steht sie zur gewählten Uhrzeit auf dem Sperrbildschirm.",
   "insightCalendarTime": "Uhrzeit",

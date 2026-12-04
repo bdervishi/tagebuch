@@ -23,7 +23,7 @@ Lokales Sprach-Tagebuch für iOS und Android: täglich zu einer selbst gewählte
   - `diary_web` Web-Umsetzungen der Ports: WebCrypto-Master-Key, verschlüsselte Datensätze, Audio- und Buchdateien in IndexedDB, MediaRecorder-Aufnahme, Player, ICS-Erinnerung (Tests laufen im Chromium, je Datei starten; der Sammellauf hängt)
 - `tool/check_no_network.sh`: Netz-Wächter (keine INTERNET-Berechtigung, keine gesperrten Pakete, keine Netzwerk-APIs). Läuft in der CI.
 - `app/assets/quotes/`: gebündelter Zitatenschatz (D20; Regeln in dessen README: nur gemeinfreie Autorinnen und Autoren, eigene Übertragungen, belegte Quellen).
-- `app/assets/insights/`: gebündelte Erkenntnisse aus zwölf Büchern in drei Regalen (D27; Regeln in dessen README: eigene Zusammenfassungen statt Zitate, unter 170 Zeichen, mindestens acht je Buch, Milliardär-Regal gewichtet). Logik und Oberfläche in `app/lib/features/erkenntnisse/`; Erinnerung als Kalenderdatei mit einem Termin je Tag.
+- `app/assets/insights/`: gebündelte Erkenntnisse aus achtzehn Büchern in drei Regalen (D27; Regeln in dessen README: eigene Zusammenfassungen statt Zitate, unter 170 Zeichen, mindestens acht je Buch, Milliardär-Regal gewichtet). Logik und Oberfläche in `app/lib/features/erkenntnisse/`; Erinnerung als Kalenderdatei mit einem Termin je Tag.
 - `app/assets/movement/`: gebündelte Übungen für Bewegungspausen (D24; Regeln in dessen README: Alltagsbewegung ohne Gerät, keine medizinischen Versprechen, Hinweis zu Schmerzen bleibt). Logik und Oberfläche in `app/lib/features/bewegung/`.
 - `models/`, `test_assets/`: nur Manifeste und Skripte, keine Binärdateien, keine echten Aufnahmen.
 
