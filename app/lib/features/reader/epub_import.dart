@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:diary_core/diary_core.dart';
 import 'package:diary_epub/diary_epub.dart';
 import 'package:flutter/material.dart';
@@ -22,11 +24,22 @@ Future<Book?> importEpub(
   WidgetRef ref, {
   String? intoBookId,
 }) async {
-  final l10n = AppLocalizations.of(context);
-  final messenger = ScaffoldMessenger.of(context);
   final services = await ref.read(appServicesProvider.future);
   final bytes = await services.features.pickEpubFile();
   if (bytes == null || !context.mounted) return null;
+  return importEpubBytes(context, ref, bytes, intoBookId: intoBookId);
+}
+
+/// Wie [importEpub], aber mit schon vorhandenen Bytes (Dateiauswahl oder
+/// mitgebrachtes Buch).
+Future<Book?> importEpubBytes(
+  BuildContext context,
+  WidgetRef ref,
+  Uint8List bytes, {
+  String? intoBookId,
+}) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
   final actions = ref.read(bookActionsProvider);
   final EpubImportPlan plan;
   try {

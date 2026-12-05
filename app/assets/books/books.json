@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "books": [
+  {
+   "id": "zarathustra",
+   "title": "Also sprach Zarathustra",
+   "author": "Friedrich Nietzsche",
+   "year": 1883,
+   "language": "de",
+   "file": "assets/books/zarathustra.json"
+  }
+ ]
+}

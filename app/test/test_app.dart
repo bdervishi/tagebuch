@@ -11,6 +11,7 @@ import 'package:tagebuch_app/app/routes.dart';
 import 'package:tagebuch_app/app/shell.dart';
 import 'package:tagebuch_app/data/settings_notifier.dart';
 import 'package:tagebuch_app/features/erkenntnisse/insight_library.dart';
+import 'package:tagebuch_app/features/lesebuch/bundled_books.dart';
 import 'package:tagebuch_app/features/erkenntnisse/insight_providers.dart';
 import 'package:tagebuch_app/features/bewegung/movement_library.dart';
 import 'package:tagebuch_app/features/bewegung/movement_providers.dart';
@@ -97,6 +98,7 @@ class TestServices {
     this.quoteLibrary,
     this.movementLibrary,
     this.insightLibrary,
+    this.bundledBooks,
     this.clock = const SystemClock(),
     AudioRecorderPort? recorder,
     Future<void> Function()? sttReset,
@@ -276,6 +278,7 @@ class TestServices {
 
   /// Erkenntnisse aus Büchern (D27); ohne Angabe leer, also keine Karte.
   final InsightLibrary? insightLibrary;
+  final BundledBookLibrary? bundledBooks;
   final InMemoryAudioFiles audioFiles = InMemoryAudioFiles();
 
   /// Buchdateien des E-Readers (D25), nur im Speicher.
@@ -310,6 +313,10 @@ class TestServices {
     // Erkenntnisse (D27): wie der Zitatenschatz fest statt aus dem Asset.
     insightLibraryProvider.overrideWith(
       (ref) async => insightLibrary ?? InsightLibrary.empty,
+    ),
+    // Mitgebrachte Bücher (D25): standardmäßig keine.
+    bundledBooksProvider.overrideWith(
+      (ref) async => bundledBooks ?? BundledBookLibrary.empty,
     ),
     platformFeaturesProvider.overrideWithValue(services.features),
   ];

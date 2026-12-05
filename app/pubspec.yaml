@@ -126,6 +126,9 @@ flutter:
     - assets/quotes/quotes.json
     - assets/insights/insights.json
     - assets/movement/exercises.json
+    # Mitgebrachte gemeinfreie Bücher als Kapitel-JSON (D25; assets/books/README.md).
+    - assets/books/books.json
+    - assets/books/zarathustra.json
 
   # Gebündelte Schrift (SIL Open Font License, assets/fonts/OFL-Inter.txt), damit Flutter Web
   # keine Schriften von einem CDN nachlädt (D14/D16: keine Verbindungen außer zum eigenen Origin).

@@ -98,10 +98,14 @@ fi
 # Kalenderdienste erlaubt (Positivliste = CalendarLinks.allowedHosts). Sie werden nie von der App
 # geladen, sondern auf Tipp der Nutzerin vom Browser geöffnet (PlatformFeatures.openExternalLink).
 # Kommentarzeilen sind ausgenommen; jede andere URL im Code ist ein Befund.
+# Ausnahme: XML-Namensräume des EPUB-Formats (OPF, OPS, XHTML, Dublin Core) in diary_epub sind
+# Kennungen im geschriebenen Dokument, keine Adressen; nichts lädt sie (EpubWriter, D25 Punkt 9).
 allowed_hosts='calendar\.google\.com|outlook\.live\.com|outlook\.office\.com'
+xml_namespaces='xmlns(:[a-z]+)?="http://(www\.idpf\.org/2007/(opf|ops)|www\.w3\.org/1999/xhtml|purl\.org/dc/elements/1\.1/)"'
 if grep -rnE "https?://" --include='*.dart' app/lib packages/*/lib 2>/dev/null \
      | grep -vE "^[^:]+:[0-9]+:\s*///?" \
-     | grep -vE "$allowed_hosts" ; then
+     | grep -vE "$allowed_hosts" \
+     | grep -vE "$xml_namespaces" ; then
   bad "Absolute URL im Dart-Code außerhalb der Positivliste (siehe oben)"
 fi
 # Öffnen externer Links nur über die eine Stelle in diary_web (openInNewTab), nirgends sonst.
