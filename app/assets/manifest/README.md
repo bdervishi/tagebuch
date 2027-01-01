@@ -1,6 +1,6 @@
 # Lektionen zum Wunschbild
 
-`lessons.json`: zwölf eigene Lektionen für die Funktion "Wunschbild" (D28; eine je Tag ab dem Einschalten, danach bleibt die zwölfte stehen). Je Lektion `id`, `day` (1 bis 12), `title`, `body` und `task`, jeweils `de` und `en`.
+`lessons.json`: dreizehn eigene Lektionen für die Funktion "Wunschbild" (D28; eine je Tag ab dem Einschalten, danach bleibt die dreizehnte stehen; Lektion 7 "Es geht auch rückwärts" und Lektion 9 "Die Morgen-Minute" kamen am 1. 1. 2027 aus einem zweiten Video des Inhabers dazu). Je Lektion `id`, `day` (1 bis 13), `title`, `body` und `task`, jeweils `de` und `en`.
 
 Regeln:
 

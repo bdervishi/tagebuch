@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/bewegung/movement_library.dart';
+import '../features/wunschbild/lesson_library.dart';
 import '../features/reader/reader_theme.dart';
 import '../features/zitate/quote_library.dart';
 import '../services/app_services.dart';
@@ -62,6 +63,9 @@ class AppSettings {
     this.manifestMinutes = 5,
     this.manifestCourseStart,
     this.manifestDismissedOn,
+    this.manifestMorningEnabled = false,
+    this.manifestMorningTime = const TimeOfDay(hour: 7, minute: 0),
+    this.manifestMorningDismissedOn,
     this.readerFontScale = 1.0,
     this.readerLineHeight = 1.5,
     this.readerTheme = ReaderTheme.system,
@@ -115,6 +119,11 @@ class AppSettings {
   static const keyManifestMinutes = 'manifestMinutes';
   static const keyManifestCourseStart = 'manifestCourseStart';
   static const keyManifestDismissedOn = 'manifestDismissedOn';
+
+  /// Morgen-Minute (D28 Punkt 8): an/aus, Uhrzeit `HH:mm`, "Heute nicht".
+  static const keyManifestMorningEnabled = 'manifestMorningEnabled';
+  static const keyManifestMorningTime = 'manifestMorningTime';
+  static const keyManifestMorningDismissedOn = 'manifestMorningDismissedOn';
 
   /// Erlaubte Sitzungslängen in Minuten.
   static const List<int> manifestMinuteOptions = [3, 5, 10];
@@ -206,13 +215,16 @@ class AppSettings {
   final int manifestMinutes;
   final LocalDay? manifestCourseStart;
   final LocalDay? manifestDismissedOn;
+  final bool manifestMorningEnabled;
+  final TimeOfDay manifestMorningTime;
+  final LocalDay? manifestMorningDismissedOn;
 
-  /// Lektion des Tages (1 bis 12) ab dem Kursstart; `null` ohne Start.
+  /// Lektion des Tages (1 bis 13) ab dem Kursstart; `null` ohne Start.
   int? manifestLessonDay(LocalDay today) {
     final start = manifestCourseStart;
     if (start == null) return null;
     final days = today.startOfDay.difference(start.startOfDay).inDays;
-    return (days + 1).clamp(1, 12);
+    return (days + 1).clamp(1, LessonLibrary.courseDays);
   }
 
   /// Schriftgröße im Reader als Faktor (D25), 0,8 bis 2,0.
@@ -282,6 +294,14 @@ class AppSettings {
       manifestMinutes: _minutes(await repo.get(keyManifestMinutes)),
       manifestCourseStart: _parseDay(await repo.get(keyManifestCourseStart)),
       manifestDismissedOn: _parseDay(await repo.get(keyManifestDismissedOn)),
+      manifestMorningEnabled:
+          await repo.get(keyManifestMorningEnabled) == 'true',
+      manifestMorningTime:
+          _parseTime(await repo.get(keyManifestMorningTime)) ??
+          const TimeOfDay(hour: 7, minute: 0),
+      manifestMorningDismissedOn: _parseDay(
+        await repo.get(keyManifestMorningDismissedOn),
+      ),
       readerFontScale: _clampedDouble(
         await repo.get(keyReaderFontScale),
         1.0,
@@ -384,6 +404,9 @@ class AppSettings {
     int? manifestMinutes,
     Object? manifestCourseStart = _unset,
     Object? manifestDismissedOn = _unset,
+    bool? manifestMorningEnabled,
+    TimeOfDay? manifestMorningTime,
+    Object? manifestMorningDismissedOn = _unset,
     double? readerFontScale,
     double? readerLineHeight,
     ReaderTheme? readerTheme,
@@ -423,6 +446,12 @@ class AppSettings {
       manifestDismissedOn: identical(manifestDismissedOn, _unset)
           ? this.manifestDismissedOn
           : manifestDismissedOn as LocalDay?,
+      manifestMorningEnabled:
+          manifestMorningEnabled ?? this.manifestMorningEnabled,
+      manifestMorningTime: manifestMorningTime ?? this.manifestMorningTime,
+      manifestMorningDismissedOn: identical(manifestMorningDismissedOn, _unset)
+          ? this.manifestMorningDismissedOn
+          : manifestMorningDismissedOn as LocalDay?,
       readerFontScale: readerFontScale ?? this.readerFontScale,
       readerLineHeight: readerLineHeight ?? this.readerLineHeight,
       readerTheme: readerTheme ?? this.readerTheme,
@@ -600,6 +629,23 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
       (repo) => repo.set(AppSettings.keyVisions, Vision.encodeList(next)),
     );
   }
+
+  Future<void> setManifestMorningEnabled(bool value) => _update(
+    _current.copyWith(manifestMorningEnabled: value),
+    (repo) => repo.set(AppSettings.keyManifestMorningEnabled, '$value'),
+  );
+
+  Future<void> setManifestMorningTime(TimeOfDay time) => _update(
+    _current.copyWith(manifestMorningTime: time),
+    (repo) =>
+        repo.set(AppSettings.keyManifestMorningTime, AppSettings.timeKey(time)),
+  );
+
+  /// "Heute nicht" für die Karte "Morgen-Minute".
+  Future<void> dismissMorning(LocalDay day) => _update(
+    _current.copyWith(manifestMorningDismissedOn: day),
+    (repo) => repo.set(AppSettings.keyManifestMorningDismissedOn, day.iso),
+  );
 
   /// "Heute nicht" für die Karte "Dein Wunschbild".
   Future<void> dismissManifest(LocalDay day) => _update(

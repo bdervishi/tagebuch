@@ -24,6 +24,8 @@ const Key manifestSwitchKey = Key('manifest-switch');
 const Key manifestTimeKey = Key('manifest-time');
 const Key manifestMinutesKey = Key('manifest-minutes');
 const Key manifestCalendarKey = Key('manifest-calendar');
+const Key manifestMorningSwitchKey = Key('manifest-morning-switch');
+const Key manifestMorningTimeKey = Key('manifest-morning-time');
 const Key manifestLessonCardKey = Key('manifest-lesson');
 const Key manifestAllLessonsKey = Key('manifest-all-lessons');
 const Key visionAddKey = Key('vision-add');
@@ -55,10 +57,22 @@ class ManifestScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _pickMorningTime(
+    BuildContext context,
+    WidgetRef ref,
+    TimeOfDay t,
+  ) async {
+    final picked = await showTimePicker(context: context, initialTime: t);
+    if (picked != null) {
+      await ref.read(settingsProvider.notifier).setManifestMorningTime(picked);
+    }
+  }
+
   Future<void> _calendar(
     BuildContext context,
     WidgetRef ref,
     TimeOfDay t,
+    TimeOfDay? morning,
   ) async {
     final services = await ref.read(appServicesProvider.future);
     if (!context.mounted) return;
@@ -66,6 +80,7 @@ class ManifestScreen extends ConsumerWidget {
       context,
       features: services.features,
       time: t,
+      morningTime: morning,
     );
   }
 
@@ -207,12 +222,49 @@ class ManifestScreen extends ConsumerWidget {
               ),
               Reveal(
                 index: index++,
+                child: SwitchListTile(
+                  key: manifestMorningSwitchKey,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.morningTitle),
+                  subtitle: Text(l10n.morningEnabledSubtitle),
+                  value: settings.manifestMorningEnabled,
+                  onChanged: (v) => ref
+                      .read(settingsProvider.notifier)
+                      .setManifestMorningEnabled(v),
+                ),
+              ),
+              if (settings.manifestMorningEnabled)
+                Reveal(
+                  index: index++,
+                  child: ListTile(
+                    key: manifestMorningTimeKey,
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.wb_twilight),
+                    title: Text(l10n.morningTimeLabel),
+                    subtitle: Text(
+                      ManifestTexts.time(context, settings.manifestMorningTime),
+                    ),
+                    onTap: () => _pickMorningTime(
+                      context,
+                      ref,
+                      settings.manifestMorningTime,
+                    ),
+                  ),
+                ),
+              Reveal(
+                index: index++,
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
                     key: manifestCalendarKey,
-                    onPressed: () =>
-                        _calendar(context, ref, settings.manifestTime),
+                    onPressed: () => _calendar(
+                      context,
+                      ref,
+                      settings.manifestTime,
+                      settings.manifestMorningEnabled
+                          ? settings.manifestMorningTime
+                          : null,
+                    ),
                     icon: const Icon(Icons.event_repeat),
                     label: Text(l10n.movementCalendarButton),
                   ),

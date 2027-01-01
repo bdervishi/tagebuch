@@ -31,6 +31,19 @@ abstract final class ReviewPrompts {
   /// Die vier Impulse in Reihenfolge.
   static const List<String> review = [free, good, lesson, next];
 
+  /// Fünfter Impuls, nur mit eingeschaltetem Wunschbild (D28 Punkt 9):
+  /// "Wo hast du dich heute so verhalten, als wäre es schon da?"
+  static const String asIf = 'as_if';
+
+  /// Die Impulse des Rückblicks, mit [asIf] als fünftem, wenn das Wunschbild
+  /// an ist.
+  static List<String> reviewWith({required bool asIf}) =>
+      asIf ? const [free, good, lesson, next, ReviewPrompts.asIf] : review;
+
+  /// Als-ob-Schritt aus der Morgen-Minute (D28 Punkt 8): "Was tust du heute,
+  /// als wäre es schon da?" Sichtbar in "Dein Tag", keine Tagebuchworte.
+  static const String act = 'manifest_act';
+
   /// Kurznotiz über den Tag (D22): ein kurzer getippter Text mit Uhrzeit,
   /// beliebig viele je Tag. Kein Impuls des Rückblicks, aber sichtbar,
   /// durchsuchbar und im Export enthalten wie jede andere Notiz.
@@ -47,7 +60,7 @@ abstract final class ReviewPrompts {
 
   /// Wahr für Notizen, die keine Tagebuchworte sind (Übung, Sitzung).
   static bool isActivity(String? promptKey) =>
-      promptKey == movement || promptKey == manifest;
+      promptKey == movement || promptKey == manifest || promptKey == act;
 
   /// Projekt (D26): "Was habe ich gemacht?" Notiz mit `projectId`; sichtbar
   /// im Eintrag, in "Dein Tag", im Wochenrückblick und beim Projekt.

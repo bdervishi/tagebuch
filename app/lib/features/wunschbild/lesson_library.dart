@@ -52,7 +52,7 @@ class LessonLibrary {
 
   static const LessonLibrary empty = LessonLibrary(lessons: []);
   static const String assetPath = 'assets/manifest/lessons.json';
-  static const int courseDays = 12;
+  static const int courseDays = 13;
 
   final List<Lesson> lessons;
 

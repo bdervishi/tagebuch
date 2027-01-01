@@ -2,53 +2,213 @@
  "version": 1,
  "license": "Eigene Texte (CC0 für die Formulierungen hier).",
  "lessons": [
-  {"id": "l01", "day": 1,
-   "title": {"de": "Vorstellen allein reicht nicht", "en": "Imagining alone is not enough"},
-   "body": {"de": "Viele schließen die Augen, sehen ein schönes Bild, öffnen sie wieder, und der Tag läuft weiter wie immer. Das Bild war kurz da, die Gewohnheiten bleiben. Die Sitzung macht etwas anderes: Sie lässt dich in Ruhe ankommen und ein Wunschbild so lange und so genau erleben, dass es sich vertraut anfühlt. Vertrautes erkennst du im Alltag wieder, und du handelst eher danach.", "en": "Many close their eyes, see a pleasant picture, open them again, and the day goes on as always. The picture was there for a moment, the habits remain. The session does something different: it lets you settle into calm and experience a vision long and precisely enough that it feels familiar. You recognise the familiar in daily life, and you are more likely to act on it."},
-   "task": {"de": "Schreib dein erstes Wunschbild in drei Sätzen, in der Gegenwart: Was ist, wenn es erreicht ist?", "en": "Write your first vision in three sentences, in the present tense: what is true once it is reached?"}},
-  {"id": "l02", "day": 2,
-   "title": {"de": "Die Zitrone", "en": "The lemon"},
-   "body": {"de": "Stell dir vor, du beißt in eine saure Zitrone. Wenn du es lebhaft tust, läuft dir das Wasser im Mund zusammen. Dein Körper reagiert auf eine Vorstellung, als wäre sie echt. Das gilt nicht nur für Zitronen, sondern auch für Ruhe, Mut und Zuversicht. Je genauer das Bild, desto deutlicher die Antwort des Körpers.", "en": "Imagine biting into a sour lemon. If you do it vividly, your mouth waters. Your body responds to an image as if it were real. That holds not only for lemons but also for calm, courage and confidence. The more precise the picture, the clearer the body's answer."},
-   "task": {"de": "Mach heute eine Sitzung und achte in der Phase Erleben auf eine Körperempfindung: Wärme, Weite, ein Lächeln.", "en": "Do a session today and, in the experience phase, notice one bodily sensation: warmth, openness, a smile."}},
-  {"id": "l03", "day": 3,
-   "title": {"de": "Entspannung ist die Tür", "en": "Relaxation is the door"},
-   "body": {"de": "Ein angespannter Kopf prüft jedes Bild sofort: Geht nicht, zu spät, nicht für mich. In tiefer Ruhe wird diese Prüfung leiser. Deshalb beginnt jede Sitzung mit Atem und dem Hinabzählen. Atme länger aus als ein; das signalisiert dem Körper, dass nichts zu tun ist. Erst dann kommt das Wunschbild.", "en": "A tense mind checks every picture at once: impossible, too late, not for me. In deep calm that checking grows quieter. That is why every session begins with breath and counting down. Breathe out longer than in; that tells the body there is nothing to do. Only then comes the vision."},
-   "task": {"de": "Sitzung mit 5 Minuten. Zähl beim Hinabzählen innerlich mit und lass mit jeder Zahl die Schultern etwas sinken.", "en": "A five-minute session. Count down inwardly and let your shoulders drop a little with each number."}},
-  {"id": "l04", "day": 4,
-   "title": {"de": "Gegenwart statt Zukunft", "en": "Present instead of future"},
-   "body": {"de": "„Ich werde einmal …“ hält das Bild auf Abstand. „Ich wache auf und …“ holt es her. Schreib dein Wunschbild so, als wäre es heute Morgen passiert: kleine, konkrete Dinge, in der Gegenwart, ohne Vergleiche und ohne Zahlen, die du erst erreichen musst.", "en": "\"One day I will…\" keeps the picture at a distance. \"I wake up and…\" brings it close. Write your vision as if it happened this morning: small, concrete things, in the present tense, without comparisons and without numbers you still have to reach."},
-   "task": {"de": "Schreib dein Wunschbild um: jede Zukunftsform in Gegenwart, jedes „ich will“ in „ich bin“ oder „ich habe“.", "en": "Rewrite your vision: every future tense into present, every \"I want\" into \"I am\" or \"I have\"."}},
-  {"id": "l05", "day": 5,
-   "title": {"de": "Alle Sinne", "en": "All the senses"},
-   "body": {"de": "Ein Bild ohne Geräusch, Geruch und Berührung bleibt flach. Was hörst du in deinem Wunschbild: Vögel, Stimmen, Stille? Was riechst du: Kaffee, Regen, frische Wäsche? Was spürst du unter den Füßen, in den Händen? Je mehr Sinne beteiligt sind, desto länger bleibt das Bild bei dir.", "en": "A picture without sound, smell and touch stays flat. What do you hear in your vision: birds, voices, silence? What do you smell: coffee, rain, fresh laundry? What do you feel under your feet, in your hands? The more senses take part, the longer the picture stays with you."},
-   "task": {"de": "Ergänze je Sinn ein Detail in deinem Wunschbild: ein Geräusch, ein Geruch, eine Berührung.", "en": "Add one detail per sense to your vision: a sound, a smell, a touch."}},
-  {"id": "l06", "day": 6,
-   "title": {"de": "Das Gefühl zuerst", "en": "The feeling first"},
-   "body": {"de": "Hinter jedem Wunsch steht ein Gefühl: Sicherheit, Freiheit, Nähe, Stolz, Ruhe. Das Haus, der Partner, das Konto sind Wege dorthin. In der Sitzung geht es um das Gefühl selbst. Wenn du es heute schon spüren kannst, und sei es kurz, weißt du, wonach du suchst, und erkennst es auch auf anderen Wegen.", "en": "Behind every wish is a feeling: safety, freedom, closeness, pride, calm. The house, the partner, the account are roads to it. The session is about the feeling itself. If you can feel it today, even briefly, you know what you are looking for, and you recognise it on other roads too."},
-   "task": {"de": "Schreib einen Satz ans Ende deines Wunschbilds, der nur das Gefühl beschreibt: „Ich fühle mich …“", "en": "Add one sentence to the end of your vision that describes only the feeling: \"I feel…\""}},
-  {"id": "l07", "day": 7,
-   "title": {"de": "Der Anker", "en": "The anchor"},
-   "body": {"de": "Am Ende jeder Sitzung legst du eine Hand aufs Herz und sagst innerlich einen kurzen Satz. Mit der Zeit verbindet sich diese Geste mit der Ruhe und dem Bild. Tagsüber genügt dann die Geste, um einen Moment davon zurückzuholen, im Bus, vor einem Gespräch, am Abend.", "en": "At the end of every session you put a hand on your heart and say a short sentence inwardly. Over time this gesture becomes linked with the calm and the picture. During the day the gesture alone then brings back a moment of it, on the bus, before a conversation, in the evening."},
-   "task": {"de": "Wähle deinen Satz für den Anker, höchstens fünf Worte, und benutze ihn heute einmal außerhalb der Sitzung.", "en": "Choose your anchor sentence, five words at most, and use it once today outside the session."}},
-  {"id": "l08", "day": 8,
-   "title": {"de": "Der Wecker-Moment", "en": "The alarm-clock moment"},
-   "body": {"de": "Der Wecker klingelt, die Hand greift zum Handy, und der erste Gedanke des Tages gehört fremden Nachrichten. Dieser Moment ist wertvoll, weil der Kopf noch weich ist. Drei Atemzüge und der Anker, bevor du das Handy nimmst, geben dem Tag eine andere Richtung. Nicht länger, nur zuerst.", "en": "The alarm rings, the hand reaches for the phone, and the first thought of the day belongs to other people's news. This moment is valuable because the mind is still soft. Three breaths and the anchor before you pick up the phone give the day a different direction. Not longer, just first."},
-   "task": {"de": "Morgen früh: erst drei Atemzüge und der Anker, dann das Handy. Notiere abends, wie es war.", "en": "Tomorrow morning: three breaths and the anchor first, then the phone. Note in the evening how it went."}},
-  {"id": "l09", "day": 9,
-   "title": {"de": "Der Stau-Moment", "en": "The traffic-jam moment"},
-   "body": {"de": "Stau, Warteschlange, ein Gespräch, das nicht vorangeht: Die Hände werden fest, der Atem flach. Genau hier übst du im Alltag. Die Anspannung ist das Signal, nicht der Gegner. Ausatmen, Hände lockern, Anker. Du änderst den Stau nicht, aber du bestimmst, wer darin sitzt.", "en": "Traffic jam, queue, a conversation that goes nowhere: hands tighten, breath gets shallow. This is exactly where you practise in daily life. The tension is the signal, not the enemy. Breathe out, loosen the hands, anchor. You do not change the jam, but you decide who sits in it."},
-   "task": {"de": "Wende den Anker heute einmal in einem angespannten Moment an und halte abends fest, was sich geändert hat.", "en": "Use the anchor once today in a tense moment and note in the evening what changed."}},
-  {"id": "l10", "day": 10,
-   "title": {"de": "Zweifel gehören dazu", "en": "Doubt is part of it"},
-   "body": {"de": "Irgendwann meldet sich die Stimme: Das ist doch Unsinn. Das ist normal und kein Zeichen, dass du etwas falsch machst. Kämpfe nicht gegen den Zweifel, gib ihm einen Satz und lass ihn vorbeiziehen wie eine Wolke. Dann zurück zum Bild. Die Übung ist nicht, keinen Zweifel zu haben, sondern zurückzukehren.", "en": "At some point the voice speaks up: this is nonsense. That is normal and no sign you are doing something wrong. Do not fight the doubt; give it one sentence and let it pass like a cloud. Then back to the picture. The practice is not having no doubt, but returning."},
-   "task": {"de": "Notiere heute einen Zweifel in einem Satz und daneben den kleinsten nächsten Schritt, der trotzdem möglich ist.", "en": "Note one doubt today in a single sentence and next to it the smallest next step that is possible anyway."}},
-  {"id": "l11", "day": 11,
-   "title": {"de": "Vom Bild zum Schritt", "en": "From picture to step"},
-   "body": {"de": "Ein Wunschbild ohne Schritt bleibt ein schöner Abend. Frag dich nach der Sitzung: Was würde die Person in meinem Bild morgen tun, ganz klein? Eine Mail, ein Anruf, zwanzig Minuten an einer Sache. Trag es als Schritt für morgen ein. Das Bild gibt die Richtung, der Schritt den Boden.", "en": "A vision without a step remains a pleasant evening. After the session ask yourself: what would the person in my picture do tomorrow, in a very small way? An email, a call, twenty minutes on one thing. Enter it as your step for tomorrow. The picture gives the direction, the step the ground."},
-   "task": {"de": "Trag nach der Sitzung einen Schritt für morgen ein, der zu deinem Wunschbild passt und unter zwanzig Minuten dauert.", "en": "After the session, enter a step for tomorrow that fits your vision and takes under twenty minutes."}},
-  {"id": "l12", "day": 12,
-   "title": {"de": "Weitergehen", "en": "Going on"},
-   "body": {"de": "Zwölf Tage sind ein Anfang. Kurz und täglich wirkt mehr als lang und selten. Lass die Sitzung zu einer festen Zeit stehen, am besten vor dem Schlafen oder direkt nach dem Aufwachen. Prüfe alle paar Wochen, ob dein Wunschbild noch stimmt; Wünsche dürfen sich ändern. Und behalte die Sätze für den Anker, sie tragen dich durch den Tag.", "en": "Twelve days are a beginning. Short and daily does more than long and rare. Keep the session at a fixed time, ideally before sleep or right after waking. Every few weeks check whether your vision still fits; wishes may change. And keep the anchor sentences, they carry you through the day."},
-   "task": {"de": "Lege deine feste Zeit für die nächsten Wochen fest und stelle die Erinnerung im Kalender ein.", "en": "Set your fixed time for the coming weeks and create the calendar reminder."}}
+  {
+   "id": "l01",
+   "day": 1,
+   "title": {
+    "de": "Vorstellen allein reicht nicht",
+    "en": "Imagining alone is not enough"
+   },
+   "body": {
+    "de": "Viele schließen die Augen, sehen ein schönes Bild, öffnen sie wieder, und der Tag läuft weiter wie immer. Das Bild war kurz da, die Gewohnheiten bleiben. Die Sitzung macht etwas anderes: Sie lässt dich in Ruhe ankommen und ein Wunschbild so lange und so genau erleben, dass es sich vertraut anfühlt. Vertrautes erkennst du im Alltag wieder, und du handelst eher danach.",
+    "en": "Many close their eyes, see a pleasant picture, open them again, and the day goes on as always. The picture was there for a moment, the habits remain. The session does something different: it lets you settle into calm and experience a vision long and precisely enough that it feels familiar. You recognise the familiar in daily life, and you are more likely to act on it."
+   },
+   "task": {
+    "de": "Schreib dein erstes Wunschbild in drei Sätzen, in der Gegenwart: Was ist, wenn es erreicht ist?",
+    "en": "Write your first vision in three sentences, in the present tense: what is true once it is reached?"
+   }
+  },
+  {
+   "id": "l02",
+   "day": 2,
+   "title": {
+    "de": "Die Zitrone",
+    "en": "The lemon"
+   },
+   "body": {
+    "de": "Stell dir vor, du beißt in eine saure Zitrone. Wenn du es lebhaft tust, läuft dir das Wasser im Mund zusammen. Dein Körper reagiert auf eine Vorstellung, als wäre sie echt. Das gilt nicht nur für Zitronen, sondern auch für Ruhe, Mut und Zuversicht. Je genauer das Bild, desto deutlicher die Antwort des Körpers.",
+    "en": "Imagine biting into a sour lemon. If you do it vividly, your mouth waters. Your body responds to an image as if it were real. That holds not only for lemons but also for calm, courage and confidence. The more precise the picture, the clearer the body's answer."
+   },
+   "task": {
+    "de": "Mach heute eine Sitzung und achte in der Phase Erleben auf eine Körperempfindung: Wärme, Weite, ein Lächeln.",
+    "en": "Do a session today and, in the experience phase, notice one bodily sensation: warmth, openness, a smile."
+   }
+  },
+  {
+   "id": "l03",
+   "day": 3,
+   "title": {
+    "de": "Entspannung ist die Tür",
+    "en": "Relaxation is the door"
+   },
+   "body": {
+    "de": "Ein angespannter Kopf prüft jedes Bild sofort: Geht nicht, zu spät, nicht für mich. In tiefer Ruhe wird diese Prüfung leiser. Deshalb beginnt jede Sitzung mit Atem und dem Hinabzählen. Atme länger aus als ein; das signalisiert dem Körper, dass nichts zu tun ist. Erst dann kommt das Wunschbild.",
+    "en": "A tense mind checks every picture at once: impossible, too late, not for me. In deep calm that checking grows quieter. That is why every session begins with breath and counting down. Breathe out longer than in; that tells the body there is nothing to do. Only then comes the vision."
+   },
+   "task": {
+    "de": "Sitzung mit 5 Minuten. Zähl beim Hinabzählen innerlich mit und lass mit jeder Zahl die Schultern etwas sinken.",
+    "en": "A five-minute session. Count down inwardly and let your shoulders drop a little with each number."
+   }
+  },
+  {
+   "id": "l04",
+   "day": 4,
+   "title": {
+    "de": "Gegenwart statt Zukunft",
+    "en": "Present instead of future"
+   },
+   "body": {
+    "de": "„Ich werde einmal …“ hält das Bild auf Abstand. „Ich wache auf und …“ holt es her. Schreib dein Wunschbild so, als wäre es heute Morgen passiert: kleine, konkrete Dinge, in der Gegenwart, ohne Vergleiche und ohne Zahlen, die du erst erreichen musst.",
+    "en": "\"One day I will…\" keeps the picture at a distance. \"I wake up and…\" brings it close. Write your vision as if it happened this morning: small, concrete things, in the present tense, without comparisons and without numbers you still have to reach."
+   },
+   "task": {
+    "de": "Schreib dein Wunschbild um: jede Zukunftsform in Gegenwart, jedes „ich will“ in „ich bin“ oder „ich habe“.",
+    "en": "Rewrite your vision: every future tense into present, every \"I want\" into \"I am\" or \"I have\"."
+   }
+  },
+  {
+   "id": "l05",
+   "day": 5,
+   "title": {
+    "de": "Alle Sinne",
+    "en": "All the senses"
+   },
+   "body": {
+    "de": "Ein Bild ohne Geräusch, Geruch und Berührung bleibt flach. Was hörst du in deinem Wunschbild: Vögel, Stimmen, Stille? Was riechst du: Kaffee, Regen, frische Wäsche? Was spürst du unter den Füßen, in den Händen? Je mehr Sinne beteiligt sind, desto länger bleibt das Bild bei dir.",
+    "en": "A picture without sound, smell and touch stays flat. What do you hear in your vision: birds, voices, silence? What do you smell: coffee, rain, fresh laundry? What do you feel under your feet, in your hands? The more senses take part, the longer the picture stays with you."
+   },
+   "task": {
+    "de": "Ergänze je Sinn ein Detail in deinem Wunschbild: ein Geräusch, ein Geruch, eine Berührung.",
+    "en": "Add one detail per sense to your vision: a sound, a smell, a touch."
+   }
+  },
+  {
+   "id": "l06",
+   "day": 6,
+   "title": {
+    "de": "Das Gefühl zuerst",
+    "en": "The feeling first"
+   },
+   "body": {
+    "de": "Hinter jedem Wunsch steht ein Gefühl: Sicherheit, Freiheit, Nähe, Stolz, Ruhe. Das Haus, der Partner, das Konto sind Wege dorthin. In der Sitzung geht es um das Gefühl selbst. Wenn du es heute schon spüren kannst, und sei es kurz, weißt du, wonach du suchst, und erkennst es auch auf anderen Wegen.",
+    "en": "Behind every wish is a feeling: safety, freedom, closeness, pride, calm. The house, the partner, the account are roads to it. The session is about the feeling itself. If you can feel it today, even briefly, you know what you are looking for, and you recognise it on other roads too."
+   },
+   "task": {
+    "de": "Schreib einen Satz ans Ende deines Wunschbilds, der nur das Gefühl beschreibt: „Ich fühle mich …“",
+    "en": "Add one sentence to the end of your vision that describes only the feeling: \"I feel…\""
+   }
+  },
+  {
+   "id": "l07",
+   "day": 7,
+   "title": {
+    "de": "Es geht auch rückwärts",
+    "en": "It also works backwards"
+   },
+   "body": {
+    "de": "Erfolg macht sicher, Liebe macht glücklich, Vermögen macht frei. Das kennt jeder. Der umgekehrte Weg ist weniger bekannt: Wer sich heute schon sicher fühlt, entscheidet anders, spricht anders, geht anders in ein Gespräch. Und andere Entscheidungen bringen andere Ergebnisse. Das Gefühl ändert nicht die Welt, es ändert dein Verhalten, und das ändert, was zurückkommt. Du musst also nicht auf das Ergebnis warten, um das Gefühl zu erleben.",
+    "en": "Success brings security, love brings happiness, wealth brings freedom. Everyone knows that. The reverse road is less known: whoever already feels secure today decides differently, speaks differently, walks into a conversation differently. And different decisions bring different results. The feeling does not change the world, it changes your behaviour, and that changes what comes back. So you need not wait for the result to experience the feeling."
+   },
+   "task": {
+    "de": "Nenne das Gefühl hinter deinem Wunschbild in einem Wort und tu heute eine Sache so, als hättest du es schon.",
+    "en": "Name the feeling behind your vision in one word and do one thing today as if you already had it."
+   }
+  },
+  {
+   "id": "l08",
+   "day": 8,
+   "title": {
+    "de": "Der Anker",
+    "en": "The anchor"
+   },
+   "body": {
+    "de": "Am Ende jeder Sitzung legst du eine Hand aufs Herz und sagst innerlich einen kurzen Satz. Mit der Zeit verbindet sich diese Geste mit der Ruhe und dem Bild. Tagsüber genügt dann die Geste, um einen Moment davon zurückzuholen, im Bus, vor einem Gespräch, am Abend.",
+    "en": "At the end of every session you put a hand on your heart and say a short sentence inwardly. Over time this gesture becomes linked with the calm and the picture. During the day the gesture alone then brings back a moment of it, on the bus, before a conversation, in the evening."
+   },
+   "task": {
+    "de": "Wähle deinen Satz für den Anker, höchstens fünf Worte, und benutze ihn heute einmal außerhalb der Sitzung.",
+    "en": "Choose your anchor sentence, five words at most, and use it once today outside the session."
+   }
+  },
+  {
+   "id": "l09",
+   "day": 9,
+   "title": {
+    "de": "Die Morgen-Minute",
+    "en": "The morning minute"
+   },
+   "body": {
+    "de": "Der Wecker klingelt, die Hand greift zum Handy, und der erste Gedanke gehört fremden Nachrichten. Dieser Moment ist wertvoll, weil der Kopf noch weich ist. Die Morgen-Minute in der App nimmt ihn: dein Wunschbild lesen (denken), in eigener Stimme hören oder laut sagen (sagen), Hand aufs Herz (fühlen) und ein kleiner Schritt für heute, als wäre es schon da (handeln). Nicht länger als eine Minute, aber zuerst, vor allem anderen.",
+    "en": "The alarm rings, the hand reaches for the phone, and the first thought belongs to other people's news. This moment is valuable because the mind is still soft. The morning minute in the app takes it: read your vision (think), hear it in your own voice or say it aloud (speak), hand on your heart (feel) and one small step for today as if it were already here (act). No longer than a minute, but first, before everything else."
+   },
+   "task": {
+    "de": "Schalte die Morgen-Minute ein und mach sie morgen vor dem ersten Blick aufs Handy.",
+    "en": "Turn on the morning minute and do it tomorrow before the first look at your phone."
+   }
+  },
+  {
+   "id": "l10",
+   "day": 10,
+   "title": {
+    "de": "Der Stau-Moment",
+    "en": "The traffic-jam moment"
+   },
+   "body": {
+    "de": "Stau, Warteschlange, ein Gespräch, das nicht vorangeht: Die Hände werden fest, der Atem flach. Genau hier übst du im Alltag. Die Anspannung ist das Signal, nicht der Gegner. Ausatmen, Hände lockern, Anker. Du änderst den Stau nicht, aber du bestimmst, wer darin sitzt.",
+    "en": "Traffic jam, queue, a conversation that goes nowhere: hands tighten, breath gets shallow. This is exactly where you practise in daily life. The tension is the signal, not the enemy. Breathe out, loosen the hands, anchor. You do not change the jam, but you decide who sits in it."
+   },
+   "task": {
+    "de": "Wende den Anker heute einmal in einem angespannten Moment an und halte abends fest, was sich geändert hat.",
+    "en": "Use the anchor once today in a tense moment and note in the evening what changed."
+   }
+  },
+  {
+   "id": "l11",
+   "day": 11,
+   "title": {
+    "de": "Zweifel gehören dazu",
+    "en": "Doubt is part of it"
+   },
+   "body": {
+    "de": "Irgendwann meldet sich die Stimme: Das ist doch Unsinn. Das ist normal und kein Zeichen, dass du etwas falsch machst. Kämpfe nicht gegen den Zweifel, gib ihm einen Satz und lass ihn vorbeiziehen wie eine Wolke. Dann zurück zum Bild. Die Übung ist nicht, keinen Zweifel zu haben, sondern zurückzukehren.",
+    "en": "At some point the voice speaks up: this is nonsense. That is normal and no sign you are doing something wrong. Do not fight the doubt; give it one sentence and let it pass like a cloud. Then back to the picture. The practice is not having no doubt, but returning."
+   },
+   "task": {
+    "de": "Notiere heute einen Zweifel in einem Satz und daneben den kleinsten nächsten Schritt, der trotzdem möglich ist.",
+    "en": "Note one doubt today in a single sentence and next to it the smallest next step that is possible anyway."
+   }
+  },
+  {
+   "id": "l12",
+   "day": 12,
+   "title": {
+    "de": "Vom Bild zum Schritt",
+    "en": "From picture to step"
+   },
+   "body": {
+    "de": "Ein Wunschbild ohne Schritt bleibt ein schöner Abend. Frag dich nach der Sitzung: Was würde die Person in meinem Bild morgen tun, ganz klein? Eine Mail, ein Anruf, zwanzig Minuten an einer Sache. Trag es als Schritt für morgen ein. Das Bild gibt die Richtung, der Schritt den Boden.",
+    "en": "A vision without a step remains a pleasant evening. After the session ask yourself: what would the person in my picture do tomorrow, in a very small way? An email, a call, twenty minutes on one thing. Enter it as your step for tomorrow. The picture gives the direction, the step the ground."
+   },
+   "task": {
+    "de": "Trag nach der Sitzung einen Schritt für morgen ein, der zu deinem Wunschbild passt und unter zwanzig Minuten dauert.",
+    "en": "After the session, enter a step for tomorrow that fits your vision and takes under twenty minutes."
+   }
+  },
+  {
+   "id": "l13",
+   "day": 13,
+   "title": {
+    "de": "Weitergehen",
+    "en": "Going on"
+   },
+   "body": {
+    "de": "Zwölf Tage sind ein Anfang. Kurz und täglich wirkt mehr als lang und selten. Lass die Sitzung zu einer festen Zeit stehen, am besten vor dem Schlafen oder direkt nach dem Aufwachen. Prüfe alle paar Wochen, ob dein Wunschbild noch stimmt; Wünsche dürfen sich ändern. Und behalte die Sätze für den Anker, sie tragen dich durch den Tag.",
+    "en": "Twelve days are a beginning. Short and daily does more than long and rare. Keep the session at a fixed time, ideally before sleep or right after waking. Every few weeks check whether your vision still fits; wishes may change. And keep the anchor sentences, they carry you through the day."
+   },
+   "task": {
+    "de": "Lege deine feste Zeit für die nächsten Wochen fest und stelle die Erinnerung im Kalender ein.",
+    "en": "Set your fixed time for the coming weeks and create the calendar reminder."
+   }
+  }
  ]
 }

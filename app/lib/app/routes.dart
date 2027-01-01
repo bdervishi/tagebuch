@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../features/aufnahme/recording_screen.dart';
 import '../features/bewegung/movement_screen.dart';
 import '../features/wunschbild/manifest_screen.dart';
+import '../features/wunschbild/morning_screen.dart';
 import '../features/wunschbild/session_screen.dart';
 import '../features/daten/backup_screen.dart';
 import '../features/daten/restore_screen.dart';
@@ -91,6 +92,7 @@ abstract final class AppRoutes {
   /// Wunschbild (D28) und die geführte Sitzung (Argument [SessionArgs]).
   static const String manifest = '/manifest';
   static const String manifestSession = '/manifest/session';
+  static const String manifestMorning = '/manifest/morning';
 
   /// Onboarding zum erneuten Ansehen aus den Einstellungen.
   static const String onboarding = '/onboarding';
@@ -185,6 +187,13 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const ManifestScreen(),
+        );
+      case manifestMorning:
+        final vision = settings.arguments;
+        if (vision is! Vision) return null;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => MorningScreen(vision: vision),
         );
       case manifestSession:
         final args = settings.arguments;
@@ -308,6 +317,12 @@ abstract final class AppRoutes {
   /// Öffnet den Bildschirm "Wunschbild" (D28).
   static Future<void> openManifest(BuildContext context) =>
       Navigator.of(context).pushNamed(manifest);
+
+  /// Startet die Morgen-Minute für [vision] (D28 Punkt 8).
+  static Future<void> openMorning(
+    BuildContext context, {
+    required Vision vision,
+  }) => Navigator.of(context).pushNamed(manifestMorning, arguments: vision);
 
   /// Startet die geführte Sitzung für [vision] (D28).
   static Future<void> openManifestSession(

@@ -29,6 +29,11 @@ class ManifestToday {
     required this.dismissed,
     required this.time,
     required this.minutes,
+    required this.morningEnabled,
+    required this.morningTime,
+    required this.morningDone,
+    required this.morningDue,
+    required this.morningDismissed,
   });
 
   final bool enabled;
@@ -43,10 +48,29 @@ class ManifestToday {
   final TimeOfDay time;
   final int minutes;
 
+  /// Morgen-Minute (D28 Punkt 8).
+  final bool morningEnabled;
+  final TimeOfDay morningTime;
+  final bool morningDone;
+  final bool morningDue;
+  final bool morningDismissed;
+
   /// Karte auf "Heute": an, Uhrzeit erreicht, heute weder erledigt noch
   /// weggeklickt.
   bool get showCard => enabled && due && !doneToday && !dismissed;
+
+  /// Karte "Morgen-Minute": an, Morgenzeit erreicht, noch Vormittag, heute
+  /// weder erledigt noch weggeklickt.
+  bool get showMorningCard =>
+      enabled &&
+      morningEnabled &&
+      morningDue &&
+      !morningDone &&
+      !morningDismissed;
 }
+
+/// Bis zu dieser Stunde gilt die Morgen-Minute als Morgen.
+const int morningEndsHour = 12;
 
 final manifestTodayProvider = FutureProvider<ManifestToday?>((ref) async {
   ref.watch(dataVersionProvider);
@@ -62,6 +86,12 @@ final manifestTodayProvider = FutureProvider<ManifestToday?>((ref) async {
   final t = settings.manifestTime;
   final due =
       now.hour > t.hour || (now.hour == t.hour && now.minute >= t.minute);
+  final m = settings.manifestMorningTime;
+  final morningDue =
+      (now.hour > m.hour || (now.hour == m.hour && now.minute >= m.minute)) &&
+      now.hour < morningEndsHour;
+  final morningDone =
+      view?.notes.any((n) => n.promptKey == ReviewPrompts.act) ?? false;
   final day = settings.manifestLessonDay(today);
   return ManifestToday(
     enabled: settings.manifestEnabled,
@@ -73,6 +103,11 @@ final manifestTodayProvider = FutureProvider<ManifestToday?>((ref) async {
     dismissed: settings.manifestDismissedOn == today,
     time: t,
     minutes: settings.manifestMinutes,
+    morningEnabled: settings.manifestMorningEnabled,
+    morningTime: m,
+    morningDone: morningDone,
+    morningDue: morningDue,
+    morningDismissed: settings.manifestMorningDismissedOn == today,
   );
 });
 
@@ -104,6 +139,38 @@ class ManifestActions {
     await s.notes.insert(note);
     ref.read(dataVersionProvider.notifier).bump();
     return note;
+  }
+
+  /// Morgen-Minute (D28 Punkt 8): legt den Als-ob-Schritt als Notiz `act`
+  /// am heutigen Eintrag an; leerer Text legt nichts an.
+  Future<EntryNote?> logAct(String text) async {
+    final body = text.trim();
+    if (body.isEmpty) return null;
+    final s = await ref.read(appServicesProvider.future);
+    final now = s.clock.now();
+    final entry = await s.entries.getOrCreate(
+      s.journalId,
+      LocalDay.forMoment(now),
+      now,
+    );
+    final note = EntryNote(
+      id: s.ids.next(),
+      entryId: entry.id,
+      createdAt: now,
+      updatedAt: now,
+      text: body,
+      promptKey: ReviewPrompts.act,
+    );
+    await s.notes.insert(note);
+    ref.read(dataVersionProvider.notifier).bump();
+    return note;
+  }
+
+  Future<void> dismissMorning() async {
+    final s = await ref.read(appServicesProvider.future);
+    await ref
+        .read(settingsProvider.notifier)
+        .dismissMorning(LocalDay.forMoment(s.clock.now()));
   }
 
   Future<void> dismissToday() async {

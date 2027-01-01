@@ -17,6 +17,7 @@ abstract final class PromptTexts {
     ReviewPrompts.good => l10n.promptGoodTitle,
     ReviewPrompts.lesson => l10n.promptLessonTitle,
     ReviewPrompts.next => l10n.promptNextTitle,
+    ReviewPrompts.asIf => l10n.promptAsIfTitle,
     ReviewPrompts.projectDone => l10n.projectDoneTitle,
     ReviewPrompts.projectGood => l10n.projectGoodTitle,
     _ => key,
@@ -27,6 +28,7 @@ abstract final class PromptTexts {
     ReviewPrompts.good => l10n.promptGoodHint,
     ReviewPrompts.lesson => l10n.promptLessonHint,
     ReviewPrompts.next => l10n.promptNextHint,
+    ReviewPrompts.asIf => l10n.promptAsIfHint,
     _ => null,
   };
 
@@ -39,6 +41,8 @@ abstract final class PromptTexts {
     ReviewPrompts.quick => l10n.promptLabelQuick,
     ReviewPrompts.movement => l10n.promptLabelMovement,
     ReviewPrompts.manifest => l10n.promptLabelManifest,
+    ReviewPrompts.asIf => l10n.promptLabelAsIf,
+    ReviewPrompts.act => l10n.promptLabelAct,
     ReviewPrompts.projectDone => l10n.projectDoneLabel,
     ReviewPrompts.projectGood => l10n.projectGoodLabel,
     _ => key,

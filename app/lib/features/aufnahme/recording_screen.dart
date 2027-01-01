@@ -83,6 +83,10 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
   /// Geführter Rückblick: aktiver Impuls und Zeitmarken der Wechsel.
   bool _guided = false;
   int _promptIndex = 0;
+
+  /// Die Impulse dieser Aufnahme: vier, mit eingeschaltetem Wunschbild fünf
+  /// (D28 Punkt 9); wird beim Start aus den Einstellungen gesetzt.
+  List<String> _prompts = ReviewPrompts.review;
   Duration _promptStartedAt = Duration.zero;
   final List<PromptMark> _marks = [];
 
@@ -110,6 +114,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
       final services = await ref.read(appServicesProvider.future);
       final settings = await ref.read(settingsProvider.future);
       final guided = settings.guidedReview && !widget.quick;
+      _prompts = ReviewPrompts.reviewWith(asIf: settings.manifestEnabled);
       if (guided) {
         // Vor dem Start zählen: Die Aufnahme selbst gehört noch nicht dazu.
         final today = await EntryView.forDay(
@@ -129,9 +134,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
       _active = active;
       _guided = guided;
       if (_guided) {
-        _marks.add(
-          PromptMark(promptKey: ReviewPrompts.review.first, at: Duration.zero),
-        );
+        _marks.add(PromptMark(promptKey: _prompts.first, at: Duration.zero));
       }
       _levelSubscription = active.levels.listen(_onLevel);
       _ticker = Timer.periodic(_tickInterval, (_) => _tick());
@@ -172,7 +175,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
     final next = _elapsed + _tickInterval;
     setState(() => _elapsed = next);
     if (_guided &&
-        _promptIndex < ReviewPrompts.review.length - 1 &&
+        _promptIndex < _prompts.length - 1 &&
         next - _promptStartedAt >= PromptTexts.autoAdvance) {
       _advancePrompt();
     }
@@ -184,13 +187,11 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
   /// Nächster Impuls; die Aufnahme läuft weiter, nur die Zeitmarke wird
   /// notiert.
   void _advancePrompt() {
-    if (!_guided || _promptIndex >= ReviewPrompts.review.length - 1) return;
+    if (!_guided || _promptIndex >= _prompts.length - 1) return;
     setState(() {
       _promptIndex++;
       _promptStartedAt = _elapsed;
-      _marks.add(
-        PromptMark(promptKey: ReviewPrompts.review[_promptIndex], at: _elapsed),
-      );
+      _marks.add(PromptMark(promptKey: _prompts[_promptIndex], at: _elapsed));
     });
   }
 
@@ -420,10 +421,10 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
                                 const SizedBox(height: 24),
                                 _PromptCard(
                                   index: _promptIndex,
+                                  prompts: _prompts,
                                   notesToday: _notesToday,
                                   onAdvance:
-                                      _promptIndex <
-                                              ReviewPrompts.review.length - 1 &&
+                                      _promptIndex < _prompts.length - 1 &&
                                           !_finishing
                                       ? _advancePrompt
                                       : null,
@@ -562,11 +563,13 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
 class _PromptCard extends StatelessWidget {
   const _PromptCard({
     required this.index,
+    required this.prompts,
     required this.onAdvance,
     this.notesToday = 0,
   });
 
   final int index;
+  final List<String> prompts;
   final VoidCallback? onAdvance;
   final int notesToday;
 
@@ -575,7 +578,7 @@ class _PromptCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final key = ReviewPrompts.review[index];
+    final key = prompts[index];
     final hint = PromptTexts.hint(l10n, key);
     return SurfaceCard(
       key: promptCardKey,
@@ -588,7 +591,7 @@ class _PromptCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.promptProgress(index + 1, ReviewPrompts.review.length),
+              l10n.promptProgress(index + 1, prompts.length),
               style: theme.textTheme.labelMedium?.copyWith(
                 color: scheme.onSecondaryContainer,
               ),

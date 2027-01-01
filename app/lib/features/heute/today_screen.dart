@@ -13,6 +13,7 @@ import '../../widgets/reveal.dart';
 import '../../widgets/step_card.dart';
 import '../bewegung/movement_card.dart';
 import '../wunschbild/manifest_card.dart';
+import '../wunschbild/morning_card.dart';
 import '../erkenntnisse/insight_card.dart';
 import '../zitate/quote_card.dart';
 import 'day_timeline.dart';
@@ -166,6 +167,8 @@ class TodayScreen extends ConsumerWidget {
             const Reveal(index: 7, child: MovementCard()),
             // Wunschbild zur gewählten Uhrzeit (D28); fehlt sonst.
             const Reveal(index: 7, child: ManifestCard()),
+            // Morgen-Minute (D28 Punkt 8); fehlt sonst.
+            const Reveal(index: 7, child: MorningCard()),
             Reveal(
               index: 8,
               child: switch (today) {

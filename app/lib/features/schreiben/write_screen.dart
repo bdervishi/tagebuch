@@ -123,7 +123,9 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
         }
         fields.add(_NoteField(note.promptKey, existing: note));
       } else if (settings.guidedReview) {
-        for (final key in ReviewPrompts.review) {
+        for (final key in ReviewPrompts.reviewWith(
+          asIf: settings.manifestEnabled,
+        )) {
           fields.add(
             _NoteField(
               key,

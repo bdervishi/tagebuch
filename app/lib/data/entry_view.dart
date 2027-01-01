@@ -387,6 +387,7 @@ class WeekDay {
     this.mood,
     this.good = const [],
     this.lesson = const [],
+    this.asIf = const [],
     this.stepDone,
     this.movement = const [],
     this.projectNotes = const [],
@@ -395,6 +396,10 @@ class WeekDay {
   final int? mood;
   final List<String> good;
   final List<String> lesson;
+
+  /// Antworten auf "als wäre es schon da" (D28 Punkt 9) und die
+  /// Als-ob-Schritte der Morgen-Minute (Punkt 8).
+  final List<String> asIf;
 
   /// Notierte Bewegungen dieses Tages (D24), nur Namen, keine Wertung.
   final List<String> movement;
@@ -438,6 +443,12 @@ final weekReviewProvider = FutureProvider<List<WeekDay>>((ref) async {
         lesson: [
           for (final n in v?.visibleNotes ?? const <EntryNote>[])
             if (n.promptKey == ReviewPrompts.lesson) n.text.trim(),
+        ],
+        asIf: [
+          for (final n in v?.visibleNotes ?? const <EntryNote>[])
+            if (n.promptKey == ReviewPrompts.asIf ||
+                n.promptKey == ReviewPrompts.act)
+              n.text.trim(),
         ],
         stepDone: stepDone,
         movement: v?.movementTexts ?? const [],

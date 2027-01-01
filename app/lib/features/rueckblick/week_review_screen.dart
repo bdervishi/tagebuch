@@ -82,6 +82,10 @@ class _WeekBody extends StatelessWidget {
       for (final d in days)
         for (final t in d.lesson) (d.day, t),
     ];
+    final asIf = [
+      for (final d in days)
+        for (final t in d.asIf) (d.day, t),
+    ];
     final steps = [
       for (final d in days)
         if (d.stepDone != null) (d.day, d.stepDone!),
@@ -130,6 +134,18 @@ class _WeekBody extends StatelessWidget {
             format: materialL10n.formatMediumDate,
           ),
         ),
+        // Als ob (D28): nur, wenn es in der Woche Antworten gab.
+        if (asIf.isNotEmpty)
+          Reveal(
+            index: 3,
+            child: _Section(
+              key: const Key('week-as-if'),
+              title: l10n.weekAsIfHeading,
+              icon: Icons.self_improvement,
+              items: asIf,
+              format: materialL10n.formatMediumDate,
+            ),
+          ),
         Reveal(
           index: 4,
           child: _Section(
@@ -491,6 +507,7 @@ class _GoalsSection extends StatelessWidget {
 
 class _Section extends StatelessWidget {
   const _Section({
+    super.key,
     required this.title,
     required this.icon,
     required this.items,
