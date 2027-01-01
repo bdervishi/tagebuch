@@ -68,7 +68,9 @@ class UpdateCard extends ConsumerWidget {
             const SizedBox(height: 6),
             Align(
               alignment: Alignment.centerRight,
-              child: FilledButton.tonal(
+              // Gefüllt, nicht tonal: auf der farbigen Karte wäre die tonale
+              // Taste sonst kaum als Taste zu erkennen (Trifti B03).
+              child: FilledButton(
                 key: updateReloadKey,
                 onPressed: ref.read(platformFeaturesProvider).reloadApp,
                 child: Text(l10n.updateReload),
