@@ -15,6 +15,9 @@ const Key searchFieldKey = Key('calendar-search');
 /// Key der Schaltfläche "Woche" (Wochenrückblick, D17).
 const Key weekButtonKey = Key('calendar-week');
 
+/// Key der Schaltfläche "Monat" (Monatsrückblick, D30).
+const Key monthButtonKey = Key('calendar-month');
+
 /// Kalender und Suche: Monatsraster mit markierten Tagen, darunter die
 /// Einträge des Monats oder des gewählten Tags; ein Suchtext fragt das
 /// `SearchRepository` (Web: Index im Speicher, nativ später FTS5).
@@ -99,12 +102,24 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             else ...[
               Align(
                 alignment: Alignment.centerRight,
-                child: TextButton.icon(
-                  key: weekButtonKey,
-                  onPressed: () =>
-                      Navigator.of(context).pushNamed(AppRoutes.week),
-                  icon: const Icon(Icons.view_week_outlined),
-                  label: Text(l10n.weekButton),
+                child: Wrap(
+                  spacing: 4,
+                  children: [
+                    TextButton.icon(
+                      key: weekButtonKey,
+                      onPressed: () =>
+                          Navigator.of(context).pushNamed(AppRoutes.week),
+                      icon: const Icon(Icons.view_week_outlined),
+                      label: Text(l10n.weekButton),
+                    ),
+                    TextButton.icon(
+                      key: monthButtonKey,
+                      onPressed: () =>
+                          AppRoutes.openMonth(context, month: _month),
+                      icon: const Icon(Icons.calendar_view_month_outlined),
+                      label: Text(l10n.monthButton),
+                    ),
+                  ],
                 ),
               ),
               Row(

@@ -44,6 +44,10 @@ Unter "Mehr", Zeile "Wunschbild", schaltest du die tägliche Sitzung ein (Entsch
 
 Die App wandelt Aufnahmen auf dem Gerät in Text um (Whisper im Browser, Entscheidung D16 Punkt 4). Dafür lädt sie beim ersten Start mit Internet einmalig das Modell (rund 60 bis 140 MB je Gerät, von derselben Adresse wie die App); "Heute" zeigt dabei die Karte "Spracherkennung wird vorbereitet" mit Fortschritt. Danach läuft alles ohne Internet, auch im Flugmodus. Eine Aufnahme ist sofort gespeichert; ihr Text erscheint im Eintrag und in "Dein Tag", sobald die Erkennung fertig ist (je nach Telefon ein Vielfaches der Aufnahmedauer). Wer die App vorher schließt, verliert nichts: Beim nächsten Start werden Aufnahmen ohne Text nachgeholt. Scheitert das Laden (etwa ohne Netz vor dem ersten Download), steht der Grund auf der Karte und "Erneut versuchen" startet neu; der Eintrag zeigt unter "Kein Text" den Grund und "Erneut transkribieren". Hochdeutsch liefert die besten Ergebnisse (Einstellungen, Transkription, Sprache).
 
+## Woche und Monat
+
+"Woche" (im Kalender und auf "Mehr") zeigt die letzten sieben Tage: Stimmungspunkte, "Gut gelaufen", "Gelernt", erledigte Schritte, Wege, Projekte, Bewegung. "Monat" daneben zeigt einen Kalendermonat zum Blättern: eine Zeile mit Tagen, Minuten und Wörtern, die Stimmung als Raster mit Legende und dieselben Listen. Beides ohne Wertung, Mittelwerte oder Ziele.
+
 ## Text korrigieren
 
 Unter dem Text einer Aufnahme steht "Bearbeiten": Das Blatt zeigt den ganzen Text zum Ändern (die Mikrofontaste der Tastatur diktiert auch hier). Gespeichert wird eine neue Textfassung, gekennzeichnet mit "bearbeitet"; das Audio bleibt unverändert, und "Original wiederherstellen" holt den erkannten Text zurück. Ändert eine Korrektur genau ein Wort, bietet die App an, es ins persönliche Wörterbuch zu übernehmen. Das Wörterbuch (Einstellungen, Spracherkennung, "Persönliches Wörterbuch") ersetzt falsch erkannte Namen und Begriffe in allen neuen Aufnahmen und bei "Erneut transkribieren"; bestehende Texte bleiben, wie sie sind.

@@ -10,6 +10,7 @@ import '../../widgets/mood_dots.dart';
 import '../../widgets/reveal.dart';
 import '../../widgets/surface_card.dart';
 import '../bewegung/movement_texts.dart';
+import 'review_sections.dart';
 
 /// Wochenrückblick (D17, D8, D19, D24): die letzten sieben Tage als
 /// schlichte Liste der Antworten auf "gut gelaufen" und "gelernt", die
@@ -118,7 +119,7 @@ class _WeekBody extends StatelessWidget {
         const SizedBox(height: 24),
         Reveal(
           index: 2,
-          child: _Section(
+          child: ReviewSection(
             title: l10n.weekGoodHeading,
             icon: Icons.wb_sunny_outlined,
             items: good,
@@ -127,7 +128,7 @@ class _WeekBody extends StatelessWidget {
         ),
         Reveal(
           index: 3,
-          child: _Section(
+          child: ReviewSection(
             title: l10n.weekLessonHeading,
             icon: Icons.lightbulb_outline,
             items: lesson,
@@ -138,7 +139,7 @@ class _WeekBody extends StatelessWidget {
         if (asIf.isNotEmpty)
           Reveal(
             index: 3,
-            child: _Section(
+            child: ReviewSection(
               key: const Key('week-as-if'),
               title: l10n.weekAsIfHeading,
               icon: Icons.self_improvement,
@@ -148,7 +149,7 @@ class _WeekBody extends StatelessWidget {
           ),
         Reveal(
           index: 4,
-          child: _Section(
+          child: ReviewSection(
             title: l10n.weekStepsHeading,
             icon: Icons.check_circle_outline,
             items: steps,
@@ -157,15 +158,22 @@ class _WeekBody extends StatelessWidget {
         ),
         Reveal(
           index: 5,
-          child: _GoalsSection(
+          child: ReviewGoalsSection(
+            key: const Key('week-goals'),
+            title: l10n.weekGoalsHeading,
             goals: goals,
             format: materialL10n.formatMediumDate,
           ),
         ),
         Reveal(
           index: 6,
-          child: _ProjectsSection(
-            days: days,
+          child: ReviewProjectsSection(
+            key: const Key('week-projects'),
+            title: l10n.weekProjectsHeading,
+            notes: [
+              for (final d in days)
+                for (final n in d.projectNotes) (d.day, n),
+            ],
             projectNames: projectNames,
             format: materialL10n.formatMediumDate,
           ),
@@ -177,111 +185,6 @@ class _WeekBody extends StatelessWidget {
             format: materialL10n.formatMediumDate,
           ),
         ),
-      ],
-    );
-  }
-}
-
-/// "Projekte diese Woche" (D26): je Projekt die Notizen der letzten sieben
-/// Tage mit Datum und Etikett ("Gemacht", "Gut gelaufen"). Projekte ohne
-/// Notizen in der Woche fehlen; ohne jede nur die leise Leerzeile.
-class _ProjectsSection extends StatelessWidget {
-  const _ProjectsSection({
-    required this.days,
-    required this.projectNames,
-    required this.format,
-  });
-
-  final List<WeekDay> days;
-  final Map<String, String> projectNames;
-  final String Function(DateTime) format;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final byProject = <String, List<(LocalDay, EntryNote)>>{};
-    for (final d in days) {
-      for (final n in d.projectNotes) {
-        final id = n.projectId;
-        if (id == null) continue;
-        byProject.putIfAbsent(id, () => []).add((d.day, n));
-      }
-    }
-    final ids = byProject.keys.toList()
-      ..sort((a, b) => (projectNames[a] ?? a).compareTo(projectNames[b] ?? b));
-    return Column(
-      key: const Key('week-projects'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(Icons.work_outline, size: 20, color: scheme.primary),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                l10n.weekProjectsHeading,
-                style: theme.textTheme.titleSmall,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        if (ids.isEmpty)
-          Text(
-            l10n.weekSectionEmpty,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
-          )
-        else
-          for (final id in ids)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    projectNames[id] ?? l10n.projectsTitle,
-                    style: theme.textTheme.titleSmall,
-                  ),
-                  for (final (day, n) in byProject[id]!)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            n.promptKey == ReviewPrompts.projectGood
-                                ? Icons.wb_sunny_outlined
-                                : Icons.check,
-                            size: 18,
-                            color: scheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              n.text.trim(),
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            format(day.startOfDay),
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: scheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-        const SizedBox(height: 24),
       ],
     );
   }
@@ -416,152 +319,6 @@ class _MovementSection extends StatelessWidget {
                 ),
               ),
         ],
-        const SizedBox(height: 24),
-      ],
-    );
-  }
-}
-
-/// "Wege diese Woche": je Weg die erledigten Etappen mit Datum, ohne Zähler.
-class _GoalsSection extends StatelessWidget {
-  const _GoalsSection({required this.goals, required this.format});
-
-  final List<(Goal, List<Milestone>)> goals;
-  final String Function(DateTime) format;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Column(
-      key: const Key('week-goals'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(Icons.route_outlined, size: 20, color: scheme.primary),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                l10n.weekGoalsHeading,
-                style: theme.textTheme.titleSmall,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        if (goals.isEmpty)
-          Text(
-            l10n.weekSectionEmpty,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
-          )
-        else
-          for (final (goal, milestones) in goals)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(goal.title, style: theme.textTheme.titleSmall),
-                  for (final m in milestones)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.check,
-                            size: 18,
-                            color: scheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              m.title,
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            format(m.doneAt!),
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: scheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-        const SizedBox(height: 24),
-      ],
-    );
-  }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({
-    super.key,
-    required this.title,
-    required this.icon,
-    required this.items,
-    required this.format,
-  });
-
-  final String title;
-  final IconData icon;
-  final List<(LocalDay, String)> items;
-  final String Function(DateTime) format;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(icon, size: 20, color: scheme.primary),
-            const SizedBox(width: 8),
-            Expanded(child: Text(title, style: theme.textTheme.titleSmall)),
-          ],
-        ),
-        const SizedBox(height: 8),
-        if (items.isEmpty)
-          Text(
-            l10n.weekSectionEmpty,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
-          )
-        else
-          for (final (day, text) in items)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    format(day.startOfDay),
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                  Text(
-                    text.isEmpty ? l10n.stepCardDone : text,
-                    style: theme.textTheme.bodyLarge?.copyWith(height: 1.4),
-                  ),
-                ],
-              ),
-            ),
         const SizedBox(height: 24),
       ],
     );

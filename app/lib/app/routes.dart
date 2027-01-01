@@ -18,6 +18,7 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/projekte/project_detail_screen.dart';
 import '../features/projekte/projects_screen.dart';
 import '../features/reader/reader_screen.dart';
+import '../features/rueckblick/month_review_screen.dart';
 import '../features/rueckblick/week_review_screen.dart';
 import '../features/schreiben/write_screen.dart';
 import '../features/schutz/pin_flow_screen.dart';
@@ -65,6 +66,9 @@ abstract final class AppRoutes {
 
   /// Wochenrückblick aus dem Kalender (D17).
   static const String week = '/week';
+
+  /// Monatsrückblick (D30); Argument optional der Monat als DateTime.
+  static const String month = '/month';
 
   /// Wege: Ziele mit Etappen (D19); Details mit Ziel-ID als [String].
   static const String goals = '/goals';
@@ -142,6 +146,14 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const WeekReviewScreen(),
+        );
+      case month:
+        final initial = settings.arguments;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => MonthReviewScreen(
+            initialMonth: initial is DateTime ? initial : null,
+          ),
         );
       case goals:
         return MaterialPageRoute<void>(
@@ -294,6 +306,10 @@ abstract final class AppRoutes {
   /// Öffnet den Bildschirm "Wege".
   static Future<void> openGoals(BuildContext context) =>
       Navigator.of(context).pushNamed(goals);
+
+  /// Öffnet den Monatsrückblick (D30), wahlweise für [month].
+  static Future<void> openMonth(BuildContext context, {DateTime? month}) =>
+      Navigator.of(context).pushNamed(AppRoutes.month, arguments: month);
 
   /// Öffnet den Zitatenschatz.
   static Future<void> openQuotes(BuildContext context) =>

@@ -13,6 +13,7 @@ import 'package:tagebuch_app/features/lesebuch/bundled_books.dart';
 import 'package:tagebuch_app/features/wunschbild/lesson_library.dart';
 import 'package:tagebuch_app/features/wunschbild/manifest_screen.dart';
 import 'package:tagebuch_app/features/projekte/projects_screen.dart';
+import 'package:tagebuch_app/features/rueckblick/month_review_screen.dart';
 import 'package:tagebuch_app/features/rueckblick/week_review_screen.dart';
 import 'package:tagebuch_app/features/zitate/quote_library.dart';
 
@@ -76,6 +77,7 @@ void main() {
     ('Lesebuch', const BooksScreen()),
     ('Wunschbild', const ManifestScreen()),
     ('Wörterbuch', const DictionaryScreen()),
+    ('Monat', const MonthReviewScreen()),
   ]) {
     testWidgets('$name bei 200 %', (tester) async {
       final services = TestServices(

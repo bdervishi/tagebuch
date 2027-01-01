@@ -26,6 +26,7 @@ const Key moreManifestRowKey = Key('more-manifest');
 const Key moreQuotesRowKey = Key('more-quotes');
 const Key moreInsightsRowKey = Key('more-insights');
 const Key moreWeekRowKey = Key('more-week');
+const Key moreMonthRowKey = Key('more-month');
 const Key moreBackupRowKey = Key('more-backup');
 
 /// Reiter "Mehr": alles, was nicht täglich gebraucht wird, als ruhige Liste
@@ -124,6 +125,16 @@ class MoreScreen extends ConsumerWidget {
                 title: l10n.weekButton,
                 state: l10n.moreWeekSubtitle,
                 onTap: () => Navigator.of(context).pushNamed(AppRoutes.week),
+              ),
+            ),
+            Reveal(
+              index: 6,
+              child: _MoreRow(
+                key: moreMonthRowKey,
+                icon: Icons.calendar_view_month_outlined,
+                title: l10n.monthButton,
+                state: l10n.moreMonthSubtitle,
+                onTap: () => AppRoutes.openMonth(context),
               ),
             ),
             Reveal(

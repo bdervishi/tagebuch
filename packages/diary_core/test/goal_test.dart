@@ -244,6 +244,12 @@ void main() {
         final since = await useCase.doneSince(DateTime(2026, 10, 21));
         expect(since.keys.map((g) => g.id), [a.id]);
         expect(since[a]!.map((m) => m.title), ['neu']);
+        // Mit Ende (exklusiv): nur der Zeitraum dazwischen (Monatsrückblick).
+        final between = await useCase.doneSince(
+          DateTime(2026, 10, 1),
+          until: DateTime(2026, 10, 25),
+        );
+        expect(between[a]!.map((m) => m.title), ['alt']);
       },
     );
   });

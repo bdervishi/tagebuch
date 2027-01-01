@@ -198,13 +198,19 @@ class GoalsUseCase {
   Future<GoalProgress> progress(String goalId) async =>
       GoalProgress.of(await goals.listMilestones(goalId));
 
-  /// Etappen, die seit [since] (einschließlich) erledigt wurden, je Ziel;
-  /// Ziele ohne solche Etappen fehlen. Grundlage für "Wege diese Woche".
-  Future<Map<Goal, List<Milestone>>> doneSince(DateTime since) async {
+  /// Etappen, die seit [since] (einschließlich) und vor [until]
+  /// (ausschließlich, falls gesetzt) erledigt wurden, je Ziel; Ziele ohne
+  /// solche Etappen fehlen. Grundlage für "Wege diese Woche" und den
+  /// Monatsrückblick (D30).
+  Future<Map<Goal, List<Milestone>>> doneSince(
+    DateTime since, {
+    DateTime? until,
+  }) async {
     final byGoal = <String, List<Milestone>>{};
     for (final m in await goals.listAllMilestones()) {
       final at = m.doneAt;
       if (at == null || at.isBefore(since)) continue;
+      if (until != null && !at.isBefore(until)) continue;
       byGoal.putIfAbsent(m.goalId, () => []).add(m);
     }
     final out = <Goal, List<Milestone>>{};
