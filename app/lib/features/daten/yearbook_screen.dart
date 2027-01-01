@@ -254,7 +254,7 @@ class _YearbookScreenState extends ConsumerState<YearbookScreen> {
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 4),
-                Text(l10n.backupDoneHint, style: muted),
+                Text(l10n.yearbookDoneHint, style: muted),
               ],
               if (_doneBookTitle != null) ...[
                 const SizedBox(height: 16),
