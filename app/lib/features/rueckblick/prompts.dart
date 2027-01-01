@@ -38,6 +38,7 @@ abstract final class PromptTexts {
     ReviewPrompts.next => l10n.promptLabelNext,
     ReviewPrompts.quick => l10n.promptLabelQuick,
     ReviewPrompts.movement => l10n.promptLabelMovement,
+    ReviewPrompts.manifest => l10n.promptLabelManifest,
     ReviewPrompts.projectDone => l10n.projectDoneLabel,
     ReviewPrompts.projectGood => l10n.projectGoodLabel,
     _ => key,

@@ -136,6 +136,7 @@ Basis: `13-ux-standard.md`. Zweck: wiederholbare Prüfung der App; kein pauschal
 | UX-006 | Erster Start ohne Cache | G01 | Flutter Web lädt rund 11 MB (CanvasKit, `main.dart.js`); auf langsamen Netzen Minuten bis zum ersten Bild; danach Start aus dem Cache in rund einer Sekunde | P2 | ACCEPTED RISK | Messung Abschnitt 2 G01; Gegenmaßnahmen: Service-Worker-Vorladen, Kompression durch GitHub Pages, keine Fremdressourcen; weitere Senkung (kleinerer Renderer, Aufteilen) als Aufgabe in `09-roadmap.md` | Inhaber (Risikoakzeptanz offen) |
 | UX-007 | Alle | F04 | Kein Lauf mit VoiceOver/TalkBack; Semantik nur über Widget-Tests belegt | P2 | OPEN | Prüfschritt in `11-installation-pwa.md` ergänzt | Inhaber (Telefon) |
 | UX-008 | Alle | G02 | INP nicht gemessen (keine Felddaten, keine Interaktionsmessung) | P3 | OPEN | Labor-Interaktionsmessung als nächster Schritt | Agent |
+| UX-009 | Heute (Sprach-/Kurznotiz-Tasten), Eintrag (Stimmung) | B07/F06 | Bei 200 % Text liefen die Tastenzeile (310 px) und die Stimmungsworte (265 px) über; die Widget-Tests hatten es nicht gesehen, weil die Schrift Inter im Test-Renderer nicht überall geladen war (1. 1. 2027) | P1 | CLOSED | `Wrap` statt `Row` in `today_screen.dart` und `mood_selector.dart`, Stimmungswort in `Expanded`; `test/flutter_test_config.dart` lädt Inter vor jeder Testdatei, `text_scale_test.dart` prüft zusätzlich Lesebuch und Wunschbild | Agent |
 
 ## 5. Scorecard
 
@@ -161,7 +162,7 @@ Gewichtete Summe: 7,5 von 10 (alle Kategorien bewertet). Eine gute Punktzahl kom
 | Entscheidung | APPROVED WITH CONDITIONS |
 | Offene P0 / P1 / P2 / P3 | 0 / 0 / 2 (UX-006 Risikoakzeptanz durch den Inhaber, UX-007 Screenreader-Lauf) / 1 (UX-008) |
 | Akzeptierte Risiken mit Verantwortlichen | UX-006 Kaltstart-Größe von Flutter Web: Inhaber (Entscheidung ausstehend; bis dahin dokumentiert) |
-| Testreport / CI-Run | `flutter test` 163 grün (lokal), GitHub Actions "Web (PWA)" für den Commit dieser Runde |
+| Testreport / CI-Run | `flutter test` 163 grün (lokal), GitHub Actions "Web (PWA)" für den Commit dieser Runde; Stand 1. 1. 2027: 177 grün mit geladener Schrift (UX-009) |
 | Rollback-Referenz | `git revert` des Commits "UX-Standard (Trifti)"; Vorher-Stand 8f91159 |
 | Product-Owner-Freigabe / Datum | ausstehend (Inhaber) |
 

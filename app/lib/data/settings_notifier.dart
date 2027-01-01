@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/bewegung/movement_library.dart';
+import '../features/wunschbild/vision.dart';
 import '../features/reader/reader_theme.dart';
 import '../features/zitate/quote_library.dart';
 import '../services/app_services.dart';
@@ -56,6 +57,12 @@ class AppSettings {
     this.movementBreaks = MovementBreak.defaults,
     this.ownExercises = const [],
     this.movementDismissed = const {},
+    this.visions = const [],
+    this.manifestEnabled = false,
+    this.manifestTime = const TimeOfDay(hour: 21, minute: 30),
+    this.manifestMinutes = 5,
+    this.manifestCourseStart,
+    this.manifestDismissedOn,
     this.readerFontScale = 1.0,
     this.readerLineHeight = 1.5,
     this.readerTheme = ReaderTheme.system,
@@ -99,6 +106,19 @@ class AppSettings {
   static const keyMovementBreaks = 'movementBreaks';
   static const keyOwnExercises = 'ownExercises';
   static const keyMovementDismissed = 'movementDismissed';
+
+  /// Wunschbild (D28): Wunschbilder (JSON-Liste), an/aus (Standard aus),
+  /// Uhrzeit `HH:mm`, Dauer in Minuten, Kursstart `JJJJ-MM-TT` und der Tag,
+  /// an dem "Heute nicht" gewählt wurde; verschlüsselt im Store und im Backup.
+  static const keyVisions = 'visions';
+  static const keyManifestEnabled = 'manifestEnabled';
+  static const keyManifestTime = 'manifestTime';
+  static const keyManifestMinutes = 'manifestMinutes';
+  static const keyManifestCourseStart = 'manifestCourseStart';
+  static const keyManifestDismissedOn = 'manifestDismissedOn';
+
+  /// Erlaubte Sitzungslängen in Minuten.
+  static const List<int> manifestMinuteOptions = [3, 5, 10];
 
   /// E-Reader (D25): Schriftgröße als Faktor, Zeilenhöhe, Farbstimmung;
   /// global für alle Bücher, verschlüsselt im Store und im Backup.
@@ -180,6 +200,22 @@ class AppSettings {
   /// zählt, ältere Einträge werden beim nächsten Schreiben verworfen.
   final Set<String> movementDismissed;
 
+  /// Wunschbild (D28).
+  final List<Vision> visions;
+  final bool manifestEnabled;
+  final TimeOfDay manifestTime;
+  final int manifestMinutes;
+  final LocalDay? manifestCourseStart;
+  final LocalDay? manifestDismissedOn;
+
+  /// Lektion des Tages (1 bis 12) ab dem Kursstart; `null` ohne Start.
+  int? manifestLessonDay(LocalDay today) {
+    final start = manifestCourseStart;
+    if (start == null) return null;
+    final days = today.startOfDay.difference(start.startOfDay).inDays;
+    return (days + 1).clamp(1, 12);
+  }
+
   /// Schriftgröße im Reader als Faktor (D25), 0,8 bis 2,0.
   final double readerFontScale;
 
@@ -239,6 +275,14 @@ class AppSettings {
       ),
       ownExercises: Exercise.decodeList(await repo.get(keyOwnExercises)),
       movementDismissed: _splitList(await repo.get(keyMovementDismissed)),
+      visions: Vision.decodeList(await repo.get(keyVisions)),
+      manifestEnabled: await repo.get(keyManifestEnabled) == 'true',
+      manifestTime:
+          _parseTime(await repo.get(keyManifestTime)) ??
+          const TimeOfDay(hour: 21, minute: 30),
+      manifestMinutes: _minutes(await repo.get(keyManifestMinutes)),
+      manifestCourseStart: _parseDay(await repo.get(keyManifestCourseStart)),
+      manifestDismissedOn: _parseDay(await repo.get(keyManifestDismissedOn)),
       readerFontScale: _clampedDouble(
         await repo.get(keyReaderFontScale),
         1.0,
@@ -272,6 +316,32 @@ class AppSettings {
   };
 
   static String joinList(Iterable<String> values) => values.join(',');
+
+  static TimeOfDay? _parseTime(String? value) {
+    final m = RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(value ?? '');
+    if (m == null) return null;
+    final h = int.parse(m[1]!);
+    final min = int.parse(m[2]!);
+    if (h > 23 || min > 59) return null;
+    return TimeOfDay(hour: h, minute: min);
+  }
+
+  static String timeKey(TimeOfDay t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+  static LocalDay? _parseDay(String? value) {
+    if (value == null || value.isEmpty) return null;
+    try {
+      return LocalDay.parse(value);
+    } on FormatException {
+      return null;
+    }
+  }
+
+  static int _minutes(String? value) {
+    final n = int.tryParse(value ?? '');
+    return n != null && manifestMinuteOptions.contains(n) ? n : 5;
+  }
 
   static List<Quote> _decodeQuotes(String? json) {
     if (json == null || json.isEmpty) return const [];
@@ -309,6 +379,12 @@ class AppSettings {
     List<MovementBreak>? movementBreaks,
     List<Exercise>? ownExercises,
     Set<String>? movementDismissed,
+    List<Vision>? visions,
+    bool? manifestEnabled,
+    TimeOfDay? manifestTime,
+    int? manifestMinutes,
+    Object? manifestCourseStart = _unset,
+    Object? manifestDismissedOn = _unset,
     double? readerFontScale,
     double? readerLineHeight,
     ReaderTheme? readerTheme,
@@ -338,6 +414,16 @@ class AppSettings {
       movementBreaks: movementBreaks ?? this.movementBreaks,
       ownExercises: ownExercises ?? this.ownExercises,
       movementDismissed: movementDismissed ?? this.movementDismissed,
+      visions: visions ?? this.visions,
+      manifestEnabled: manifestEnabled ?? this.manifestEnabled,
+      manifestTime: manifestTime ?? this.manifestTime,
+      manifestMinutes: manifestMinutes ?? this.manifestMinutes,
+      manifestCourseStart: identical(manifestCourseStart, _unset)
+          ? this.manifestCourseStart
+          : manifestCourseStart as LocalDay?,
+      manifestDismissedOn: identical(manifestDismissedOn, _unset)
+          ? this.manifestDismissedOn
+          : manifestDismissedOn as LocalDay?,
       readerFontScale: readerFontScale ?? this.readerFontScale,
       readerLineHeight: readerLineHeight ?? this.readerLineHeight,
       readerTheme: readerTheme ?? this.readerTheme,
@@ -480,6 +566,47 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
       },
     );
   }
+
+  // ----- Wunschbild (D28) --------------------------------------------------
+
+  /// An oder aus; beim ersten Einschalten beginnt der Kurs an [today].
+  Future<void> setManifestEnabled(bool value, LocalDay today) {
+    final start = _current.manifestCourseStart ?? (value ? today : null);
+    return _update(
+      _current.copyWith(manifestEnabled: value, manifestCourseStart: start),
+      (repo) async {
+        await repo.set(AppSettings.keyManifestEnabled, '$value');
+        if (start != null) {
+          await repo.set(AppSettings.keyManifestCourseStart, start.iso);
+        }
+      },
+    );
+  }
+
+  Future<void> setManifestTime(TimeOfDay time) => _update(
+    _current.copyWith(manifestTime: time),
+    (repo) => repo.set(AppSettings.keyManifestTime, AppSettings.timeKey(time)),
+  );
+
+  Future<void> setManifestMinutes(int minutes) => _update(
+    _current.copyWith(manifestMinutes: minutes),
+    (repo) => repo.set(AppSettings.keyManifestMinutes, '$minutes'),
+  );
+
+  /// Ersetzt die Wunschbilder (höchstens [Vision.maxCount]).
+  Future<void> setVisions(List<Vision> visions) {
+    final next = visions.take(Vision.maxCount).toList();
+    return _update(
+      _current.copyWith(visions: next),
+      (repo) => repo.set(AppSettings.keyVisions, Vision.encodeList(next)),
+    );
+  }
+
+  /// "Heute nicht" für die Karte "Dein Wunschbild".
+  Future<void> dismissManifest(LocalDay day) => _update(
+    _current.copyWith(manifestDismissedOn: day),
+    (repo) => repo.set(AppSettings.keyManifestDismissedOn, day.iso),
+  );
 
   // ----- Bewegungspausen (D24) -------------------------------------------
 

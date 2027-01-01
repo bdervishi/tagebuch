@@ -437,3 +437,15 @@ Umgesetzt in der PWA; Entscheidung und Begründung in `entscheidungen.md`, D27. 
 
 **Bewusst nicht gebaut.** Keine wörtlichen Zitate, keine Markierungen oder Themenfilter, keine Verknüpfung mit dem Lesebuch, keine Zählung, kein Finanzrat.
 
+## Umsetzungsstand: Wunschbild (Manifestation in Selbsthypnose, D28, 1. 1. 2027)
+
+Umgesetzt in der PWA; Entscheidung und Begründung in `entscheidungen.md`, D28. Anlass war ein Video des Inhabers zur "HypnoManifestation": nicht bloß vorstellen, sondern in Ruhe mit allen Sinnen erleben, täglich, zwölf Tage lang mit je einer Lektion. Die App baut das als stille, ehrliche Übung ohne fremde Inhalte.
+
+- Bildschirm "Wunschbild" (Route `/manifest`, Zeile auf "Mehr"): Einführung, Sicherheitshinweis (nicht beim Autofahren; bei psychischen Erkrankungen, Trauma oder Krise Fachperson fragen), Schalter (der Kurs beginnt beim ersten Einschalten), Uhrzeit (Standard 21:30), Dauer 3, 5 oder 10 Minuten, "In den Kalender" (täglicher Termin, Google-/Outlook-Link oder .ics; nur Titel und Uhrzeit), Lektion des Tages ("Lektion n von 12") mit Aufgabe und den früheren Lektionen zum Aufklappen, bis zu drei Wunschbilder (Titel, Text in der Gegenwart; Blatt mit Platzhalter-Beispiel) mit "Sitzung beginnen".
+- Sitzung (Route `/manifest/session`, Vollbild, dunkel): fünf Phasen mit Zeitplan je Dauer (`SessionScript`, reine Funktion): Ankommen mit Atemtakt 3 s ein, 5 s aus; Hinabzählen 10 bis 1; Erleben, die Sätze des Wunschbilds nacheinander mit je einem Sinn (sehen, hören, spüren, fühlen); Verankern (Hand aufs Herz); Zurück 1 bis 5. Dünner Fortschrittsbalken, "Beenden" jederzeit (legt nichts an). Am Ende einmal die Notiz `manifest` am heutigen Eintrag ("Wunschbild „Titel“ · 5 Min."), sichtbar in "Dein Tag" und im Eintrag (Symbol, Etikett "Wunschbild"), nicht als Tagebuchworte gezählt. Reduce Motion: Überblenden ohne Dauer.
+- Karte "Dein Wunschbild" auf "Heute" ab der Uhrzeit, bis eine Sitzung festgehalten oder "Heute nicht" gewählt ist; je Wunschbild ein Chip, der die Sitzung startet; ohne Wunschbild führt sie zum Anlegen.
+- Speicherung: alles in den verschlüsselten Einstellungen (`visions` als JSON-Liste, `manifestEnabled`, `manifestTime`, `manifestMinutes`, `manifestCourseStart`, `manifestDismissedOn`), damit im Backup; kein neues Containerformat.
+- Texte in `app_de.arb`/`app_en.arb`; Lektionen in `app/assets/manifest/lessons.json` (Regeln im README dort). Tests: `manifest_test.dart` (Sätze und Zeitplan, Lektionen, Kurstag, Einschalten und Anlegen, Lektion 2 mit früheren, Sitzung über drei Minuten mit Notiz, Abbruch ohne Notiz, Karte vor der Uhrzeit), Wunschbild bei 200 % Text.
+
+**Bewusst nicht gebaut.** Keine Audios, Stimmen oder Musik, kein Vorlesen, keine Erfolgs- oder Zielmessung, kein Zähler, kein Streak, keine Benachrichtigung aus der PWA, kein Anbietername aus dem Video, keine Versprechen über Wirkung. Nächste Runde (D28 Punkt 7): das Wunschbild in eigener Stimme aufnehmen und in der Phase Erleben abspielen.
+

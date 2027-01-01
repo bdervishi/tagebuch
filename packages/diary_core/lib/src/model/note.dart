@@ -41,6 +41,14 @@ abstract final class ReviewPrompts {
   /// Tagebuchworte: zählt nicht zur Wortzahl des Eintrags.
   static const String movement = 'movement';
 
+  /// Abgeschlossene Wunschbild-Sitzung (D28): Text ist Titel und Dauer.
+  /// Wie `movement` sichtbar, aber keine Tagebuchworte.
+  static const String manifest = 'manifest';
+
+  /// Wahr für Notizen, die keine Tagebuchworte sind (Übung, Sitzung).
+  static bool isActivity(String? promptKey) =>
+      promptKey == movement || promptKey == manifest;
+
   /// Projekt (D26): "Was habe ich gemacht?" Notiz mit `projectId`; sichtbar
   /// im Eintrag, in "Dein Tag", im Wochenrückblick und beim Projekt.
   static const String projectDone = 'project_done';

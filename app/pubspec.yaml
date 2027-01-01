@@ -129,6 +129,8 @@ flutter:
     # Mitgebrachte gemeinfreie Bücher als Kapitel-JSON (D25; assets/books/README.md).
     - assets/books/books.json
     - assets/books/zarathustra.json
+    # Zwölf eigene Lektionen zum Wunschbild (D28; assets/manifest/README.md).
+    - assets/manifest/lessons.json
 
   # Gebündelte Schrift (SIL Open Font License, assets/fonts/OFL-Inter.txt), damit Flutter Web
   # keine Schriften von einem CDN nachlädt (D14/D16: keine Verbindungen außer zum eigenen Origin).

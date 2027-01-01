@@ -39,19 +39,22 @@ class MoodSelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
           children: [
             Text(l10n.moodHeading, style: theme.textTheme.titleSmall),
             const SizedBox(width: 12),
-            Text(
-              word,
-              key: const Key('mood-word'),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: current == null
-                    ? scheme.onSurfaceVariant
-                    : scheme.onSurface,
+            Expanded(
+              child: Text(
+                word,
+                key: const Key('mood-word'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: current == null
+                      ? scheme.onSurfaceVariant
+                      : scheme.onSurface,
+                ),
               ),
             ),
-            const Spacer(),
             if (current != null)
               IconButton(
                 key: moodClearKey,
@@ -83,8 +86,12 @@ class MoodSelector extends StatelessWidget {
           ),
         ),
         ExcludeSemantics(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // Wrap statt Row: Bei 200 % Text brechen die fünf Worte in zwei
+          // Zeilen um, statt rechts abgeschnitten zu werden (Trifti F06).
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 8,
+            runSpacing: 2,
             children: [
               for (var i = MoodScale.min; i <= MoodScale.max; i++)
                 Text(

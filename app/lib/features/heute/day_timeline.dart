@@ -111,6 +111,7 @@ class _TimelineRow extends StatelessWidget {
         switch (note.promptKey) {
           ReviewPrompts.quick => Icons.short_text,
           ReviewPrompts.movement => Icons.directions_walk,
+          ReviewPrompts.manifest => Icons.self_improvement,
           ReviewPrompts.projectDone ||
           ReviewPrompts.projectGood => Icons.work_outline,
           null => Icons.edit_note,

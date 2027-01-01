@@ -145,7 +145,7 @@ class EntryView {
   int get wordCount =>
       transcripts.values.fold(0, (n, t) => n + (t?.wordCount ?? 0)) +
       visibleNotes
-          .where((n) => n.promptKey != ReviewPrompts.movement)
+          .where((n) => !ReviewPrompts.isActivity(n.promptKey))
           .fold(0, (n, note) => n + note.wordCount);
 
   /// Texte der heute notierten Bewegungen (D24), älteste zuerst.

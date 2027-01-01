@@ -12,6 +12,7 @@ import '../../widgets/reveal.dart';
 import '../../widgets/surface_card.dart';
 import '../bewegung/movement_providers.dart';
 import '../bewegung/movement_texts.dart';
+import '../wunschbild/manifest_providers.dart';
 import '../daten/transfer_support.dart';
 import '../erkenntnisse/insight_providers.dart';
 import '../zitate/quote_providers.dart';
@@ -21,6 +22,7 @@ const Key moreGoalsRowKey = Key('more-goals');
 const Key moreProjectsRowKey = Key('more-projects');
 const Key moreBooksRowKey = Key('more-books');
 const Key moreMovementRowKey = Key('more-movement');
+const Key moreManifestRowKey = Key('more-manifest');
 const Key moreQuotesRowKey = Key('more-quotes');
 const Key moreInsightsRowKey = Key('more-insights');
 const Key moreWeekRowKey = Key('more-week');
@@ -82,6 +84,16 @@ class MoreScreen extends ConsumerWidget {
                 title: l10n.movementTitle,
                 state: _movementState(context, ref, l10n),
                 onTap: () => AppRoutes.openMovement(context),
+              ),
+            ),
+            Reveal(
+              index: 4,
+              child: _MoreRow(
+                key: moreManifestRowKey,
+                icon: Icons.self_improvement,
+                title: l10n.manifestTitle,
+                state: _manifestState(ref, l10n),
+                onTap: () => AppRoutes.openManifest(context),
               ),
             ),
             Reveal(
@@ -190,6 +202,15 @@ class MoreScreen extends ConsumerWidget {
   /// "Nächste Pause 15:00 · heute 1 Pause", "Aus" oder "Keine Pausen
   /// eingestellt" (D24). Liegt die nächste Pause nicht heute, steht der
   /// Wochentag davor. Die Zahl informiert nur; kein Soll, kein Vergleich.
+  String? _manifestState(WidgetRef ref, AppLocalizations l10n) {
+    final state = ref.watch(manifestTodayProvider).value;
+    if (state == null) return null;
+    if (!state.enabled) return l10n.moreManifestOff;
+    final day = state.lessonDay;
+    if (state.doneToday) return l10n.moreManifestDone;
+    return day == null ? null : l10n.manifestLessonHeading(day, 12);
+  }
+
   String? _movementState(
     BuildContext context,
     WidgetRef ref,

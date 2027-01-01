@@ -12,6 +12,8 @@ import 'package:tagebuch_app/app/shell.dart';
 import 'package:tagebuch_app/data/settings_notifier.dart';
 import 'package:tagebuch_app/features/erkenntnisse/insight_library.dart';
 import 'package:tagebuch_app/features/lesebuch/bundled_books.dart';
+import 'package:tagebuch_app/features/wunschbild/lesson_library.dart';
+import 'package:tagebuch_app/features/wunschbild/manifest_providers.dart';
 import 'package:tagebuch_app/features/erkenntnisse/insight_providers.dart';
 import 'package:tagebuch_app/features/bewegung/movement_library.dart';
 import 'package:tagebuch_app/features/bewegung/movement_providers.dart';
@@ -99,6 +101,7 @@ class TestServices {
     this.movementLibrary,
     this.insightLibrary,
     this.bundledBooks,
+    this.lessonLibrary,
     this.clock = const SystemClock(),
     AudioRecorderPort? recorder,
     Future<void> Function()? sttReset,
@@ -279,6 +282,7 @@ class TestServices {
   /// Erkenntnisse aus Büchern (D27); ohne Angabe leer, also keine Karte.
   final InsightLibrary? insightLibrary;
   final BundledBookLibrary? bundledBooks;
+  final LessonLibrary? lessonLibrary;
   final InMemoryAudioFiles audioFiles = InMemoryAudioFiles();
 
   /// Buchdateien des E-Readers (D25), nur im Speicher.
@@ -317,6 +321,10 @@ class TestServices {
     // Mitgebrachte Bücher (D25): standardmäßig keine.
     bundledBooksProvider.overrideWith(
       (ref) async => bundledBooks ?? BundledBookLibrary.empty,
+    ),
+    // Lektionen zum Wunschbild (D28): standardmäßig keine.
+    lessonLibraryProvider.overrideWith(
+      (ref) async => lessonLibrary ?? LessonLibrary.empty,
     ),
     platformFeaturesProvider.overrideWithValue(services.features),
   ];

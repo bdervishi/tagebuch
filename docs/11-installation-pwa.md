@@ -36,6 +36,10 @@ Im Lesebuch (Reiter "Mehr") lädt "EPUB laden" ein Buch aus den Dateien des Tele
 
 Unter "Mitgebracht" liegen gemeinfreie Bücher, die die App schon enthält (zum Start Nietzsches "Also sprach Zarathustra"). "In den Reader laden" legt das Buch wie ein geladenes EPUB verschlüsselt im Lesebuch ab, auch ohne Internet; danach steht dort "Lesen". Geschützte Bücher (etwa aus dem Buchhandel) lädst du als eigene EPUB-Datei über "EPUB laden".
 
+## Wunschbild
+
+Unter "Mehr", Zeile "Wunschbild", schaltest du die tägliche Sitzung ein (Entscheidung D28). Schreib bis zu drei Wunschbilder in der Gegenwart, wähle Uhrzeit und Dauer (3, 5 oder 10 Minuten) und lege den Termin über "In den Kalender" an; die Datei enthält nur Titel und Uhrzeit. Zur Uhrzeit erscheint auf "Heute" die Karte "Dein Wunschbild"; ein Tipp auf den Namen startet die Sitzung: ankommen, hinabzählen, das Bild Satz für Satz erleben, verankern, zurück. Am Ende steht die Sitzung mit Uhrzeit in deinem Tag. Zwölf Tage lang zeigt der Bildschirm je eine Lektion mit einer kleinen Aufgabe. Nicht beim Autofahren; bei psychischen Erkrankungen oder in einer Krise vorher mit einer Fachperson sprechen.
+
 ## Gesprochenes als Text
 
 Die App wandelt Aufnahmen auf dem Gerät in Text um (Whisper im Browser, Entscheidung D16 Punkt 4). Dafür lädt sie beim ersten Start mit Internet einmalig das Modell (rund 60 bis 140 MB je Gerät, von derselben Adresse wie die App); "Heute" zeigt dabei die Karte "Spracherkennung wird vorbereitet" mit Fortschritt. Danach läuft alles ohne Internet, auch im Flugmodus. Eine Aufnahme ist sofort gespeichert; ihr Text erscheint im Eintrag und in "Dein Tag", sobald die Erkennung fertig ist (je nach Telefon ein Vielfaches der Aufnahmedauer). Wer die App vorher schließt, verliert nichts: Beim nächsten Start werden Aufnahmen ohne Text nachgeholt. Scheitert das Laden (etwa ohne Netz vor dem ersten Download), steht der Grund auf der Karte und "Erneut versuchen" startet neu; der Eintrag zeigt unter "Kein Text" den Grund und "Erneut transkribieren". Hochdeutsch liefert die besten Ergebnisse (Einstellungen, Transkription, Sprache).

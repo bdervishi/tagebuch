@@ -5,7 +5,7 @@ Lokales Sprach-Tagebuch für iOS und Android: täglich zu einer selbst gewählte
 ## Wo was steht
 
 - `docs/00-anforderungen.md` bis `docs/09-roadmap.md`: Konzept (Anforderungen, Markt, Produkt, Technik, Sicherheit, Transfer, Geschäftsmodell, Name, Roadmap). Sprache Deutsch.
-- `docs/entscheidungen.md`: verbindliche Entscheidungen D1 bis D27. Erst lesen, dann bauen. Abweichungen dort begründen, nicht still im Code.
+- `docs/entscheidungen.md`: verbindliche Entscheidungen D1 bis D28. Erst lesen, dann bauen. Abweichungen dort begründen, nicht still im Code.
 - `docs/13-ux-standard.md` und `docs/14-ux-audit.md`: verbindlicher UX-Standard (nach dem Trifti UX Standard 1.0 des Inhabers) und das Audit mit Fundregister. Vor jeder Oberflächenaufgabe beide lesen; neue Bildschirme gegen die Checkliste prüfen, Funde mit PASS/FAIL/NOT TESTED und Beleg eintragen. Dauerhafte Prüfungen: `app/test/contrast_test.dart` (Kontraste), `app/test/keyboard_test.dart` (Tastatur), `app/test/text_scale_test.dart` (200 % Text).
 - `docs/12-gestaltung.md`: Gestaltung und Bewegung (Tokens in `app/lib/app/motion.dart`, Bausteine `Pressable`, `Reveal`, `SurfaceCard` in `app/lib/widgets/`). Vor jeder neuen Animation oder Karte die Prüfliste dort durchgehen; keine eigenen Dauern oder Kurven im Code.
 - `docs/recherche/`: Rechercheberichte und Faktenprüfung (`verifikation.json`).
@@ -25,6 +25,7 @@ Lokales Sprach-Tagebuch für iOS und Android: täglich zu einer selbst gewählte
 - `app/assets/quotes/`: gebündelter Zitatenschatz (D20; Regeln in dessen README: nur gemeinfreie Autorinnen und Autoren, eigene Übertragungen, belegte Quellen).
 - `app/assets/insights/`: gebündelte Erkenntnisse aus achtzehn Büchern in drei Regalen (D27; Regeln in dessen README: eigene Zusammenfassungen statt Zitate, unter 170 Zeichen, mindestens acht je Buch, Milliardär-Regal gewichtet). Logik und Oberfläche in `app/lib/features/erkenntnisse/`; Erinnerung als Kalenderdatei mit einem Termin je Tag.
 - `app/assets/books/`: mitgebrachte gemeinfreie Bücher als Kapitel-JSON (D25 Punkt 9; Regeln in dessen README: nur frei weitergebbare Quellen, kein Projekt Gutenberg-DE, keine Binärdateien). `EpubWriter` in `diary_epub` baut daraus das EPUB; Abschnitt "Mitgebracht" in `app/lib/features/lesebuch/`.
+- `app/assets/manifest/`: zwölf eigene Lektionen zum Wunschbild (D28; Regeln in dessen README: eigene Texte, keine Versprechen, kurz). Logik und Oberfläche in `app/lib/features/wunschbild/` (Wunschbilder in den Einstellungen, geführte Sitzung als Textführung, Notiz `manifest`).
 - `app/assets/movement/`: gebündelte Übungen für Bewegungspausen (D24; Regeln in dessen README: Alltagsbewegung ohne Gerät, keine medizinischen Versprechen, Hinweis zu Schmerzen bleibt). Logik und Oberfläche in `app/lib/features/bewegung/`.
 - `models/`, `test_assets/`: nur Manifeste und Skripte, keine Binärdateien, keine echten Aufnahmen.
 

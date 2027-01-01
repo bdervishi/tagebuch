@@ -12,6 +12,7 @@ import '../../widgets/record_button.dart';
 import '../../widgets/reveal.dart';
 import '../../widgets/step_card.dart';
 import '../bewegung/movement_card.dart';
+import '../wunschbild/manifest_card.dart';
 import '../erkenntnisse/insight_card.dart';
 import '../zitate/quote_card.dart';
 import 'day_timeline.dart';
@@ -121,8 +122,11 @@ class TodayScreen extends ConsumerWidget {
             // Aufnahmetaste die Hauptaktion bleibt.
             Reveal(
               index: 2,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              // Wrap statt Row: Bei 200 % Text stehen die beiden Tasten
+              // untereinander, statt rechts abgeschnitten zu werden.
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   TextButton.icon(
                     key: quickVoiceKey,
@@ -160,6 +164,8 @@ class TodayScreen extends ConsumerWidget {
             const Reveal(index: 6, child: StepCard()),
             // Fällige Bewegungspause (D24); fehlt ohne Pause.
             const Reveal(index: 7, child: MovementCard()),
+            // Wunschbild zur gewählten Uhrzeit (D28); fehlt sonst.
+            const Reveal(index: 7, child: ManifestCard()),
             Reveal(
               index: 8,
               child: switch (today) {

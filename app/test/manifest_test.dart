@@ -1,0 +1,323 @@
+import 'package:diary_core/diary_core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tagebuch_app/data/settings_notifier.dart';
+import 'package:tagebuch_app/features/heute/today_screen.dart';
+import 'package:tagebuch_app/features/mehr/more_screen.dart';
+import 'package:tagebuch_app/features/wunschbild/lesson_library.dart';
+import 'package:tagebuch_app/features/wunschbild/manifest_card.dart';
+import 'package:tagebuch_app/features/wunschbild/manifest_screen.dart';
+import 'package:tagebuch_app/features/wunschbild/session_screen.dart';
+import 'package:tagebuch_app/features/wunschbild/vision.dart';
+import 'package:tagebuch_app/features/wunschbild/vision_editor_sheet.dart';
+
+import 'test_app.dart';
+
+/// Freitag, 2. 1. 2027, 21:45: die Standardzeit 21:30 ist erreicht.
+final DateTime _evening = DateTime(2027, 1, 2, 21, 45);
+
+Vision _vision() => Vision(
+  id: 'v1',
+  title: 'Mein Morgen',
+  text: 'Ich wache in meinem Haus auf. Es riecht nach Kaffee! Ich bin ruhig.',
+  createdAt: _evening,
+  updatedAt: _evening,
+);
+
+TestServices _services(
+  LessonLibrary lessons, {
+  DateTime? now,
+  bool enabled = true,
+  List<Vision> visions = const [],
+  int minutes = 3,
+}) {
+  final s = TestServices(
+    clock: FixedClock(now ?? _evening),
+    lessonLibrary: lessons,
+  );
+  if (enabled) {
+    s.settings.set(AppSettings.keyManifestEnabled, 'true');
+    s.settings.set(AppSettings.keyManifestCourseStart, '2027-01-01');
+  }
+  s.settings.set(AppSettings.keyManifestMinutes, '$minutes');
+  if (visions.isNotEmpty) {
+    s.settings.set(AppSettings.keyVisions, Vision.encodeList(visions));
+  }
+  return s;
+}
+
+Future<void> _scrollTo(WidgetTester tester, Type screen, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    200,
+    scrollable: find
+        .descendant(of: find.byType(screen), matching: find.byType(Scrollable))
+        .first,
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openScreen(WidgetTester tester) async {
+  await openMoreTab(tester);
+  await tester.tap(find.byKey(moreManifestRowKey));
+  await tester.pumpAndSettle();
+  expect(find.byType(ManifestScreen), findsOneWidget);
+}
+
+/// Wunschbild (D28).
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late LessonLibrary lessons;
+  setUpAll(() async {
+    lessons = await LessonLibrary.load();
+  });
+
+  group('Modell', () {
+    test('Sätze des Wunschbilds: an Satzzeichen und Zeilen getrennt', () {
+      expect(_vision().sentences, [
+        'Ich wache in meinem Haus auf.',
+        'Es riecht nach Kaffee!',
+        'Ich bin ruhig.',
+      ]);
+      final v = _vision().copyWith(text: 'nur ein text ohne punkt');
+      expect(v.sentences, ['nur ein text ohne punkt']);
+      final roundTrip = Vision.decodeList(Vision.encodeList([_vision()]));
+      expect(roundTrip, [_vision()]);
+      expect(Vision.decodeList('kaputt'), isEmpty);
+    });
+
+    test('Sitzungsplan: Phasen in Reihenfolge, Summe gleich Dauer', () {
+      for (final m in AppSettings.manifestMinuteOptions) {
+        final script = SessionScript(
+          minutes: m,
+          sentences: _vision().sentences,
+        );
+        expect(script.totalSeconds, m * 60, reason: '$m Minuten');
+        expect(script.phaseAt(0), SessionPhase.arrive);
+        expect(script.phaseAt(script.totalSeconds - 1), SessionPhase.leave);
+        expect(script.isDone(script.totalSeconds), isTrue);
+        expect(script.isDone(script.totalSeconds - 1), isFalse);
+        var last = SessionPhase.arrive;
+        for (var s = 0; s < script.totalSeconds; s++) {
+          final p = script.phaseAt(s);
+          expect(p.index, greaterThanOrEqualTo(last.index));
+          last = p;
+        }
+      }
+      final script = SessionScript(minutes: 3, sentences: _vision().sentences);
+      expect(script.stepAt(0).detail, 'in');
+      expect(script.stepAt(3).detail, 'out');
+      final descend = script.startOf(SessionPhase.descend);
+      expect(script.stepAt(descend).number, 10);
+      expect(script.stepAt(descend + 29).number, 1);
+      final exp = script.startOf(SessionPhase.experience);
+      expect(script.stepAt(exp).text, 'Ich wache in meinem Haus auf.');
+      expect(script.stepAt(exp).senseIndex, 0);
+      expect(script.stepAt(exp + 30).text, 'Es riecht nach Kaffee!');
+      expect(script.stepAt(script.totalSeconds - 1).number, 5);
+      expect(script.progress(90), closeTo(0.5, 0.001));
+    });
+
+    test('Lektionen: zwölf Tage, kurz, beide Sprachen', () {
+      expect(lessons.lessons.length, LessonLibrary.courseDays);
+      for (var d = 1; d <= LessonLibrary.courseDays; d++) {
+        final l = lessons.forDay(d)!;
+        expect(l.day, d);
+        for (final lang in ['de', 'en']) {
+          expect(l.title(lang), isNotEmpty);
+          expect(l.body(lang).length, lessThan(520), reason: '${l.id} $lang');
+          expect(l.task(lang).length, lessThan(200), reason: '${l.id} $lang');
+          expect(l.body(lang).toLowerCase(), isNot(contains('programmier')));
+        }
+      }
+      expect(lessons.forDay(13), isNull);
+    });
+
+    test('Kurstag aus dem Start, gedeckelt auf zwölf', () {
+      const s = AppSettings(manifestCourseStart: LocalDay(2027, 1, 1));
+      expect(s.manifestLessonDay(const LocalDay(2027, 1, 1)), 1);
+      expect(s.manifestLessonDay(const LocalDay(2027, 1, 2)), 2);
+      expect(s.manifestLessonDay(const LocalDay(2027, 2, 1)), 12);
+      expect(
+        const AppSettings().manifestLessonDay(const LocalDay(2027, 1, 1)),
+        isNull,
+      );
+    });
+  });
+
+  group('Bildschirm', () {
+    testWidgets('Einschalten startet den Kurs; Wunschbild anlegen', (
+      tester,
+    ) async {
+      final services = _services(lessons, enabled: false);
+      await tester.pumpWidget(buildTestApp(services: services));
+      await tester.pumpAndSettle();
+      await _openScreen(tester);
+      expect(find.byKey(manifestLessonCardKey), findsNothing);
+
+      await tester.tap(find.byKey(manifestSwitchKey));
+      await tester.pumpAndSettle();
+      expect(
+        await services.settings.get(AppSettings.keyManifestEnabled),
+        'true',
+      );
+      expect(
+        await services.settings.get(AppSettings.keyManifestCourseStart),
+        '2027-01-02',
+      );
+      await _scrollTo(
+        tester,
+        ManifestScreen,
+        find.byKey(manifestLessonCardKey),
+      );
+      expect(find.text('Lektion 1 von 12'), findsOneWidget);
+      expect(find.text('Vorstellen allein reicht nicht'), findsOneWidget);
+
+      await _scrollTo(tester, ManifestScreen, find.byKey(visionAddKey));
+      await tester.tap(find.byKey(visionAddKey));
+      await tester.pumpAndSettle();
+      expect(find.byKey(visionSaveKey), findsOneWidget);
+      await tester.enterText(find.byKey(visionTitleFieldKey), 'Mein Morgen');
+      await tester.enterText(
+        find.byKey(visionTextFieldKey),
+        'Ich wache auf. Es ist still.',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(visionSaveKey));
+      await tester.pumpAndSettle();
+      final saved = Vision.decodeList(
+        await services.settings.get(AppSettings.keyVisions),
+      );
+      expect(saved.single.title, 'Mein Morgen');
+      expect(saved.single.text, 'Ich wache auf. Es ist still.');
+      expect(find.byKey(visionCardKey(saved.single.id)), findsOneWidget);
+    });
+
+    testWidgets('Am zweiten Kurstag: Lektion 2, frühere Lektion aufklappbar', (
+      tester,
+    ) async {
+      final services = _services(lessons, visions: [_vision()]);
+      await tester.pumpWidget(buildTestApp(services: services));
+      await tester.pumpAndSettle();
+      await _openScreen(tester);
+      await _scrollTo(
+        tester,
+        ManifestScreen,
+        find.byKey(manifestLessonCardKey),
+      );
+      expect(find.text('Lektion 2 von 12'), findsOneWidget);
+      expect(find.text('Die Zitrone'), findsOneWidget);
+      await _scrollTo(
+        tester,
+        ManifestScreen,
+        find.byKey(manifestAllLessonsKey),
+      );
+      await tester.tap(find.byKey(manifestAllLessonsKey));
+      await tester.pumpAndSettle();
+      expect(find.byKey(lessonTileKey(1)), findsOneWidget);
+      expect(find.byKey(lessonTileKey(2)), findsNothing);
+    });
+  });
+
+  group('Sitzung', () {
+    testWidgets('Drei Minuten durchlaufen: Notiz manifest, Karte weg', (
+      tester,
+    ) async {
+      final services = _services(lessons, visions: [_vision()]);
+      await tester.pumpWidget(buildTestApp(services: services));
+      await tester.pumpAndSettle();
+
+      // Karte "Dein Wunschbild" ab 21:30 auf "Heute".
+      await scrollTodayTo(tester, find.byKey(manifestCardKey));
+      expect(find.text('Dein Wunschbild'), findsOneWidget);
+      await tester.tap(find.byKey(manifestCardStartKey('v1')));
+      await tester.pumpAndSettle();
+      expect(find.byType(SessionScreen), findsOneWidget);
+      expect(find.text('Einatmen'), findsOneWidget);
+      expect(find.text('Ankommen'), findsOneWidget);
+
+      // Hinabzählen nach 20 s, Erleben nach 50 s.
+      await tester.pump(const Duration(seconds: 21));
+      await tester.pump();
+      expect(find.text('10'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 30));
+      await tester.pump();
+      expect(find.text('Ich wache in meinem Haus auf.'), findsOneWidget);
+      expect(find.text('Was siehst du?'), findsOneWidget);
+      expect(
+        services.notes.items.where(
+          (n) => n.promptKey == ReviewPrompts.manifest,
+        ),
+        isEmpty,
+      );
+
+      // Bis zum Ende: Notiz einmal, Abschlusstext, "Schließen".
+      await tester.pump(const Duration(seconds: 130));
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(find.text('Du bist zurück.'), findsOneWidget);
+      final notes = services.notes.items
+          .where((n) => n.promptKey == ReviewPrompts.manifest)
+          .toList();
+      expect(notes.single.text, 'Wunschbild „Mein Morgen“ · 3 Min.');
+      expect(notes.single.createdAt, _evening);
+      await tester.tap(find.byKey(sessionCloseKey));
+      await tester.pumpAndSettle();
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(find.byKey(manifestCardKey), findsNothing);
+      // Die Sitzung steht in "Dein Tag".
+      await scrollTodayTo(
+        tester,
+        find.text('Wunschbild „Mein Morgen“ · 3 Min.'),
+      );
+
+      // "Mehr": Zeile zeigt "heute festgehalten".
+      await openMoreTab(tester);
+      expect(find.text('heute festgehalten'), findsOneWidget);
+    });
+
+    testWidgets('Beenden vor dem Ende legt nichts an; "Heute nicht" schließt', (
+      tester,
+    ) async {
+      final services = _services(lessons, visions: [_vision()]);
+      await tester.pumpWidget(buildTestApp(services: services));
+      await tester.pumpAndSettle();
+      await scrollTodayTo(tester, find.byKey(manifestCardKey));
+      await tester.tap(find.byKey(manifestCardStartKey('v1')));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 10));
+      await tester.tap(find.byKey(sessionEndKey));
+      await tester.pumpAndSettle();
+      expect(
+        services.notes.items.where(
+          (n) => n.promptKey == ReviewPrompts.manifest,
+        ),
+        isEmpty,
+      );
+      await scrollTodayTo(tester, find.byKey(manifestCardKey));
+      await tester.tap(find.byKey(manifestCardSkipKey));
+      await tester.pumpAndSettle();
+      expect(find.byKey(manifestCardKey), findsNothing);
+      expect(
+        await services.settings.get(AppSettings.keyManifestDismissedOn),
+        '2027-01-02',
+      );
+    });
+
+    testWidgets('Vor der Uhrzeit und bei aus keine Karte', (tester) async {
+      await tester.pumpWidget(
+        buildTestApp(
+          services: _services(
+            lessons,
+            now: DateTime(2027, 1, 2, 18, 0),
+            visions: [_vision()],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await scrollTodayTo(tester, find.text('Heute noch nichts aufgenommen.'));
+      expect(find.byKey(manifestCardKey), findsNothing);
+    });
+  });
+}
