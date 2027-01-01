@@ -438,6 +438,13 @@ class FakePlatformFeatures implements PlatformFeatures {
       savedFiles.add((fileName, bytes));
 
   @override
+  Future<void> saveExportFile(
+    String fileName,
+    Uint8List bytes, {
+    required String mimeType,
+  }) async => savedFiles.add((fileName, bytes));
+
+  @override
   Future<Uint8List?> pickContainerFile() async => fileToPick;
 
   /// EPUB, das die nächste Dateiauswahl liefert (`null` = abgebrochen).

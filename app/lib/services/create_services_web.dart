@@ -202,6 +202,13 @@ class WebPlatformFeatures implements PlatformFeatures {
       downloadBytes(fileName, bytes);
 
   @override
+  Future<void> saveExportFile(
+    String fileName,
+    Uint8List bytes, {
+    required String mimeType,
+  }) async => downloadBytes(fileName, bytes, mimeType: mimeType);
+
+  @override
   Future<Uint8List?> pickContainerFile() =>
       pickFile(accept: '.${TransferUseCase.fileExtension}');
 

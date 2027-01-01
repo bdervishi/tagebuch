@@ -9,6 +9,7 @@ import '../features/wunschbild/session_screen.dart';
 import '../features/daten/backup_screen.dart';
 import '../features/daten/restore_screen.dart';
 import '../features/daten/transfer_screen.dart';
+import '../features/daten/yearbook_screen.dart';
 import '../features/einstellungen/dictionary_screen.dart';
 import '../features/eintrag/entry_screen.dart';
 import '../features/erkenntnisse/insights_screen.dart';
@@ -109,6 +110,9 @@ abstract final class AppRoutes {
   static const String backup = '/backup';
   static const String restore = '/restore';
   static const String transfer = '/transfer';
+
+  /// Jahrbuch-Export (D31).
+  static const String yearbook = '/yearbook';
 
   /// PIN der App-Sperre vergeben, ändern oder zum Ausschalten prüfen (D23);
   /// Argument [PinFlowKind], Ergebnis `true` bei Abschluss.
@@ -259,6 +263,11 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const TransferScreen(),
+        );
+      case yearbook:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const YearbookScreen(),
         );
       case pin:
         final kind = settings.arguments;

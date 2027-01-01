@@ -136,6 +136,15 @@ abstract interface class PlatformFeatures {
   /// Lässt den Nutzer eine Containerdatei wählen; `null` bei Abbruch.
   Future<Uint8List?> pickContainerFile();
 
+  /// Gibt eine unverschlüsselte Exportdatei (Jahrbuch, D31) an die Nutzerin:
+  /// Web als Download mit [mimeType], nativ später über das Teilen-Blatt.
+  /// Nur auf ausdrücklichen Tipp; die App selbst sendet nichts.
+  Future<void> saveExportFile(
+    String fileName,
+    Uint8List bytes, {
+    required String mimeType,
+  });
+
   /// Lässt die Nutzerin ein EPUB wählen (D25); `null` bei Abbruch oder wenn
   /// die Plattform keine Dateiauswahl hat. Die Datei wird nur im Speicher
   /// gelesen und danach verschlüsselt abgelegt.
@@ -214,6 +223,13 @@ class NativePlatformFeatures implements PlatformFeatures {
 
   @override
   Future<void> saveContainerFile(String fileName, Uint8List bytes) async {}
+
+  @override
+  Future<void> saveExportFile(
+    String fileName,
+    Uint8List bytes, {
+    required String mimeType,
+  }) async {}
 
   @override
   Future<Uint8List?> pickContainerFile() async => null;

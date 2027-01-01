@@ -21,6 +21,7 @@ const Key storageTileKey = Key('settings-storage');
 const Key backupCreateKey = Key('settings-backup-create');
 const Key backupRestoreKey = Key('settings-backup-restore');
 const Key deviceTransferKey = Key('settings-device-transfer');
+const Key yearbookTileKey = Key('settings-yearbook');
 const Key guidedReviewKey = Key('settings-guided-review');
 const Key quotesEnabledKey = Key('settings-quotes-enabled');
 const Key insightsEnabledKey = Key('settings-insights-enabled');
@@ -265,6 +266,13 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => Navigator.of(context).pushNamed(AppRoutes.restore),
             ),
             _Note(l10n.backupExplanation),
+            ListTile(
+              key: yearbookTileKey,
+              leading: const Icon(Icons.menu_book_outlined),
+              title: Text(l10n.yearbookTitle),
+              subtitle: Text(l10n.yearbookTileSubtitle),
+              onTap: () => Navigator.of(context).pushNamed(AppRoutes.yearbook),
+            ),
             ListTile(
               key: deviceTransferKey,
               leading: const Icon(Icons.qr_code_2),
