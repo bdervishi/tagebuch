@@ -114,6 +114,8 @@ void main() {
       final exp = script.startOf(SessionPhase.experience);
       expect(script.stepAt(exp).text, 'Ich wache in meinem Haus auf.');
       expect(script.stepAt(exp).senseIndex, 0);
+      expect(script.stepAt(exp + 8).senseIndex, 1);
+      expect(script.stepAt(exp + 8).text, 'Ich wache in meinem Haus auf.');
       expect(script.stepAt(exp + 30).text, 'Es riecht nach Kaffee!');
       expect(script.stepAt(script.totalSeconds - 1).number, 5);
       expect(script.progress(90), closeTo(0.5, 0.001));

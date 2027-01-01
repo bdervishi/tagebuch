@@ -138,6 +138,10 @@ class SessionScript {
   static const int breathIn = 3;
   static const int breathOut = 5;
 
+  /// In der Phase Erleben wechselt die Sinnesfrage alle acht Sekunden,
+  /// damit ein Satz, der länger steht, nicht starr wirkt.
+  static const int senseSeconds = 8;
+
   List<int> get _lengths => _plan[minutes] ?? _plan[5]!;
 
   int get totalSeconds => _lengths.fold(0, (a, b) => a + b);
@@ -185,7 +189,7 @@ class SessionScript {
         return SessionStep(
           phase: phase,
           text: sentences[index],
-          senseIndex: slot % 4,
+          senseIndex: (local ~/ senseSeconds) % 4,
         );
       case SessionPhase.anchor:
         return SessionStep(phase: phase, text: '');
