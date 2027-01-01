@@ -124,7 +124,10 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
         _notesToday = today?.quickItems.length ?? 0;
       }
       final active = await services
-          .recordDay(transcribe: settings.transcriptionEnabled)
+          .recordDay(
+            transcribe: settings.transcriptionEnabled,
+            dictionary: settings.personalDictionary,
+          )
           .start(locale: settings.language.tag);
       if (!mounted) {
         // Bildschirm schon weg (z. B. sofort abgebrochen): sauber aufräumen.

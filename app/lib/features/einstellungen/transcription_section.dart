@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/routes.dart';
 import '../../data/settings_notifier.dart';
 import '../../data/transcription_jobs.dart';
 import '../../l10n/app_localizations.dart';
@@ -9,6 +10,7 @@ import '../../l10n/app_localizations.dart';
 const Key transcriptionSwitchKey = Key('settings-transcription-enabled');
 const Key sttStatusTileKey = Key('settings-stt-status');
 const Key sttLoadButtonKey = Key('settings-stt-load');
+const Key dictionaryManageKey = Key('settings-dictionary');
 
 /// Abschnitt "Spracherkennung (experimentell)" der Einstellungen (W5):
 /// Schalter "Transkription aktiv", Status der Engine (bereit, lädt mit
@@ -49,6 +51,17 @@ class TranscriptionEngineSection extends ConsumerWidget {
           onChanged: notifier.setTranscriptionEnabled,
         ),
         _StatusTile(status: status),
+        ListTile(
+          key: dictionaryManageKey,
+          leading: const Icon(Icons.spellcheck),
+          title: Text(l10n.dictionaryTitle),
+          subtitle: Text(
+            settings.dictionary.isEmpty
+                ? l10n.dictionaryManageSubtitle
+                : l10n.dictionaryCount(settings.dictionary.length),
+          ),
+          onTap: () => AppRoutes.openDictionary(context),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
           child: Text(

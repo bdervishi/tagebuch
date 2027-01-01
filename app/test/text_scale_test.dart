@@ -1,8 +1,10 @@
+import 'package:diary_core/diary_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tagebuch_app/app/shell.dart';
 import 'package:tagebuch_app/data/settings_notifier.dart';
 import 'package:tagebuch_app/features/eintrag/entry_screen.dart';
+import 'package:tagebuch_app/features/einstellungen/dictionary_screen.dart';
 import 'package:tagebuch_app/features/einstellungen/settings_screen.dart';
 import 'package:tagebuch_app/features/erkenntnisse/insight_library.dart';
 import 'package:tagebuch_app/features/erkenntnisse/insights_screen.dart';
@@ -73,6 +75,7 @@ void main() {
     ('Erkenntnisse', const InsightsScreen()),
     ('Lesebuch', const BooksScreen()),
     ('Wunschbild', const ManifestScreen()),
+    ('Wörterbuch', const DictionaryScreen()),
   ]) {
     testWidgets('$name bei 200 %', (tester) async {
       final services = TestServices(
@@ -92,6 +95,12 @@ void main() {
       );
       services.settings.set(AppSettings.keyManifestEnabled, 'true');
       services.settings.set(AppSettings.keyManifestCourseStart, '2026-01-01');
+      services.settings.set(
+        PersonalDictionary.settingsKey,
+        PersonalDictionary.encodeList(const [
+          DictionaryEntry(from: 'Meier', to: 'Maier'),
+        ]),
+      );
       await pumpScaled(tester, buildTestScreen(screen, services: services));
     });
   }

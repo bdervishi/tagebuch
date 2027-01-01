@@ -142,7 +142,11 @@ class AppServices {
 
   /// Der Kernablauf (Aufnahme, Erkennung, Speichern) mit diesen Ports.
   /// [transcribe] false: keine Erkennung (Einstellung "Transkription aktiv").
-  RecordDayUseCase recordDay({bool transcribe = true}) {
+  /// [dictionary]: persönliches Wörterbuch (D29) für das Ergebnis.
+  RecordDayUseCase recordDay({
+    bool transcribe = true,
+    PersonalDictionary dictionary = PersonalDictionary.empty,
+  }) {
     final useFile = transcribe && fileTranscriberUsable;
     return RecordDayUseCase(
       journalId: journalId,
@@ -154,8 +158,13 @@ class AppServices {
       fileTranscriber: useFile ? fileTranscriber : null,
       clock: clock,
       ids: ids,
+      dictionary: dictionary,
     );
   }
+
+  /// Korrektur des erkannten Texts (D29) mit diesen Ports.
+  TranscriptEditUseCase transcriptEdit() =>
+      TranscriptEditUseCase(transcripts: transcripts, ids: ids, clock: clock);
 
   /// Ziele und Etappen (D19) mit diesen Ports.
   GoalsUseCase goalsUseCase() =>

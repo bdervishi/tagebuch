@@ -9,6 +9,7 @@ import '../features/wunschbild/session_screen.dart';
 import '../features/daten/backup_screen.dart';
 import '../features/daten/restore_screen.dart';
 import '../features/daten/transfer_screen.dart';
+import '../features/einstellungen/dictionary_screen.dart';
 import '../features/eintrag/entry_screen.dart';
 import '../features/erkenntnisse/insights_screen.dart';
 import '../features/lesebuch/book_detail_screen.dart';
@@ -71,6 +72,9 @@ abstract final class AppRoutes {
 
   /// Zitatenschatz (D20).
   static const String quotes = '/quotes';
+
+  /// Persönliches Wörterbuch der Erkennung (D29).
+  static const String dictionary = '/dictionary';
 
   /// Erkenntnisse aus Büchern (D27).
   static const String insights = '/insights';
@@ -148,6 +152,11 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const QuotesScreen(),
+        );
+      case dictionary:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const DictionaryScreen(),
         );
       case goal:
         final id = settings.arguments;
@@ -289,6 +298,10 @@ abstract final class AppRoutes {
   /// Öffnet den Zitatenschatz.
   static Future<void> openQuotes(BuildContext context) =>
       Navigator.of(context).pushNamed(quotes);
+
+  /// Öffnet das persönliche Wörterbuch (D29).
+  static Future<void> openDictionary(BuildContext context) =>
+      Navigator.of(context).pushNamed(dictionary);
 
   /// Öffnet die Details eines Wegs.
   static Future<void> openGoal(BuildContext context, String goalId) =>

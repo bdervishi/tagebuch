@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../model/dictionary.dart';
 import '../model/local_day.dart';
 import '../model/recording.dart';
 import '../model/transcript.dart';
@@ -54,6 +55,7 @@ class RecordDayUseCase {
     this.fileTranscriber,
     this.sampleRate = 16000,
     this.dayRolloverHour = 0,
+    this.dictionary = PersonalDictionary.empty,
   });
 
   final String journalId;
@@ -67,6 +69,9 @@ class RecordDayUseCase {
   final IdGenerator ids;
   final int sampleRate;
   final int dayRolloverHour;
+
+  /// Persönliches Wörterbuch (D29), auf jedes Erkennungsergebnis angewandt.
+  final PersonalDictionary dictionary;
 
   /// Startet eine Aufnahme. [day] erlaubt Nachträge für vergangene Tage (A3).
   Future<ActiveRecording> start({required String locale, LocalDay? day}) async {
@@ -205,7 +210,7 @@ class ActiveRecording {
   /// die Oberfläche bietet "erneut transkribieren" an).
   Future<Transcript?> _save(Future<TranscriptionResult> transcription) async {
     try {
-      final result = await transcription;
+      final result = _useCase.dictionary.applyTo(await transcription);
       // Wurde die Aufnahme inzwischen verworfen (Hintergrund-Erkennung),
       // darf kein verwaistes Transkript entstehen.
       final stillThere = await _useCase.recordings.listForEntry(entryId);

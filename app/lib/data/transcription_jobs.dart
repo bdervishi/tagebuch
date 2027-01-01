@@ -194,10 +194,14 @@ class TranscriptionJobs extends Notifier<Set<String>> {
         failures.set(recording.id, 'Kein Audio gespeichert');
         return false;
       }
-      final result = await transcriber.transcribeAudio(
-        bytes,
-        mimeType: recording.container.mimeType,
-        locale: locale,
+      final dictionary = (await ref.read(settingsProvider.future))
+          .personalDictionary;
+      final result = dictionary.applyTo(
+        await transcriber.transcribeAudio(
+          bytes,
+          mimeType: recording.container.mimeType,
+          locale: locale,
+        ),
       );
       final previous = await services.transcripts.primaryForRecording(
         recording.id,

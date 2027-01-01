@@ -18,6 +18,7 @@ export 'package:diary_container/diary_container.dart'
 export 'package:diary_crypto/diary_crypto.dart' show Argon2Params;
 
 export 'src/model/book.dart';
+export 'src/model/dictionary.dart';
 export 'src/model/entry.dart';
 export 'src/model/goal.dart';
 export 'src/model/journal.dart';
@@ -38,4 +39,5 @@ export 'src/usecase/books.dart';
 export 'src/usecase/goals.dart';
 export 'src/usecase/projects.dart';
 export 'src/usecase/record_day.dart';
+export 'src/usecase/transcript_edit.dart';
 export 'src/usecase/transfer.dart';

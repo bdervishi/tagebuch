@@ -19,18 +19,27 @@ import '../../widgets/surface_card.dart';
 import '../../widgets/mood_selector.dart';
 import '../lesebuch/day_passages_section.dart';
 import '../rueckblick/prompts.dart';
+import 'transcript_edit_sheet.dart';
 
 /// Widget-Keys für Tests.
 const Key playButtonKey = Key('player-play');
 const Key playerSliderKey = Key('player-slider');
 const Key retranscribeButtonKey = Key('entry-retranscribe');
 const Key addNoteKey = Key('entry-add-note');
+Key transcriptEditKey(String recordingId) =>
+    Key('transcript-edit-$recordingId');
+Key transcriptRestoreKey(String recordingId) =>
+    Key('transcript-restore-$recordingId');
+Key transcriptEditedLabelKey(String recordingId) =>
+    Key('transcript-edited-$recordingId');
 
 /// Eintrag: Datum, Dauer, Sprach-Badge, Stimmung, dann Aufnahmen (Player mit
 /// Wellenform, Transkript) und geschriebene Notizen chronologisch in einer
 /// Liste (D17); unten die am selben Tag festgehaltenen Passagen als "Heute
-/// gelesen" (D21). Notizen sind bearbeitbar; Transkripte bleiben wie bisher.
-/// Ergänzen, Löschen und Export des Eintrags folgen mit den Fachpaketen.
+/// gelesen" (D21). Notizen und Transkripte sind bearbeitbar; ein bearbeiteter
+/// Text trägt "bearbeitet", das Original bleibt und lässt sich
+/// wiederherstellen (D29). Ergänzen, Löschen und Export des Eintrags folgen
+/// mit den Fachpaketen.
 class EntryScreen extends ConsumerWidget {
   const EntryScreen({super.key, required this.entryId, this.jumpTo});
 
@@ -163,8 +172,9 @@ class _EntryBody extends ConsumerWidget {
 }
 
 /// Eine Aufnahme: Player (falls Audio vorhanden), Impulsmarken des geführten
-/// Rückblicks und der Text oder der Hinweis auf den fehlenden Text.
-class _RecordingSection extends StatelessWidget {
+/// Rückblicks und der Text (mit "Bearbeiten", Kennzeichen "bearbeitet" und
+/// "Original wiederherstellen", D29) oder der Hinweis auf den fehlenden Text.
+class _RecordingSection extends ConsumerWidget {
   const _RecordingSection({
     required this.item,
     required this.view,
@@ -175,12 +185,23 @@ class _RecordingSection extends StatelessWidget {
   final EntryView view;
   final Duration? initialPosition;
 
+  Future<void> _restore(BuildContext context, WidgetRef ref) async {
+    final services = await ref.read(appServicesProvider.future);
+    final restored = await services.transcriptEdit().restoreOriginal(
+      item.recording.id,
+    );
+    if (restored) ref.read(dataVersionProvider.notifier).bump();
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final recording = item.recording;
-    final text = item.transcript?.text.trim() ?? '';
+    final transcript = item.transcript;
+    final text = transcript?.text.trim() ?? '';
+    final edited = transcript?.editedByUser ?? false;
     final marks = item.promptMarks;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,15 +231,49 @@ class _RecordingSection extends StatelessWidget {
           ),
           const SizedBox(height: 12),
         ],
-        Text(l10n.transcriptHeading, style: theme.textTheme.titleSmall),
+        Row(
+          children: [
+            Text(l10n.transcriptHeading, style: theme.textTheme.titleSmall),
+            if (edited) ...[
+              const SizedBox(width: 8),
+              Text(
+                l10n.transcriptEdited,
+                key: transcriptEditedLabelKey(recording.id),
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ],
+        ),
         const SizedBox(height: 8),
-        if (text.isEmpty)
+        if (text.isEmpty || transcript == null)
           _MissingTranscript(recording: recording)
-        else
+        else ...[
           SelectableText(
             text,
             style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
           ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 4,
+            children: [
+              TextButton.icon(
+                key: transcriptEditKey(recording.id),
+                onPressed: () => editTranscript(context, ref, transcript),
+                icon: const Icon(Icons.edit_outlined, size: 18),
+                label: Text(l10n.transcriptEdit),
+              ),
+              if (edited)
+                TextButton.icon(
+                  key: transcriptRestoreKey(recording.id),
+                  onPressed: () => _restore(context, ref),
+                  icon: const Icon(Icons.history, size: 18),
+                  label: Text(l10n.transcriptRestore),
+                ),
+            ],
+          ),
+        ],
       ],
     );
   }

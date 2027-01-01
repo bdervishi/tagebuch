@@ -102,7 +102,11 @@ class MemoryTranscripts implements TranscriptRepository {
     String transcriptId,
     String text, {
     required bool editedByUser,
-  }) async {}
+  }) async {
+    final i = items.indexWhere((t) => t.id == transcriptId);
+    if (i < 0) return;
+    items[i] = items[i].copyWith(text: text, editedByUser: editedByUser);
+  }
 }
 
 class MemoryNotes implements NoteRepository {

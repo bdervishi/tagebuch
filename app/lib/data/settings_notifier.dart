@@ -58,6 +58,7 @@ class AppSettings {
     this.ownExercises = const [],
     this.movementDismissed = const {},
     this.visions = const [],
+    this.dictionary = const [],
     this.manifestEnabled = false,
     this.manifestTime = const TimeOfDay(hour: 21, minute: 30),
     this.manifestMinutes = 5,
@@ -114,6 +115,10 @@ class AppSettings {
   /// Uhrzeit `HH:mm`, Dauer in Minuten, Kursstart `JJJJ-MM-TT` und der Tag,
   /// an dem "Heute nicht" gewählt wurde; verschlüsselt im Store und im Backup.
   static const keyVisions = 'visions';
+
+  /// Persönliches Wörterbuch (D29): JSON-Liste von Begriffspaaren,
+  /// verschlüsselt im Store und im Backup.
+  static const keyDictionary = PersonalDictionary.settingsKey;
   static const keyManifestEnabled = 'manifestEnabled';
   static const keyManifestTime = 'manifestTime';
   static const keyManifestMinutes = 'manifestMinutes';
@@ -210,6 +215,11 @@ class AppSettings {
 
   /// Wunschbild (D28).
   final List<Vision> visions;
+
+  /// Persönliches Wörterbuch (D29), in Eingabereihenfolge.
+  final List<DictionaryEntry> dictionary;
+
+  PersonalDictionary get personalDictionary => PersonalDictionary(dictionary);
   final bool manifestEnabled;
   final TimeOfDay manifestTime;
   final int manifestMinutes;
@@ -287,6 +297,7 @@ class AppSettings {
       ownExercises: Exercise.decodeList(await repo.get(keyOwnExercises)),
       movementDismissed: _splitList(await repo.get(keyMovementDismissed)),
       visions: Vision.decodeList(await repo.get(keyVisions)),
+      dictionary: PersonalDictionary.decodeList(await repo.get(keyDictionary)),
       manifestEnabled: await repo.get(keyManifestEnabled) == 'true',
       manifestTime:
           _parseTime(await repo.get(keyManifestTime)) ??
@@ -399,6 +410,7 @@ class AppSettings {
     List<Exercise>? ownExercises,
     Set<String>? movementDismissed,
     List<Vision>? visions,
+    List<DictionaryEntry>? dictionary,
     bool? manifestEnabled,
     TimeOfDay? manifestTime,
     int? manifestMinutes,
@@ -437,6 +449,7 @@ class AppSettings {
       ownExercises: ownExercises ?? this.ownExercises,
       movementDismissed: movementDismissed ?? this.movementDismissed,
       visions: visions ?? this.visions,
+      dictionary: dictionary ?? this.dictionary,
       manifestEnabled: manifestEnabled ?? this.manifestEnabled,
       manifestTime: manifestTime ?? this.manifestTime,
       manifestMinutes: manifestMinutes ?? this.manifestMinutes,
@@ -594,6 +607,37 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
       },
     );
   }
+
+  // ----- Persönliches Wörterbuch (D29) ------------------------------------
+
+  /// Ersetzt die Liste; leere Begriffe fallen weg, doppelte "Erkannt als"
+  /// behalten den letzten Eintrag.
+  Future<void> setDictionary(List<DictionaryEntry> entries) {
+    final byKey = <String, DictionaryEntry>{};
+    for (final e in entries) {
+      final from = e.from.trim();
+      final to = e.to.trim();
+      if (from.isEmpty || to.isEmpty) continue;
+      byKey.remove(from.toLowerCase());
+      byKey[from.toLowerCase()] = DictionaryEntry(from: from, to: to);
+    }
+    final next = byKey.values.toList();
+    return _update(
+      _current.copyWith(dictionary: next),
+      (repo) => repo.set(
+        AppSettings.keyDictionary,
+        PersonalDictionary.encodeList(next),
+      ),
+    );
+  }
+
+  Future<void> addDictionaryEntry(DictionaryEntry entry) =>
+      setDictionary([..._current.dictionary, entry]);
+
+  Future<void> removeDictionaryEntry(String from) => setDictionary([
+    for (final e in _current.dictionary)
+      if (e.from.toLowerCase() != from.trim().toLowerCase()) e,
+  ]);
 
   // ----- Wunschbild (D28) --------------------------------------------------
 
