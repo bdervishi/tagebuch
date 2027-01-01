@@ -13,6 +13,7 @@ import '../../widgets/reveal.dart';
 import '../../widgets/step_card.dart';
 import '../bewegung/movement_card.dart';
 import '../wunschbild/manifest_card.dart';
+import 'update_card.dart';
 import '../wunschbild/morning_card.dart';
 import '../erkenntnisse/insight_card.dart';
 import '../zitate/quote_card.dart';
@@ -158,6 +159,8 @@ class TodayScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 24),
             // Modell lädt oder fehlt (W5); bereit: nichts.
+            // Neue Version bereit (D16): nur, wenn der Service Worker es meldet.
+            const Reveal(index: 3, child: UpdateCard()),
             const Reveal(index: 3, child: SttStatusCard()),
             const Reveal(index: 4, child: QuoteCard()),
             // Erkenntnis des Tages aus den Büchern (D27).

@@ -893,5 +893,8 @@
   "morningIcsTitle": "Morning minute",
   "morningIcsDescription": "Think, speak, feel, act.",
   "morningCalendarDaily": "Morning minute daily at {time}",
-  "@morningCalendarDaily": {"placeholders": {"time": {"type": "String"}}}
+  "@morningCalendarDaily": {"placeholders": {"time": {"type": "String"}}},
+  "updateReadyTitle": "New version ready",
+  "updateReadyBody": "Reload once and everything is up to date. Your entries stay as they are.",
+  "updateReload": "Reload"
 }

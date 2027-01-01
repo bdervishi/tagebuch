@@ -981,5 +981,8 @@
   "morningIcsTitle": "Morgen-Minute",
   "morningIcsDescription": "Denken, sagen, fühlen, handeln.",
   "morningCalendarDaily": "Morgen-Minute täglich um {time}",
-  "@morningCalendarDaily": {"placeholders": {"time": {"type": "String"}}}
+  "@morningCalendarDaily": {"placeholders": {"time": {"type": "String"}}},
+  "updateReadyTitle": "Neue Version bereit",
+  "updateReadyBody": "Einmal neu laden, dann ist alles aktuell. Deine Einträge bleiben erhalten.",
+  "updateReload": "Neu laden"
 }

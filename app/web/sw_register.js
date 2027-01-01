@@ -12,6 +12,16 @@
   }, { once: true });
 
   if (!('serviceWorker' in navigator)) return;
+  // Neue Version bereit: Übernimmt ein neuer Service Worker die Seite, während
+  // sie offen ist (skipWaiting + clients.claim), laufen die alten Dateien
+  // weiter, bis neu geladen wird. Die App zeigt dann "Neu laden". Beim
+  // allerersten Start gibt es noch keinen Controller; das zählt nicht.
+  var hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController) { hadController = true; return; }
+    window.__tagebuchUpdateReady = true;
+    window.dispatchEvent(new Event('tagebuch-update-ready'));
+  });
   window.addEventListener('load', function () {
     var base = document.querySelector('base');
     var href = (base && base.getAttribute('href')) || './';

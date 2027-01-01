@@ -76,6 +76,18 @@ abstract interface class PlatformFeatures {
   /// immer wahr.
   bool get isOnline;
 
+  /// Ob eine neue Version der App bereitliegt (Web: ein neuer Service
+  /// Worker hat die offene Seite übernommen; die alten Dateien laufen bis
+  /// zum Neuladen weiter). Nativ immer falsch.
+  bool get updateReady;
+
+  /// Meldet `true`, sobald während der Sitzung eine neue Version bereit wird.
+  Stream<bool> get updateReadyChanges;
+
+  /// Lädt die App neu, damit die bereitliegende Version gilt (Web:
+  /// `location.reload()` aus dem Service-Worker-Cache). Nativ ohne Wirkung.
+  void reloadApp();
+
   /// Fragt das Mikrofon sofort innerhalb der Tipp-Geste an (Web: Safari
   /// verlangt das; sonst keine Systemabfrage). Die Aufnahme holt den Strom
   /// danach ab. Nativ ohne Wirkung.
@@ -155,6 +167,15 @@ class NativePlatformFeatures implements PlatformFeatures {
 
   @override
   bool get isOnline => true;
+
+  @override
+  bool get updateReady => false;
+
+  @override
+  Stream<bool> get updateReadyChanges => const Stream.empty();
+
+  @override
+  void reloadApp() {}
 
   @override
   final bool recordsRealAudio;

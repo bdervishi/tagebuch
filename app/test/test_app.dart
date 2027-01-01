@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:diary_audio/diary_audio.dart';
@@ -374,6 +375,20 @@ class FakePlatformFeatures implements PlatformFeatures {
 
   @override
   bool get isOnline => online;
+
+  /// Neue Version (D16): Tests setzen [updateReady] oder schicken `true`
+  /// über [updateEvents]; [reloads] zählt "Neu laden".
+  @override
+  bool updateReady = false;
+  final StreamController<bool> updateEvents =
+      StreamController<bool>.broadcast();
+  int reloads = 0;
+
+  @override
+  Stream<bool> get updateReadyChanges => updateEvents.stream;
+
+  @override
+  void reloadApp() => reloads++;
 
   /// Zahl der frühen Mikrofon-Anfragen aus der Tipp-Geste.
   int microphoneRequests = 0;

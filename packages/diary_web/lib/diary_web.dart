@@ -33,3 +33,4 @@ export 'src/web_master_key_store.dart';
 export 'src/web_repositories.dart';
 export 'src/web_search_repository.dart';
 export 'src/web_storage_info.dart';
+export 'src/web_update_watcher.dart';

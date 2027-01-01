@@ -117,6 +117,17 @@ class WebPlatformFeatures implements PlatformFeatures {
   @override
   bool get isOnline => _info.isOnline();
 
+  static const _updates = WebUpdateWatcher();
+
+  @override
+  bool get updateReady => _updates.isReady;
+
+  @override
+  Stream<bool> get updateReadyChanges => _updates.changes;
+
+  @override
+  void reloadApp() => _updates.reload();
+
   @override
   void requestMicrophoneEarly() => MicrophoneAccess.requestEarly();
 

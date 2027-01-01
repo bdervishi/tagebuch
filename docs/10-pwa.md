@@ -112,6 +112,6 @@ Flutter 3.47 erzeugt keinen Offline-Service-Worker mehr, sondern nur einen Stub,
 
 - Kern-Dateien (App-Shell, CanvasKit, Schriften, Icons; rund 19 MB) werden bei der Installation vorgeladen; die Cache-Version ist eine Prüfsumme über diese Dateien, alte Versionen werden beim Aktivieren gelöscht.
 - Alles Weitere vom eigenen Origin (Laufzeit und Modelle der Spracherkennung) wird beim ersten Abruf zwischengespeichert und danach aus dem Cache bedient; fremde Origins werden nie angefasst.
-- Neue Versionen werden beim nächsten Start mit Netz im Hintergrund geladen und gelten ab dem übernächsten Start (`skipWaiting` + `clients.claim`); ein Hinweis "Neu laden" in der Oberfläche ist ein offener Punkt.
+- Neue Versionen werden beim nächsten Start mit Netz im Hintergrund geladen (`skipWaiting` + `clients.claim`). Übernimmt der neue Service Worker die offene Seite, meldet `sw_register.js` das (`controllerchange`, Flag `window.__tagebuchUpdateReady`, Ereignis `tagebuch-update-ready`; der allererste Start zählt nicht), und "Heute" zeigt oben die Karte "Neue Version bereit" mit "Neu laden" (`WebUpdateWatcher` in `diary_web`, `PlatformFeatures.updateReady`; 2. 1. 2027). Ohne Tipp gilt die neue Version ab dem nächsten Start.
 - Geprüft im Chromium (Playwright): nach dem ersten Laden sind 27 Dateien im Cache; mit getrennter Verbindung startet die App vollständig (`main.dart.js` und CanvasKit aus dem Cache, Oberfläche gerendert).
 

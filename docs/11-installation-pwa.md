@@ -69,7 +69,7 @@ Die App-Sperre schützt davor, dass jemand mit dem entsperrten Telefon mitliest;
 
 ## Aktualisierungen
 
-Der Service Worker lädt neue Versionen beim nächsten Start mit Internet im Hintergrund; sie gelten ab dem übernächsten Start (ein Hinweis in der App folgt). Daten bleiben bei Updates erhalten.
+Der Service Worker lädt neue Versionen beim nächsten Start mit Internet im Hintergrund. Sobald sie bereitliegt, zeigt "Heute" oben die Karte "Neue Version bereit"; ein Tipp auf "Neu laden" übernimmt sie sofort, sonst gilt sie ab dem nächsten Start. Daten bleiben bei Updates erhalten.
 
 ## Selbst hosten
 
