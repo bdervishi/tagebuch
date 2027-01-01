@@ -52,6 +52,10 @@ Die App wandelt Aufnahmen auf dem Gerät in Text um (Whisper im Browser, Entsche
 
 Einstellungen, Daten, "Jahrbuch": Ein Kalenderjahr als Buch, nach Monaten und Tagen, mit Stimmung, den Texten der Aufnahmen, Notizen, Projektnotizen und Lesestellen. "Datei speichern" legt `jahrbuch-<Jahr>.html` (im Browser lesen und drucken, auch als PDF) oder `.epub` (E-Reader) in den Download-Ordner; diese Datei ist unverschlüsselt, behandle sie wie ein Papiertagebuch. "Ins Lesebuch legen" erzeugt das Jahrbuch stattdessen verschlüsselt als Buch in der App; nichts verlässt das Gerät.
 
+## Alles exportieren
+
+Einstellungen, Daten, "Alles exportieren": eine ZIP-Datei mit `LIESMICH.txt`, je Tag einer Markdown-Datei, `tagebuch.json` (alle Datensätze ohne Schlüssel) und, wenn gewählt, den Aufnahmen in ihrem Aufnahmeformat (aus dem Browser meist webm). Die Dateien sind unverschlüsselt; zum Wiederherstellen in der App dient das Backup, nicht dieser Export. Im Kalender öffnet "Zufällig" einen beliebigen früheren Eintrag.
+
 ## Text korrigieren
 
 Unter dem Text einer Aufnahme steht "Bearbeiten": Das Blatt zeigt den ganzen Text zum Ändern (die Mikrofontaste der Tastatur diktiert auch hier). Gespeichert wird eine neue Textfassung, gekennzeichnet mit "bearbeitet"; das Audio bleibt unverändert, und "Original wiederherstellen" holt den erkannten Text zurück. Ändert eine Korrektur genau ein Wort, bietet die App an, es ins persönliche Wörterbuch zu übernehmen. Das Wörterbuch (Einstellungen, Spracherkennung, "Persönliches Wörterbuch") ersetzt falsch erkannte Namen und Begriffe in allen neuen Aufnahmen und bei "Erneut transkribieren"; bestehende Texte bleiben, wie sie sind.

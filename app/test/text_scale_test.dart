@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tagebuch_app/app/shell.dart';
 import 'package:tagebuch_app/data/settings_notifier.dart';
 import 'package:tagebuch_app/features/eintrag/entry_screen.dart';
+import 'package:tagebuch_app/features/daten/export_screen.dart';
 import 'package:tagebuch_app/features/daten/yearbook_screen.dart';
 import 'package:tagebuch_app/features/einstellungen/dictionary_screen.dart';
 import 'package:tagebuch_app/features/einstellungen/settings_screen.dart';
@@ -80,6 +81,7 @@ void main() {
     ('Wörterbuch', const DictionaryScreen()),
     ('Monat', const MonthReviewScreen()),
     ('Jahrbuch', const YearbookScreen()),
+    ('Export', const ExportScreen()),
   ]) {
     testWidgets('$name bei 200 %', (tester) async {
       final services = TestServices(

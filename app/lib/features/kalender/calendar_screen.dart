@@ -1,9 +1,12 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/routes.dart';
 import '../../data/day.dart';
 import '../../data/entry_view.dart';
+import '../../services/app_services.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/entry_tile.dart';
 import '../lesebuch/book_search_tile.dart';
@@ -17,6 +20,9 @@ const Key weekButtonKey = Key('calendar-week');
 
 /// Key der Schaltfläche "Monat" (Monatsrückblick, D30).
 const Key monthButtonKey = Key('calendar-month');
+
+/// Key der Schaltfläche "Zufällig" (zufälliger Eintrag, D32).
+const Key randomEntryKey = Key('calendar-random');
 
 /// Kalender und Suche: Monatsraster mit markierten Tagen, darunter die
 /// Einträge des Monats oder des gewählten Tags; ein Suchtext fragt das
@@ -49,6 +55,24 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       _month = DateTime(_month.year, _month.month + delta, 1);
       _selectedDay = null;
     });
+  }
+
+  /// Öffnet einen zufälligen Eintrag (D32): ein Wiedersehen mit einem
+  /// beliebigen Tag, ohne Auswahl oder Wertung.
+  Future<void> _openRandomEntry() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final services = await ref.read(appServicesProvider.future);
+    final entries = await services.entries.listAll(services.journalId);
+    if (!mounted) return;
+    if (entries.isEmpty) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.randomEntryNone)));
+      return;
+    }
+    final pick = entries[Random().nextInt(entries.length)];
+    await AppRoutes.openEntry(context, pick.id);
   }
 
   void _selectDay(DateTime day) {
@@ -118,6 +142,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                           AppRoutes.openMonth(context, month: _month),
                       icon: const Icon(Icons.calendar_view_month_outlined),
                       label: Text(l10n.monthButton),
+                    ),
+                    TextButton.icon(
+                      key: randomEntryKey,
+                      onPressed: _openRandomEntry,
+                      icon: const Icon(Icons.shuffle),
+                      label: Text(l10n.randomEntryButton),
                     ),
                   ],
                 ),

@@ -190,6 +190,13 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.text('Was dein Gerät verlässt: nichts.'), findsOneWidget);
+    // "Daten" liegt darüber; seit Jahrbuch und Vollexport (D31, D32) passt
+    // der Abschnitt nicht mehr mit dem Datenschutz auf einen Bildschirm.
+    await tester.scrollUntilVisible(
+      find.text('Backup erstellen'),
+      -200,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Backup erstellen'), findsOneWidget);
   });
 }
