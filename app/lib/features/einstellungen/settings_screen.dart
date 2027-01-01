@@ -367,15 +367,17 @@ class SettingsScreen extends ConsumerWidget {
   static String _languageName(
     AppLocalizations l10n,
     TranscriptionLanguage language,
-  ) {
-    return switch (language) {
+  ) => languageName(l10n, language);
+}
+
+/// Anzeigename einer Erkennungssprache (Einstellungen, Neu transkribieren).
+String languageName(AppLocalizations l10n, TranscriptionLanguage language) =>
+    switch (language) {
       TranscriptionLanguage.deDE => l10n.languageDeDE,
       TranscriptionLanguage.deAT => l10n.languageDeAT,
       TranscriptionLanguage.deCH => l10n.languageDeCH,
       TranscriptionLanguage.en => l10n.languageEn,
     };
-  }
-}
 
 /// Abschnitt Schutz (D23): Schalter "App-Sperre" (Einschalten öffnet die
 /// PIN-Vergabe, Ausschalten verlangt den PIN), "PIN ändern", "Sperren nach"

@@ -144,6 +144,16 @@
     "placeholders": {"percent": {"type": "int"}}
   },
   "retranscribe": "Erneut transkribieren",
+  "retranscribeShort": "Neu transkribieren",
+  "retranscribeTitle": "Neu transkribieren",
+  "retranscribeNote": "Die Erkennung läuft über die gespeicherte Aufnahme noch einmal, mit der gewählten Sprache. Der bisherige Text bleibt als Fassung erhalten.",
+  "retranscribeEditedNote": "Dieser Text wurde von Hand bearbeitet. Die Bearbeitung bleibt als Fassung erhalten; der neue Text der Erkennung wird angezeigt.",
+  "searchFilterAudio": "Mit Audio",
+  "searchFilterEdited": "Bearbeitet",
+  "searchFilterThisYear": "Dieses Jahr",
+  "searchFilterGerman": "Deutsch",
+  "searchFilterEnglish": "Englisch",
+  "noSearchResultsFiltered": "Nichts gefunden mit diesen Filtern.",
   "retranscribeFailed": "Transkription fehlgeschlagen. Das Audio ist gespeichert.",
   "retranscribeFailedReason": "Transkription fehlgeschlagen: {reason}. Das Audio ist gespeichert.",
   "@retranscribeFailedReason": {

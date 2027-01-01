@@ -19,6 +19,7 @@ import '../../widgets/surface_card.dart';
 import '../../widgets/mood_selector.dart';
 import '../lesebuch/day_passages_section.dart';
 import '../rueckblick/prompts.dart';
+import 'retranscribe_sheet.dart';
 import 'transcript_edit_sheet.dart';
 
 /// Widget-Keys für Tests.
@@ -32,6 +33,8 @@ Key transcriptRestoreKey(String recordingId) =>
     Key('transcript-restore-$recordingId');
 Key transcriptEditedLabelKey(String recordingId) =>
     Key('transcript-edited-$recordingId');
+Key transcriptRedoKey(String recordingId) =>
+    Key('transcript-redo-$recordingId');
 
 /// Eintrag: Datum, Dauer, Sprach-Badge, Stimmung, dann Aufnahmen (Player mit
 /// Wellenform, Transkript) und geschriebene Notizen chronologisch in einer
@@ -203,6 +206,13 @@ class _RecordingSection extends ConsumerWidget {
     final text = transcript?.text.trim() ?? '';
     final edited = transcript?.editedByUser ?? false;
     final marks = item.promptMarks;
+    // Neu transkribieren (D33): nur mit Audio und Datei-Erkennung, nicht
+    // während eine Erkennung dieser Aufnahme läuft.
+    final running = ref.watch(transcriptionJobsProvider).contains(recording.id);
+    final canRedo =
+        !running &&
+        recording.state != RecordingState.audioDeleted &&
+        (ref.watch(appServicesProvider).value?.fileTranscriberUsable ?? false);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -250,6 +260,27 @@ class _RecordingSection extends ConsumerWidget {
         if (text.isEmpty || transcript == null)
           _MissingTranscript(recording: recording)
         else ...[
+          if (running) ...[
+            Row(
+              children: [
+                const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l10n.transcriptionRunning,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+          ],
           SelectableText(
             text,
             style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
@@ -270,6 +301,14 @@ class _RecordingSection extends ConsumerWidget {
                   onPressed: () => _restore(context, ref),
                   icon: const Icon(Icons.history, size: 18),
                   label: Text(l10n.transcriptRestore),
+                ),
+              if (canRedo)
+                TextButton.icon(
+                  key: transcriptRedoKey(recording.id),
+                  onPressed: () =>
+                      showRetranscribeSheet(context, recording, transcript),
+                  icon: const Icon(Icons.refresh, size: 18),
+                  label: Text(l10n.retranscribeShort),
                 ),
             ],
           ),

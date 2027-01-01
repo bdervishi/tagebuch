@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/entry_tile.dart';
 import '../lesebuch/book_search_tile.dart';
 import 'month_grid.dart';
+import 'search_filters.dart';
 
 /// Key des Suchfelds (für Tests).
 const Key searchFieldKey = Key('calendar-search');
@@ -23,6 +24,13 @@ const Key monthButtonKey = Key('calendar-month');
 
 /// Key der Schaltfläche "Zufällig" (zufälliger Eintrag, D32).
 const Key randomEntryKey = Key('calendar-random');
+
+/// Keys der Suchfilter (D33).
+const Key searchFilterAudioKey = Key('search-filter-audio');
+const Key searchFilterEditedKey = Key('search-filter-edited');
+const Key searchFilterYearKey = Key('search-filter-year');
+Key searchFilterLanguageKey(LanguageFilter f) =>
+    Key('search-filter-language-${f.name}');
 
 /// Kalender und Suche: Monatsraster mit markierten Tagen, darunter die
 /// Einträge des Monats oder des gewählten Tags; ein Suchtext fragt das
@@ -41,6 +49,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   late DateTime _month = monthOf(widget.initialMonth ?? DateTime.now());
   DateTime? _selectedDay;
   final TextEditingController _searchController = TextEditingController();
+  SearchFilters _filters = const SearchFilters();
 
   String get _query => _searchController.text;
 
@@ -121,9 +130,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            if (searching)
-              ..._buildSearchResults(context)
-            else ...[
+            if (searching) ...[
+              _buildFilterChips(context),
+              const SizedBox(height: 12),
+              ..._buildSearchResults(context),
+            ] else ...[
               Align(
                 alignment: Alignment.centerRight,
                 child: Wrap(
@@ -195,43 +206,94 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     );
   }
 
+  /// Filter über die Treffer (D33): mit Audio, bearbeitet, dieses Jahr,
+  /// Sprache. Wirken sofort auf die geladene Liste.
+  Widget _buildFilterChips(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    void set(SearchFilters next) => setState(() => _filters = next);
+    return Wrap(
+      spacing: 8,
+      runSpacing: 4,
+      children: [
+        FilterChip(
+          key: searchFilterAudioKey,
+          label: Text(l10n.searchFilterAudio),
+          selected: _filters.withAudio,
+          onSelected: (v) => set(_filters.copyWith(withAudio: v)),
+        ),
+        FilterChip(
+          key: searchFilterEditedKey,
+          label: Text(l10n.searchFilterEdited),
+          selected: _filters.edited,
+          onSelected: (v) => set(_filters.copyWith(edited: v)),
+        ),
+        FilterChip(
+          key: searchFilterYearKey,
+          label: Text(l10n.searchFilterThisYear),
+          selected: _filters.thisYear,
+          onSelected: (v) => set(_filters.copyWith(thisYear: v)),
+        ),
+        for (final f in LanguageFilter.values)
+          if (f != LanguageFilter.all)
+            FilterChip(
+              key: searchFilterLanguageKey(f),
+              label: Text(switch (f) {
+                LanguageFilter.german => l10n.searchFilterGerman,
+                LanguageFilter.english => l10n.searchFilterEnglish,
+                LanguageFilter.all => '',
+              }),
+              selected: _filters.language == f,
+              onSelected: (v) =>
+                  set(_filters.copyWith(language: v ? f : LanguageFilter.all)),
+            ),
+      ],
+    );
+  }
+
   List<Widget> _buildSearchResults(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final results = ref.watch(searchViewsProvider(_query.trim()));
+    final year = DateTime.now().year;
     return switch (results) {
-      AsyncData(value: final list) when list.isEmpty => [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 24),
-          child: Text(
-            l10n.noSearchResults,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge,
-          ),
-        ),
-      ],
-      AsyncData(value: final list) => [
-        Text(
-          l10n.searchResultCount(list.length),
-          style: theme.textTheme.titleSmall,
-        ),
-        const SizedBox(height: 8),
-        for (final result in list)
+      AsyncData(value: final raw)
+          when _filters.apply(raw, currentYear: year).isEmpty =>
+        [
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: switch (result) {
-              EntrySearchResult() => EntryTile(
-                view: result.view,
-                showDate: true,
-                snippet: result.snippet,
-                jumpTo: result.jumpTo,
-              ),
-              BookSearchResult() => BookSearchTile(
-                book: result.book,
-                snippet: result.snippet,
-              ),
-            },
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Text(
+              _filters.isActive && raw.isNotEmpty
+                  ? l10n.noSearchResultsFiltered
+                  : l10n.noSearchResults,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyLarge,
+            ),
           ),
+        ],
+      AsyncData(value: final raw) => [
+        for (final list in [_filters.apply(raw, currentYear: year)]) ...[
+          Text(
+            l10n.searchResultCount(list.length),
+            style: theme.textTheme.titleSmall,
+          ),
+          const SizedBox(height: 8),
+          for (final result in list)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: switch (result) {
+                EntrySearchResult() => EntryTile(
+                  view: result.view,
+                  showDate: true,
+                  snippet: result.snippet,
+                  jumpTo: result.jumpTo,
+                ),
+                BookSearchResult() => BookSearchTile(
+                  book: result.book,
+                  snippet: result.snippet,
+                ),
+              },
+            ),
+        ],
       ],
       AsyncError() => [Text(l10n.startError)],
       _ => [

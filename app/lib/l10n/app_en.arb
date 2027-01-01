@@ -107,6 +107,16 @@
     "placeholders": {"percent": {"type": "int"}}
   },
   "retranscribe": "Transcribe again",
+  "retranscribeShort": "Transcribe again",
+  "retranscribeTitle": "Transcribe again",
+  "retranscribeNote": "Recognition runs over the saved recording once more, in the chosen language. The current text is kept as a version.",
+  "retranscribeEditedNote": "This text was edited by hand. The edit is kept as a version; the new recognized text will be shown.",
+  "searchFilterAudio": "With audio",
+  "searchFilterEdited": "Edited",
+  "searchFilterThisYear": "This year",
+  "searchFilterGerman": "German",
+  "searchFilterEnglish": "English",
+  "noSearchResultsFiltered": "Nothing found with these filters.",
   "retranscribeFailed": "Transcription failed. The audio is saved.",
   "retranscribeFailedReason": "Transcription failed: {reason}. The audio is saved.",
   "@retranscribeFailedReason": {

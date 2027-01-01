@@ -58,7 +58,7 @@ Einstellungen, Daten, "Alles exportieren": eine ZIP-Datei mit `LIESMICH.txt`, je
 
 ## Text korrigieren
 
-Unter dem Text einer Aufnahme steht "Bearbeiten": Das Blatt zeigt den ganzen Text zum Ändern (die Mikrofontaste der Tastatur diktiert auch hier). Gespeichert wird eine neue Textfassung, gekennzeichnet mit "bearbeitet"; das Audio bleibt unverändert, und "Original wiederherstellen" holt den erkannten Text zurück. Ändert eine Korrektur genau ein Wort, bietet die App an, es ins persönliche Wörterbuch zu übernehmen. Das Wörterbuch (Einstellungen, Spracherkennung, "Persönliches Wörterbuch") ersetzt falsch erkannte Namen und Begriffe in allen neuen Aufnahmen und bei "Erneut transkribieren"; bestehende Texte bleiben, wie sie sind.
+Unter dem Text einer Aufnahme steht "Bearbeiten": Das Blatt zeigt den ganzen Text zum Ändern (die Mikrofontaste der Tastatur diktiert auch hier). Gespeichert wird eine neue Textfassung, gekennzeichnet mit "bearbeitet"; das Audio bleibt unverändert, und "Original wiederherstellen" holt den erkannten Text zurück. Ändert eine Korrektur genau ein Wort, bietet die App an, es ins persönliche Wörterbuch zu übernehmen. "Neu transkribieren" daneben lässt die Erkennung mit einer anderen Sprache noch einmal über die Aufnahme laufen; die alte Fassung bleibt erhalten. In der Suche im Kalender schränken Chips die Treffer ein: mit Audio, bearbeitet, dieses Jahr, Deutsch oder Englisch. Das Wörterbuch (Einstellungen, Spracherkennung, "Persönliches Wörterbuch") ersetzt falsch erkannte Namen und Begriffe in allen neuen Aufnahmen und bei "Erneut transkribieren"; bestehende Texte bleiben, wie sie sind.
 
 ## Erkenntnis des Tages auf dem Sperrbildschirm
 
