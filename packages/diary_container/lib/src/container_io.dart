@@ -239,6 +239,10 @@ class ContainerPayload {
   /// Buchdateien (EPUB, D25) als entschlüsselte Rohbytes.
   static const String bookPrefix = 'books/';
 
+  /// Aufnahmen der Wunschbilder in eigener Stimme (D28) als entschlüsselte
+  /// Rohbytes; die Liste der Wunschbilder liegt in der Einstellung `visions`.
+  static const String visionPrefix = 'visions/';
+
   final ContainerManifest manifest;
   final Map<String, Uint8List> _files;
 
@@ -316,6 +320,7 @@ class ContainerPayloadBuilder {
     this.bookCount = 0,
     this.passageCount = 0,
     this.bookFileCount = 0,
+    this.visionFileCount = 0,
     this.firstDay,
     this.lastDay,
   });
@@ -332,6 +337,7 @@ class ContainerPayloadBuilder {
   final int bookCount;
   final int passageCount;
   final int bookFileCount;
+  final int visionFileCount;
   final String? firstDay;
   final String? lastDay;
   final List<(String, Uint8List)> _files = [];
@@ -367,6 +373,7 @@ class ContainerPayloadBuilder {
     bookCount: bookCount,
     passageCount: passageCount,
     bookFileCount: bookFileCount,
+    visionFileCount: visionFileCount,
     firstDay: firstDay,
     lastDay: lastDay,
     files: List.unmodifiable(_listed),

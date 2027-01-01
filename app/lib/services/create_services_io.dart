@@ -46,6 +46,7 @@ Future<AppServices> createAppServices() async {
     sttEngine: null,
     fileTranscriber: null,
     playerFor: (recording) => SimulatedPlayer(duration: recording.duration),
+    playerForFile: (_, _, _, duration) => SimulatedPlayer(duration: duration),
     deleteFiles: (_) async {},
     features: const NativePlatformFeatures(),
     audioFiles: InMemoryAudioFiles(),

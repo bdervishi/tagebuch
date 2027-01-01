@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/bewegung/movement_library.dart';
-import '../features/wunschbild/vision.dart';
 import '../features/reader/reader_theme.dart';
 import '../features/zitate/quote_library.dart';
 import '../services/app_services.dart';

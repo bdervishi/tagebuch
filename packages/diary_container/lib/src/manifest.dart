@@ -45,6 +45,7 @@ class ContainerManifest {
     this.bookCount = 0,
     this.passageCount = 0,
     this.bookFileCount = 0,
+    this.visionFileCount = 0,
     this.formatVersion = 1,
     this.compression = compressionNone,
     this.firstDay,
@@ -89,6 +90,10 @@ class ContainerManifest {
   /// Buchdateien (`books/<Dateiname>`, D25); fehlt in Dateien älterer
   /// Versionen und gilt dann als 0.
   final int bookFileCount;
+
+  /// Aufnahmen der Wunschbilder (`visions/<Dateiname>`, D28); fehlt in
+  /// Dateien älterer Versionen (dann 0).
+  final int visionFileCount;
   final String? firstDay;
   final String? lastDay;
   final List<ManifestFile> files;
@@ -112,6 +117,7 @@ class ContainerManifest {
     'books': bookCount,
     'passages': passageCount,
     'bookFiles': bookFileCount,
+    'visionFiles': visionFileCount,
     'firstDay': firstDay,
     'lastDay': lastDay,
     'files': files.map((f) => f.toJson()).toList(),
@@ -144,6 +150,7 @@ class ContainerManifest {
       bookCount: j['books'] as int? ?? 0,
       passageCount: j['passages'] as int? ?? 0,
       bookFileCount: j['bookFiles'] as int? ?? 0,
+      visionFileCount: j['visionFiles'] as int? ?? 0,
       firstDay: j['firstDay'] as String?,
       lastDay: j['lastDay'] as String?,
       files: (j['files']! as List)

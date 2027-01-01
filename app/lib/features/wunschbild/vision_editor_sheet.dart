@@ -1,9 +1,9 @@
+import 'package:diary_core/diary_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'manifest_providers.dart';
-import 'vision.dart';
 
 /// Widget-Keys für Tests.
 const Key visionTitleFieldKey = Key('vision-title');

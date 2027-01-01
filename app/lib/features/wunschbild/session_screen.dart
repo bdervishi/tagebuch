@@ -1,4 +1,8 @@
+import 'package:diary_core/diary_core.dart';
+
 import 'dart:async';
+
+import 'package:diary_audio/diary_audio.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,7 +11,7 @@ import '../../app/motion.dart';
 import '../../l10n/app_localizations.dart';
 import 'manifest_providers.dart';
 import 'manifest_texts.dart';
-import 'vision.dart';
+import 'session_script.dart';
 
 /// Argument der Route `/manifest/session`.
 class SessionArgs {
@@ -40,7 +44,11 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   late final SessionScript _script = SessionScript(
     minutes: widget.minutes,
     sentences: widget.vision.sentences,
+    audioSeconds: widget.vision.audioDuration?.inSeconds ?? 0,
   );
+  DiaryPlayer? _player;
+  bool _voiceStarted = false;
+  bool _voiceStopped = false;
   Timer? _timer;
   int _second = 0;
   bool _logged = false;
@@ -54,12 +62,54 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    unawaited(_player?.dispose());
     super.dispose();
+  }
+
+  /// Eigene Stimme (D28 Punkt 7): beginnt mit der Phase Erleben, endet
+  /// spätestens beim Verankern. Fehler beim Abspielen sind still; die
+  /// Textführung läuft weiter.
+  Future<void> _startVoice() async {
+    _voiceStarted = true;
+    try {
+      final player = await ref
+          .read(manifestActionsProvider)
+          .playerFor(widget.vision);
+      if (player == null) return;
+      if (!mounted) {
+        await player.dispose();
+        return;
+      }
+      _player = player;
+      await player.open(fileName: widget.vision.audioFileName!);
+      await player.play();
+    } on Object {
+      // Kein Ton, kein Abbruch.
+    }
+  }
+
+  Future<void> _stopVoice() async {
+    _voiceStopped = true;
+    try {
+      await _player?.pause();
+    } on Object {
+      // still
+    }
   }
 
   void _tick() {
     if (!mounted) return;
     setState(() => _second++);
+    final phase = _script.phaseAt(_second);
+    if (widget.vision.hasAudio) {
+      if (!_voiceStarted && phase == SessionPhase.experience) {
+        unawaited(_startVoice());
+      } else if (_voiceStarted &&
+          !_voiceStopped &&
+          phase.index > SessionPhase.experience.index) {
+        unawaited(_stopVoice());
+      }
+    }
     if (_script.isDone(_second) && !_logged) {
       _logged = true;
       _timer?.cancel();
@@ -139,6 +189,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> {
                             l10n: l10n,
                             fg: fg,
                             muted: muted,
+                            withVoice: widget.vision.hasAudio,
                           ),
                   ),
                 ),
@@ -180,9 +231,11 @@ class _StepView extends StatelessWidget {
     required this.l10n,
     required this.fg,
     required this.muted,
+    this.withVoice = false,
   });
 
   final SessionStep step;
+  final bool withVoice;
   final AppLocalizations l10n;
   final Color fg;
   final Color muted;
@@ -217,6 +270,10 @@ class _StepView extends StatelessWidget {
         ),
       ],
       SessionPhase.experience => [
+        if (withVoice) ...[
+          Icon(Icons.graphic_eq, color: muted, size: 28),
+          const SizedBox(height: 12),
+        ],
         Text(
           step.text,
           key: sessionTextKey,
@@ -225,7 +282,9 @@ class _StepView extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          ManifestTexts.sense(l10n, step.senseIndex ?? 0),
+          withVoice
+              ? l10n.sessionVoiceHint
+              : ManifestTexts.sense(l10n, step.senseIndex ?? 0),
           style: small,
           textAlign: TextAlign.center,
         ),

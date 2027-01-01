@@ -7,6 +7,7 @@ import 'package:test/test.dart';
 import 'transfer_support.dart';
 
 void main() {
+  visionTests();
   const d1 = LocalDay(2026, 10, 25);
   const d2 = LocalDay(2026, 10, 26);
 
@@ -717,5 +718,114 @@ void main() {
     expect(snap.reminder!.hour, 8);
     expect(snap.firstDay, isNull);
     expect(TransferSnapshot.schemaVersion, 1);
+  });
+}
+
+void visionTests() {
+  test('Wunschbild (D28): Aufnahme wandert als visions/<Datei> mit, wird neu '
+      'gewrappt; ohne Datei oder Dateispeicher bleibt das Wunschbild ohne '
+      'Stimme', () async {
+    final old = Device('alt-');
+    final audio = Uint8List.fromList(
+      List.generate(3000, (i) => (i * 7) & 0xff),
+    );
+    final stored = await old.bookFiles.write('vision-v1.audio.tgbc', audio);
+    final at = DateTime(2027, 1, 2, 21);
+    final visions = [
+      Vision(
+        id: 'v1',
+        title: 'Mein Morgen',
+        text: 'Ich wache auf.',
+        createdAt: at,
+        updatedAt: at,
+        audioFileName: 'vision-v1.audio.tgbc',
+        audioKeyWrapped: stored.fileKeyWrapped,
+        audioSizeBytes: stored.sizeBytes,
+        audioDuration: const Duration(seconds: 42),
+        audioMimeType: 'audio/webm',
+      ),
+      Vision(
+        id: 'v2',
+        title: 'Ohne Stimme',
+        text: 'Still.',
+        createdAt: at,
+        updatedAt: at,
+      ),
+      Vision(
+        id: 'v3',
+        title: 'Datei fehlt',
+        text: 'Weg.',
+        createdAt: at,
+        updatedAt: at,
+        audioFileName: 'vision-v3.audio.tgbc',
+        audioKeyWrapped: Uint8List.fromList([1, 2, 3]),
+      ),
+    ];
+    old.settings.values[Vision.settingsKey] = Vision.encodeList(visions);
+
+    final bytes = await old.useCase.exportWithPassphrase('korrektes pferd');
+    final fresh = Device('neu-');
+    final opened = await fresh.useCase.openWithPassphrase(
+      bytes,
+      'korrektes pferd',
+    );
+    expect(opened.manifest.visionFileCount, 1);
+    expect(opened.payload.fileNames, contains('visions/vision-v1.audio.tgbc'));
+    expect(opened.payload.file('visions/vision-v1.audio.tgbc'), audio);
+    // Der Dateischlüssel bleibt auf dem alten Gerät.
+    final exported = Vision.decodeList(
+      opened.snapshot.settings[Vision.settingsKey],
+    );
+    expect(exported.first.audioKeyWrapped, isEmpty);
+    expect(exported.first.audioDuration, const Duration(seconds: 42));
+
+    await fresh.useCase.import(opened);
+    final imported = Vision.decodeList(
+      fresh.settings.values[Vision.settingsKey],
+    );
+    expect(imported.map((v) => v.id), ['v1', 'v2', 'v3']);
+    expect(imported[0].hasAudio, isTrue);
+    expect(imported[0].audioKeyWrapped, fresh.bookFiles.files.values.single.$1);
+    expect(imported[0].audioSizeBytes, audio.length + 96);
+    expect(imported[0].audioMimeType, 'audio/webm');
+    expect(
+      await fresh.bookFiles.read(
+        imported[0].audioFileName!,
+        imported[0].audioKeyWrapped!,
+      ),
+      audio,
+    );
+    expect(imported[1].hasAudio, isFalse);
+    expect(imported[2].hasAudio, isFalse, reason: 'Datei fehlte im Container');
+
+    // Ohne Dateispeicher: alle ohne Stimme, Texte bleiben.
+    final noFiles = Device('ohne-', withBookFiles: false);
+    await noFiles.useCase.import(
+      await noFiles.useCase.openWithPassphrase(bytes, 'korrektes pferd'),
+    );
+    final bare = Vision.decodeList(noFiles.settings.values[Vision.settingsKey]);
+    expect(bare.map((v) => v.hasAudio), [false, false, false]);
+    expect(bare.first.title, 'Mein Morgen');
+  });
+
+  test('Vision: JSON hin und zurück, Sätze, kaputte Liste', () {
+    final at = DateTime(2027, 1, 2, 21);
+    final v = Vision(
+      id: 'v',
+      title: 'T',
+      text: 'Eins. Zwei! Drei?\nVier',
+      createdAt: at,
+      updatedAt: at,
+      audioFileName: 'f',
+      audioKeyWrapped: Uint8List.fromList([9, 8]),
+      audioSizeBytes: 5,
+      audioDuration: const Duration(milliseconds: 1500),
+      audioMimeType: 'audio/webm',
+    );
+    expect(Vision.decodeList(Vision.encodeList([v])), [v]);
+    expect(v.sentences, ['Eins.', 'Zwei!', 'Drei?', 'Vier']);
+    expect(v.copyWith(clearAudio: true).hasAudio, isFalse);
+    expect(Vision.decodeList('{'), isEmpty);
+    expect(Vision.decodeList(null), isEmpty);
   });
 }

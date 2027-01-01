@@ -15,6 +15,7 @@ import '../model/note.dart';
 import '../model/recording.dart';
 import '../model/reminder_settings.dart';
 import '../model/transcript.dart';
+import '../model/vision.dart';
 import '../ports/clock.dart';
 import '../ports/files.dart';
 import '../ports/repositories.dart';
@@ -204,7 +205,15 @@ class TransferSnapshot {
       line('reminder', ModelJson.encodeReminderSettings(reminder!));
     }
     for (final s in settings.entries) {
-      line('setting', {'key': s.key, 'value': s.value});
+      // Wunschbilder (D28): Der gewrappte Schlüssel der Aufnahme bleibt wie
+      // bei Aufnahmen und Büchern auf dem Gerät; das Ziel wrappt neu.
+      final value = s.key == Vision.settingsKey
+          ? Vision.encodeList([
+              for (final v in Vision.decodeList(s.value))
+                v.hasAudio ? v.copyWith(audioKeyWrapped: Uint8List(0)) : v,
+            ])
+          : s.value;
+      line('setting', {'key': s.key, 'value': value});
     }
     return lines.map((l) => '$l\n').join();
   }
@@ -568,6 +577,33 @@ class TransferUseCase {
     );
   }
 
+  /// Wunschbilder (D28) beim Import: Jede Aufnahme, die im Container liegt,
+  /// wird hier neu verschlüsselt und bekommt einen neuen gewrappten
+  /// Schlüssel; fehlt sie oder gibt es keinen Dateispeicher, bleibt das
+  /// Wunschbild ohne Stimme. Der alte Schlüssel wird nie übernommen.
+  Future<String> _importVisions(String json, ContainerPayload payload) async {
+    final fileStore = bookFiles;
+    final out = <Vision>[];
+    for (final v in Vision.decodeList(json)) {
+      final name = v.audioFileName;
+      final bytes = name == null
+          ? null
+          : payload.file('${ContainerPayload.visionPrefix}$name');
+      if (bytes == null || fileStore == null) {
+        out.add(v.copyWith(clearAudio: true));
+        continue;
+      }
+      final stored = await fileStore.write(name!, bytes);
+      out.add(
+        v.copyWith(
+          audioKeyWrapped: stored.fileKeyWrapped,
+          audioSizeBytes: stored.sizeBytes,
+        ),
+      );
+    }
+    return Vision.encodeList(out);
+  }
+
   Future<ContainerPayloadBuilder> _collect(
     TransferProgressCallback? onProgress,
   ) async {
@@ -591,6 +627,24 @@ class TransferUseCase {
         if (bytes != null) bookFileBytes[name] = bytes;
       }
     }
+    // Aufnahmen der Wunschbilder (D28): aus der Einstellung `visions`, über
+    // denselben Dateispeicher wie Buchdateien; fehlt eine Datei, wandert das
+    // Wunschbild ohne Stimme.
+    final visionFileBytes = <String, Uint8List>{};
+    if (fileStore != null) {
+      for (final v in Vision.decodeList(snap.settings[Vision.settingsKey])) {
+        final name = v.audioFileName;
+        final key = v.audioKeyWrapped;
+        if (name == null || key == null) continue;
+        Uint8List? bytes;
+        try {
+          bytes = await fileStore.read(name, key);
+        } on Object {
+          bytes = null;
+        }
+        if (bytes != null) visionFileBytes[name] = bytes;
+      }
+    }
     final builder = ContainerPayloadBuilder(
       createdAt: clock.now(),
       appVersion: appVersion,
@@ -604,6 +658,7 @@ class TransferUseCase {
       bookCount: snap.books.length,
       passageCount: snap.passages.length,
       bookFileCount: bookFileBytes.length,
+      visionFileCount: visionFileBytes.length,
       firstDay: snap.firstDay,
       lastDay: snap.lastDay,
     );
@@ -613,6 +668,9 @@ class TransferUseCase {
     );
     for (final e in bookFileBytes.entries) {
       await builder.add('${ContainerPayload.bookPrefix}${e.key}', e.value);
+    }
+    for (final e in visionFileBytes.entries) {
+      await builder.add('${ContainerPayload.visionPrefix}${e.key}', e.value);
     }
     var done = 0;
     for (final r in snap.recordings) {
@@ -1029,7 +1087,11 @@ class TransferUseCase {
     var settingsSkipped = 0;
     for (final s in snap.settings.entries) {
       if (await settings.get(s.key) == null) {
-        await settings.set(s.key, s.value);
+        var value = s.value;
+        if (s.key == Vision.settingsKey) {
+          value = await _importVisions(value, opened.payload);
+        }
+        await settings.set(s.key, value);
         settingsImported++;
       } else {
         settingsSkipped++;

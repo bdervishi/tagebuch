@@ -57,6 +57,13 @@ Future<AppServices> createAppServices() async {
       mimeType: _mimeTypeFor(recording),
       knownDuration: recording.duration,
     ),
+    playerForFile: (fileName, fileKeyWrapped, mimeType, duration) =>
+        WebAudioPlayer(
+          files,
+          fileKeyWrapped: fileKeyWrapped,
+          mimeType: mimeType,
+          knownDuration: duration,
+        ),
     deleteFiles: (names) async {
       for (final name in names) {
         await files.delete(name);

@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:diary_audio/diary_audio.dart';
 import 'package:diary_core/diary_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,7 +9,6 @@ import '../../data/entry_view.dart';
 import '../../data/settings_notifier.dart';
 import '../../services/app_services.dart';
 import 'lesson_library.dart';
-import 'vision.dart';
 
 /// Gebündelte Lektionen, einmal geladen (Tests überschreiben den Provider).
 final lessonLibraryProvider = FutureProvider<LessonLibrary>(
@@ -155,10 +157,94 @@ class ManifestActions {
 
   Future<void> deleteVision(String id) async {
     final current = ref.read(settingsProvider).value?.visions ?? const [];
+    final gone = current.where((v) => v.id == id).firstOrNull;
     await ref.read(settingsProvider.notifier).setVisions([
       for (final v in current)
         if (v.id != id) v,
     ]);
+    final name = gone?.audioFileName;
+    if (name != null) await _deleteFile(name);
+  }
+
+  // ----- Eigene Stimme (D28 Punkt 7) --------------------------------------
+
+  /// Höchstens drei Minuten je Aufnahme; länger braucht ein Wunschbild nicht.
+  static const Duration maxRecording = Duration(minutes: 3);
+
+  /// Startet die Aufnahme für [vision]; die Datei heißt
+  /// `vision-<id>-<Kennung>.audio.tgbc` (neue Kennung je Aufnahme, damit
+  /// eine alte Datei nie überschrieben, sondern danach gelöscht wird) und
+  /// liegt verschlüsselt im Dateispeicher wie jede Aufnahme. Wirft
+  /// [MicrophoneException] wie die Tagesaufnahme.
+  Future<RecordingSession> startRecording(Vision vision) async {
+    final s = await ref.read(appServicesProvider.future);
+    return s.recorder.start(
+      fileName: 'vision-${vision.id}-${s.ids.next()}.audio.tgbc',
+      sampleRate: RecordingConfig.standard.sampleRate,
+    );
+  }
+
+  /// Hängt die fertige Aufnahme an [vision]; eine frühere Datei wird gelöscht.
+  Future<void> attachRecording(Vision vision, RecordedAudio audio) async {
+    final s = await ref.read(appServicesProvider.future);
+    final current = ref.read(settingsProvider).value?.visions ?? const [];
+    final old = current.where((v) => v.id == vision.id).firstOrNull;
+    await ref.read(settingsProvider.notifier).setVisions([
+      for (final v in current)
+        if (v.id == vision.id)
+          v.copyWith(
+            updatedAt: s.clock.now(),
+            audioFileName: audio.fileName,
+            audioKeyWrapped: audio.fileKeyWrapped,
+            audioSizeBytes: audio.sizeBytes,
+            audioDuration: audio.duration,
+            audioMimeType: audio.mimeType,
+          )
+        else
+          v,
+    ]);
+    final previous = old?.audioFileName;
+    if (previous != null && previous != audio.fileName) {
+      await _deleteFile(previous);
+    }
+  }
+
+  /// Verwirft eine abgebrochene Aufnahme (Datei weg, Wunschbild unverändert).
+  Future<void> discardRecording(RecordedAudio audio) =>
+      _deleteFile(audio.fileName);
+
+  /// Entfernt die Stimme von [vision] (Crypto-Shredding der Datei).
+  Future<void> deleteAudio(Vision vision) async {
+    final s = await ref.read(appServicesProvider.future);
+    final current = ref.read(settingsProvider).value?.visions ?? const [];
+    await ref.read(settingsProvider.notifier).setVisions([
+      for (final v in current)
+        if (v.id == vision.id)
+          v.copyWith(clearAudio: true, updatedAt: s.clock.now())
+        else
+          v,
+    ]);
+    final name = vision.audioFileName;
+    if (name != null) await _deleteFile(name);
+  }
+
+  /// Player für die Stimme eines Wunschbilds oder `null` ohne Aufnahme.
+  Future<DiaryPlayer?> playerFor(Vision vision) async {
+    final name = vision.audioFileName;
+    final key = vision.audioKeyWrapped;
+    if (name == null || key == null) return null;
+    final s = await ref.read(appServicesProvider.future);
+    return s.playerForFile(
+      name,
+      Uint8List.fromList(key),
+      vision.audioMimeType ?? 'audio/webm',
+      vision.audioDuration ?? Duration.zero,
+    );
+  }
+
+  Future<void> _deleteFile(String name) async {
+    final s = await ref.read(appServicesProvider.future);
+    await s.deleteFiles([name]);
   }
 }
 

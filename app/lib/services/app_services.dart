@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:diary_audio/diary_audio.dart';
 import 'package:diary_core/diary_core.dart';
@@ -28,6 +29,7 @@ class AppServices {
     required this.recorder,
     required this.transcriber,
     required this.playerFor,
+    required this.playerForFile,
     required this.deleteFiles,
     required this.features,
     required this.audioFiles,
@@ -96,6 +98,16 @@ class AppServices {
   /// Liefert einen Player für eine Aufnahme (Dateischlüssel, Format und Dauer
   /// stehen im Datensatz).
   final DiaryPlayer Function(Recording recording) playerFor;
+
+  /// Player für eine Datei außerhalb eines Eintrags (Wunschbild in eigener
+  /// Stimme, D28): Dateiname, gewrappter Schlüssel, MIME-Typ, bekannte Dauer.
+  final DiaryPlayer Function(
+    String fileName,
+    Uint8List fileKeyWrapped,
+    String mimeType,
+    Duration duration,
+  )
+  playerForFile;
 
   /// Entfernt Audiodateien nach dem Löschen ihrer Datensätze
   /// (Crypto-Shredding, D5).

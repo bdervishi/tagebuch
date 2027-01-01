@@ -937,5 +937,19 @@
   "manifestCalendarPrivacyNote": "Die App sendet nichts selbst. Der Link öffnet den Kalender im Browser; übertragen werden nur Titel und Uhrzeit, nie dein Wunschbild.",
   "manifestIcsTitle": "Wunschbild",
   "manifestIcsDescription": "Ein paar Minuten Ruhe und dein Bild.",
-  "promptLabelManifest": "Wunschbild"
+  "promptLabelManifest": "Wunschbild",
+  "visionVoiceRecord": "Stimme aufnehmen",
+  "visionVoiceAgain": "Neu aufnehmen",
+  "visionVoiceListen": "Anhören · {seconds} s",
+  "@visionVoiceListen": {"placeholders": {"seconds": {"type": "int"}}},
+  "visionVoicePause": "Pause",
+  "visionVoiceDelete": "Stimme entfernen",
+  "visionVoiceSaved": "Deine Stimme ist beim Wunschbild gespeichert.",
+  "visionRecordTitle": "In eigener Stimme",
+  "visionRecordHint": "Lies dein Wunschbild ruhig und langsam vor, in der Gegenwart. Die Aufnahme läuft schon; höchstens drei Minuten.",
+  "visionRecordDone": "Fertig",
+  "visionRecordError": "Das Mikrofon ließ sich nicht öffnen. Erlaube den Zugriff im Browser und versuch es noch einmal.",
+  "visionRecordRetry": "Erneut versuchen",
+  "visionRecordPrivacy": "Die Aufnahme bleibt verschlüsselt auf dem Gerät und wandert nur mit deinem Backup.",
+  "sessionVoiceHint": "Deine Stimme führt dich. Hör zu und lass das Bild entstehen."
 }

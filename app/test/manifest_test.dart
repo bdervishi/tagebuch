@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:diary_core/diary_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,10 +10,12 @@ import 'package:tagebuch_app/features/wunschbild/lesson_library.dart';
 import 'package:tagebuch_app/features/wunschbild/manifest_card.dart';
 import 'package:tagebuch_app/features/wunschbild/manifest_screen.dart';
 import 'package:tagebuch_app/features/wunschbild/session_screen.dart';
-import 'package:tagebuch_app/features/wunschbild/vision.dart';
 import 'package:tagebuch_app/features/wunschbild/vision_editor_sheet.dart';
+import 'package:tagebuch_app/features/wunschbild/vision_record_sheet.dart';
 
 import 'test_app.dart';
+
+import 'package:tagebuch_app/features/wunschbild/session_script.dart';
 
 /// Freitag, 2. 1. 2027, 21:45: die Standardzeit 21:30 ist erreicht.
 final DateTime _evening = DateTime(2027, 1, 2, 21, 45);
@@ -57,6 +61,15 @@ Future<void> _scrollTo(WidgetTester tester, Type screen, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+/// Pumpt in kleinen Schritten, bis [finder] da ist (während einer Aufnahme
+/// kommt alle 100 ms ein Pegel, deshalb kein pumpAndSettle).
+Future<void> _pumpUntil(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 40 && finder.evaluate().isEmpty; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  expect(finder, findsOneWidget);
+}
+
 Future<void> _openScreen(WidgetTester tester) async {
   await openMoreTab(tester);
   await tester.tap(find.byKey(moreManifestRowKey));
@@ -67,6 +80,7 @@ Future<void> _openScreen(WidgetTester tester) async {
 /// Wunschbild (D28).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  voiceTests();
 
   late LessonLibrary lessons;
   setUpAll(() async {
@@ -322,4 +336,153 @@ void main() {
       expect(find.byKey(manifestCardKey), findsNothing);
     });
   });
+}
+
+/// Eigene Stimme (D28 Punkt 7).
+void voiceTests() {
+  late LessonLibrary lessons;
+  setUpAll(() async {
+    lessons = await LessonLibrary.load();
+  });
+
+  test(
+    'Sitzungsplan: Erleben mindestens so lang wie die Aufnahme plus Nachlauf',
+    () {
+      final short = SessionScript(
+        minutes: 3,
+        sentences: const ['Eins.'],
+        audioSeconds: 30,
+      );
+      expect(short.lengthOf(SessionPhase.experience), 90);
+      expect(short.totalSeconds, 180);
+      final long = SessionScript(
+        minutes: 3,
+        sentences: const ['Eins.'],
+        audioSeconds: 150,
+      );
+      expect(long.lengthOf(SessionPhase.experience), 160);
+      expect(long.totalSeconds, 250);
+      expect(long.phaseAt(200), SessionPhase.experience);
+    },
+  );
+
+  testWidgets('Aufnehmen: Blatt, Fertig hängt die Aufnahme ans Wunschbild; '
+      'Neu aufnehmen löscht die alte Datei; Entfernen löscht', (tester) async {
+    final services = _services(lessons, visions: [_vision()]);
+    await tester.pumpWidget(buildTestApp(services: services));
+    await tester.pumpAndSettle();
+    await _openScreen(tester);
+    await _scrollTo(tester, ManifestScreen, find.byKey(visionRecordKey('v1')));
+    expect(find.text('Stimme aufnehmen'), findsOneWidget);
+    // Während der Aufnahme kommt alle 100 ms ein Pegel (kein pumpAndSettle).
+    await tester.tap(find.byKey(visionRecordKey('v1')));
+    await _pumpUntil(tester, find.byKey(visionRecordStopKey));
+    expect(find.text('In eigener Stimme'), findsOneWidget);
+    expect(find.text(_vision().text), findsNWidgets(2));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.tap(find.byKey(visionRecordStopKey));
+    await tester.pumpAndSettle();
+
+    var saved = Vision.decodeList(
+      await services.settings.get(AppSettings.keyVisions),
+    ).single;
+    expect(saved.hasAudio, isTrue);
+    expect(saved.audioFileName, startsWith('vision-v1-'));
+    expect(saved.audioFileName, endsWith('.audio.tgbc'));
+    expect(saved.audioDuration, greaterThan(Duration.zero));
+    final first = saved.audioFileName!;
+    expect(find.text('Neu aufnehmen'), findsOneWidget);
+    expect(find.byKey(visionPreviewKey('v1')), findsOneWidget);
+    expect(
+      find.text('Deine Stimme ist beim Wunschbild gespeichert.'),
+      findsOneWidget,
+    );
+
+    // Anhören läuft über den Player, ohne Fehler.
+    await tester.tap(find.byKey(visionPreviewKey('v1')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Pause'), findsOneWidget);
+    await tester.tap(find.byKey(visionPreviewKey('v1')));
+    await tester.pumpAndSettle();
+
+    // Neu aufnehmen ersetzt die Datei; die alte wird gelöscht.
+    await tester.tap(find.byKey(visionRecordKey('v1')));
+    await _pumpUntil(tester, find.byKey(visionRecordStopKey));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(visionRecordStopKey));
+    await tester.pumpAndSettle();
+    saved = Vision.decodeList(
+      await services.settings.get(AppSettings.keyVisions),
+    ).single;
+    expect(saved.audioFileName, isNot(first));
+    expect(services.deletedFiles, contains(first));
+
+    // Abbrechen verwirft die neue Aufnahme.
+    final second = saved.audioFileName!;
+    await tester.tap(find.byKey(visionRecordKey('v1')));
+    await _pumpUntil(tester, find.byKey(visionRecordStopKey));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.byKey(visionRecordCancelKey));
+    await tester.pumpAndSettle();
+    saved = Vision.decodeList(
+      await services.settings.get(AppSettings.keyVisions),
+    ).single;
+    expect(saved.audioFileName, second);
+    expect(services.deletedFiles.where((n) => n == second), isEmpty);
+
+    // Stimme entfernen.
+    await tester.tap(find.byKey(visionMenuKey('v1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(visionVoiceDeleteKey('v1')));
+    await tester.pumpAndSettle();
+    saved = Vision.decodeList(
+      await services.settings.get(AppSettings.keyVisions),
+    ).single;
+    expect(saved.hasAudio, isFalse);
+    expect(services.deletedFiles, contains(second));
+    expect(find.text('Stimme aufnehmen'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Sitzung mit Stimme: Hinweis statt Sinnesfrage, Erleben verlängert',
+    (tester) async {
+      final withVoice = _vision().copyWith(
+        audioFileName: 'vision-v1-1.audio.tgbc',
+        audioKeyWrapped: Uint8List.fromList([1, 2, 3]),
+        audioSizeBytes: 10,
+        audioDuration: const Duration(seconds: 100),
+        audioMimeType: 'audio/webm',
+      );
+      final services = _services(lessons, visions: [withVoice]);
+      await tester.pumpWidget(buildTestApp(services: services));
+      await tester.pumpAndSettle();
+      await scrollTodayTo(tester, find.byKey(manifestCardKey));
+      await tester.tap(find.byKey(manifestCardStartKey('v1')));
+      await tester.pumpAndSettle();
+      // Erleben ab Sekunde 50, mit Stimme 110 s lang (100 + 10).
+      await tester.pump(const Duration(seconds: 55));
+      await tester.pump();
+      expect(
+        find.text(
+          'Deine Stimme führt dich. Hör zu und lass das Bild entstehen.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Was siehst du?'), findsNothing);
+      await tester.pump(const Duration(seconds: 100));
+      await tester.pump();
+      expect(find.text('Erleben'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 50));
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(find.text('Du bist zurück.'), findsOneWidget);
+      expect(
+        services.notes.items
+            .where((n) => n.promptKey == ReviewPrompts.manifest)
+            .single
+            .text,
+        'Wunschbild „Mein Morgen“ · 3 Min.',
+      );
+    },
+  );
 }

@@ -849,5 +849,19 @@
   "manifestCalendarPrivacyNote": "The app sends nothing itself. The link opens your calendar in the browser; only title and time are passed on, never your vision.",
   "manifestIcsTitle": "Vision",
   "manifestIcsDescription": "A few minutes of calm and your picture.",
-  "promptLabelManifest": "Vision"
+  "promptLabelManifest": "Vision",
+  "visionVoiceRecord": "Record voice",
+  "visionVoiceAgain": "Record again",
+  "visionVoiceListen": "Listen · {seconds} s",
+  "@visionVoiceListen": {"placeholders": {"seconds": {"type": "int"}}},
+  "visionVoicePause": "Pause",
+  "visionVoiceDelete": "Remove voice",
+  "visionVoiceSaved": "Your voice is saved with the vision.",
+  "visionRecordTitle": "In your own voice",
+  "visionRecordHint": "Read your vision calmly and slowly, in the present tense. Recording has started; three minutes at most.",
+  "visionRecordDone": "Done",
+  "visionRecordError": "The microphone could not be opened. Allow access in the browser and try again.",
+  "visionRecordRetry": "Try again",
+  "visionRecordPrivacy": "The recording stays encrypted on the device and travels only with your backup.",
+  "sessionVoiceHint": "Your voice guides you. Listen and let the picture form."
 }

@@ -1,90 +1,4 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
-
-/// Ein Wunschbild (D28): Titel und ein Text in der Gegenwart, mit Sinnen
-/// und Gefühl. Liegt verschlüsselt in den Einstellungen (`visions`).
-@immutable
-class Vision {
-  const Vision({
-    required this.id,
-    required this.title,
-    required this.text,
-    required this.createdAt,
-    required this.updatedAt,
-  });
-
-  /// Höchstens drei Wunschbilder (wie Wege, D19): Fokus statt Liste.
-  static const int maxCount = 3;
-
-  factory Vision.fromJson(Map<String, Object?> json) => Vision(
-    id: json['id'] as String,
-    title: (json['title'] as String?) ?? '',
-    text: (json['text'] as String?) ?? '',
-    createdAt: DateTime.parse(json['createdAt'] as String),
-    updatedAt: DateTime.parse(json['updatedAt'] as String),
-  );
-
-  final String id;
-  final String title;
-  final String text;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-
-  Map<String, Object?> toJson() => {
-    'id': id,
-    'title': title,
-    'text': text,
-    'createdAt': createdAt.toIso8601String(),
-    'updatedAt': updatedAt.toIso8601String(),
-  };
-
-  Vision copyWith({String? title, String? text, DateTime? updatedAt}) => Vision(
-    id: id,
-    title: title ?? this.title,
-    text: text ?? this.text,
-    createdAt: createdAt,
-    updatedAt: updatedAt ?? this.updatedAt,
-  );
-
-  /// Die Sätze des Texts für die Phase Erleben: an Satzzeichen getrennt,
-  /// leere Stücke weg; ohne Satzzeichen der ganze Text als ein Satz.
-  List<String> get sentences {
-    final parts = text
-        .split(RegExp(r'(?<=[.!?…])\s+|\n+'))
-        .map((s) => s.trim())
-        .where((s) => s.isNotEmpty)
-        .toList();
-    return parts.isEmpty ? [text.trim()] : parts;
-  }
-
-  static List<Vision> decodeList(String? json) {
-    if (json == null || json.isEmpty) return const [];
-    try {
-      return [
-        for (final v in jsonDecode(json) as List)
-          Vision.fromJson(v as Map<String, Object?>),
-      ];
-    } on Object {
-      return const [];
-    }
-  }
-
-  static String encodeList(List<Vision> visions) =>
-      jsonEncode([for (final v in visions) v.toJson()]);
-
-  @override
-  bool operator ==(Object other) =>
-      other is Vision &&
-      other.id == id &&
-      other.title == title &&
-      other.text == text &&
-      other.createdAt == createdAt &&
-      other.updatedAt == updatedAt;
-
-  @override
-  int get hashCode => Object.hash(id, title, text, createdAt, updatedAt);
-}
 
 /// Die fünf Phasen einer Sitzung (D28 Punkt 3).
 enum SessionPhase { arrive, descend, experience, anchor, leave }
@@ -122,11 +36,20 @@ class SessionStep {
 /// Dauer. Texte der Anweisungen liefert die Oberfläche (ARB); hier nur die
 /// Struktur, damit sie ohne Widget testbar ist.
 class SessionScript {
-  SessionScript({required this.minutes, required this.sentences})
-    : assert(sentences.isNotEmpty, 'mindestens ein Satz');
+  SessionScript({
+    required this.minutes,
+    required this.sentences,
+    this.audioSeconds = 0,
+  }) : assert(sentences.isNotEmpty, 'mindestens ein Satz');
 
   final int minutes;
   final List<String> sentences;
+
+  /// Länge der Aufnahme in eigener Stimme (D28 Punkt 7) oder 0. Die Phase
+  /// Erleben dauert mindestens so lang wie die Aufnahme plus [audioTail],
+  /// damit die Stimme nie abgeschnitten wird.
+  final int audioSeconds;
+  static const int audioTail = 10;
 
   static const Map<int, List<int>> _plan = {
     3: [20, 30, 90, 15, 25],
@@ -142,7 +65,12 @@ class SessionScript {
   /// damit ein Satz, der länger steht, nicht starr wirkt.
   static const int senseSeconds = 8;
 
-  List<int> get _lengths => _plan[minutes] ?? _plan[5]!;
+  List<int> get _lengths {
+    final plan = _plan[minutes] ?? _plan[5]!;
+    final need = audioSeconds + audioTail;
+    if (audioSeconds <= 0 || plan[2] >= need) return plan;
+    return [plan[0], plan[1], need, plan[3], plan[4]];
+  }
 
   int get totalSeconds => _lengths.fold(0, (a, b) => a + b);
 

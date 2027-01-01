@@ -1,7 +1,7 @@
+import 'package:diary_core/diary_core.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
-import 'vision.dart';
 
 /// Kleine Formatierer für das Wunschbild (D28).
 abstract final class ManifestTexts {

@@ -5,7 +5,6 @@ import '../features/aufnahme/recording_screen.dart';
 import '../features/bewegung/movement_screen.dart';
 import '../features/wunschbild/manifest_screen.dart';
 import '../features/wunschbild/session_screen.dart';
-import '../features/wunschbild/vision.dart';
 import '../features/daten/backup_screen.dart';
 import '../features/daten/restore_screen.dart';
 import '../features/daten/transfer_screen.dart';

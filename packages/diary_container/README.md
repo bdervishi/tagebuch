@@ -50,6 +50,7 @@ Der entschlüsselte Strom ist eine Folge von Rahmen `nameLen u16 · name (UTF-8)
 2. `db.ndjson`: eine JSON-Zeile je Datensatz mit Feld `type` (`entry`, `recording`, `transcript`, `note`, `goal`, `milestone`, `book`, `passage`, `reminder`, `setting`; unbekannte Typen werden übersprungen, `note` (D17), `goal` und `milestone` (D19) sowie `book` und `passage` (D21) kamen ohne Versionssprung hinzu); Serialisierung `ModelJson` in `diary_core`. `fileKeyWrapped` wird nicht exportiert.
 3. `audio/<Dateiname>`: Audio als entschlüsselte Rohbytes (M4A/WebM); das Zielgerät verschlüsselt neu unter seinem Master-Key.
 4. `books/<Dateiname>`: Buchdateien (EPUB, D25) als entschlüsselte Rohbytes, derselbe Weg wie Audio; der Buch-Datensatz nennt `fileName` und `format`, `fileKeyWrapped` wird wie bei Aufnahmen nicht exportiert. Fehlt die Datei im Container, übernimmt der Import das Buch ohne Datei.
+5. `visions/<Dateiname>`: Aufnahmen der Wunschbilder in eigener Stimme (D28 Punkt 7) als entschlüsselte Rohbytes; die Wunschbilder selbst stehen in der Einstellung `visions` (Zeile `setting`), deren `audioKeyWrapped` beim Export geleert wird. Das Manifest zählt sie als `visionFiles` (fehlt in älteren Dateien, dann 0). Fehlt die Datei, kommt das Wunschbild ohne Stimme an.
 
 `ContainerPayload.parse` prüft jede Datei gegen Größe und SHA-256 im Manifest und lehnt fehlende, zusätzliche oder veränderte Dateien ab (`manifestMismatch`); unbekannte Manifest-Formate und Kompressionen sind `unsupported`.
 

@@ -28,6 +28,7 @@ export 'src/model/project.dart';
 export 'src/model/recording.dart';
 export 'src/model/reminder_settings.dart';
 export 'src/model/transcript.dart';
+export 'src/model/vision.dart';
 export 'src/model/waveform.dart';
 export 'src/ports/clock.dart';
 export 'src/ports/files.dart';

@@ -238,6 +238,10 @@ class TestServices {
         duration: r.duration,
         tick: const Duration(milliseconds: 100),
       ),
+      playerForFile: (_, _, _, duration) => SimulatedPlayer(
+        duration: duration,
+        tick: const Duration(milliseconds: 100),
+      ),
       deleteFiles: (names) async => deletedFiles.addAll(names),
       features: features,
       audioFiles: audioFiles,

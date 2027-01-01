@@ -38,7 +38,7 @@ Unter "Mitgebracht" liegen gemeinfreie Bücher, die die App schon enthält (zum 
 
 ## Wunschbild
 
-Unter "Mehr", Zeile "Wunschbild", schaltest du die tägliche Sitzung ein (Entscheidung D28). Schreib bis zu drei Wunschbilder in der Gegenwart, wähle Uhrzeit und Dauer (3, 5 oder 10 Minuten) und lege den Termin über "In den Kalender" an; die Datei enthält nur Titel und Uhrzeit. Zur Uhrzeit erscheint auf "Heute" die Karte "Dein Wunschbild"; ein Tipp auf den Namen startet die Sitzung: ankommen, hinabzählen, das Bild Satz für Satz erleben, verankern, zurück. Am Ende steht die Sitzung mit Uhrzeit in deinem Tag. Zwölf Tage lang zeigt der Bildschirm je eine Lektion mit einer kleinen Aufgabe. Nicht beim Autofahren; bei psychischen Erkrankungen oder in einer Krise vorher mit einer Fachperson sprechen.
+Unter "Mehr", Zeile "Wunschbild", schaltest du die tägliche Sitzung ein (Entscheidung D28). Schreib bis zu drei Wunschbilder in der Gegenwart, wähle Uhrzeit und Dauer (3, 5 oder 10 Minuten) und lege den Termin über "In den Kalender" an; die Datei enthält nur Titel und Uhrzeit. Zur Uhrzeit erscheint auf "Heute" die Karte "Dein Wunschbild"; ein Tipp auf den Namen startet die Sitzung: ankommen, hinabzählen, das Bild Satz für Satz erleben, verankern, zurück. Am Ende steht die Sitzung mit Uhrzeit in deinem Tag. Zwölf Tage lang zeigt der Bildschirm je eine Lektion mit einer kleinen Aufgabe. Mit "Stimme aufnehmen" liest du dein Wunschbild einmal selbst vor; in der Sitzung hörst du dann deine eigene Stimme, während die Sätze am Bildschirm stehen. Die Aufnahme bleibt verschlüsselt auf dem Gerät und wandert mit dem Backup. Nicht beim Autofahren; bei psychischen Erkrankungen oder in einer Krise vorher mit einer Fachperson sprechen.
 
 ## Gesprochenes als Text
 

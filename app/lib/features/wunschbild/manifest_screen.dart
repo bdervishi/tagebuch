@@ -1,3 +1,8 @@
+import 'package:diary_core/diary_core.dart';
+
+import 'dart:async';
+
+import 'package:diary_audio/diary_audio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,8 +16,8 @@ import 'lesson_library.dart';
 import 'manifest_calendar_sheet.dart';
 import 'manifest_providers.dart';
 import 'manifest_texts.dart';
-import 'vision.dart';
 import 'vision_editor_sheet.dart';
+import 'vision_record_sheet.dart';
 
 /// Widget-Keys für Tests.
 const Key manifestSwitchKey = Key('manifest-switch');
@@ -27,6 +32,9 @@ Key visionStartKey(String id) => Key('vision-start-$id');
 Key visionMenuKey(String id) => Key('vision-menu-$id');
 Key visionEditKey(String id) => Key('vision-edit-$id');
 Key visionDeleteKey(String id) => Key('vision-delete-$id');
+Key visionRecordKey(String id) => Key('vision-record-$id');
+Key visionPreviewKey(String id) => Key('vision-preview-$id');
+Key visionVoiceDeleteKey(String id) => Key('vision-voice-delete-$id');
 Key lessonTileKey(int day) => Key('lesson-$day');
 
 /// Bildschirm "Wunschbild" (D28, Route `/manifest`): Einführung und
@@ -340,7 +348,10 @@ class _LessonCard extends StatelessWidget {
   }
 }
 
-class _VisionCard extends StatelessWidget {
+/// Karte eines Wunschbilds: Titel, Text, "Sitzung beginnen", dazu die
+/// eigene Stimme (D28 Punkt 7): aufnehmen oder neu aufnehmen, kurz anhören,
+/// im Menü entfernen.
+class _VisionCard extends ConsumerStatefulWidget {
   const _VisionCard({
     required this.vision,
     required this.minutes,
@@ -352,10 +363,80 @@ class _VisionCard extends StatelessWidget {
   final VoidCallback onDelete;
 
   @override
+  ConsumerState<_VisionCard> createState() => _VisionCardState();
+}
+
+class _VisionCardState extends ConsumerState<_VisionCard> {
+  DiaryPlayer? _player;
+  StreamSubscription<bool>? _playing;
+  bool _isPlaying = false;
+
+  @override
+  void dispose() {
+    unawaited(_playing?.cancel());
+    unawaited(_player?.dispose());
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant _VisionCard old) {
+    super.didUpdateWidget(old);
+    if (old.vision.audioFileName != widget.vision.audioFileName) {
+      unawaited(_disposePlayer());
+    }
+  }
+
+  Future<void> _disposePlayer() async {
+    // Nicht abwarten: Das Ende eines Players braucht die Oberfläche nicht.
+    unawaited(_playing?.cancel());
+    unawaited(_player?.dispose());
+    _playing = null;
+    _player = null;
+    if (mounted) setState(() => _isPlaying = false);
+  }
+
+  Future<void> _togglePreview() async {
+    if (_isPlaying) {
+      await _player?.pause();
+      return;
+    }
+    var player = _player;
+    if (player == null) {
+      player = await ref.read(manifestActionsProvider).playerFor(widget.vision);
+      if (player == null || !mounted) return;
+      _player = player;
+      await player.open(fileName: widget.vision.audioFileName!);
+      _playing = player.playing.listen((p) {
+        if (mounted) setState(() => _isPlaying = p);
+      });
+    }
+    await player.play();
+  }
+
+  Future<void> _record() async {
+    await _disposePlayer();
+    if (!mounted) return;
+    final saved = await showVisionRecordSheet(context, widget.vision);
+    if (saved && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).visionVoiceSaved)),
+      );
+    }
+  }
+
+  Future<void> _removeVoice() async {
+    await _disposePlayer();
+    await ref.read(manifestActionsProvider).deleteAudio(widget.vision);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final vision = widget.vision;
+    final hasAudio = vision.hasAudio;
+    final seconds = vision.audioDuration?.inSeconds ?? 0;
     return SurfaceCard(
       key: visionCardKey(vision.id),
       padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
@@ -371,10 +452,13 @@ class _VisionCard extends StatelessWidget {
                 key: visionMenuKey(vision.id),
                 tooltip: l10n.visionMenu,
                 onSelected: (value) {
-                  if (value == 'edit') {
-                    showVisionEditorSheet(context, vision: vision);
-                  } else {
-                    onDelete();
+                  switch (value) {
+                    case 'edit':
+                      showVisionEditorSheet(context, vision: vision);
+                    case 'voice':
+                      _removeVoice();
+                    default:
+                      widget.onDelete();
                   }
                 },
                 itemBuilder: (context) => [
@@ -383,6 +467,12 @@ class _VisionCard extends StatelessWidget {
                     value: 'edit',
                     child: Text(l10n.visionEdit),
                   ),
+                  if (hasAudio)
+                    PopupMenuItem(
+                      key: visionVoiceDeleteKey(vision.id),
+                      value: 'voice',
+                      child: Text(l10n.visionVoiceDelete),
+                    ),
                   PopupMenuItem(
                     key: visionDeleteKey(vision.id),
                     value: 'delete',
@@ -404,15 +494,43 @@ class _VisionCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          FilledButton.tonalIcon(
-            key: visionStartKey(vision.id),
-            onPressed: () => AppRoutes.openManifestSession(
-              context,
-              vision: vision,
-              minutes: minutes,
-            ),
-            icon: const Icon(Icons.play_arrow),
-            label: Text(l10n.sessionStart(minutes)),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              FilledButton.tonalIcon(
+                key: visionStartKey(vision.id),
+                onPressed: () => AppRoutes.openManifestSession(
+                  context,
+                  vision: vision,
+                  minutes: widget.minutes,
+                ),
+                icon: const Icon(Icons.play_arrow),
+                label: Text(l10n.sessionStart(widget.minutes)),
+              ),
+              if (hasAudio)
+                OutlinedButton.icon(
+                  key: visionPreviewKey(vision.id),
+                  onPressed: _togglePreview,
+                  icon: Icon(
+                    _isPlaying ? Icons.pause : Icons.volume_up_outlined,
+                  ),
+                  label: Text(
+                    _isPlaying
+                        ? l10n.visionVoicePause
+                        : l10n.visionVoiceListen(seconds),
+                  ),
+                ),
+              TextButton.icon(
+                key: visionRecordKey(vision.id),
+                onPressed: _record,
+                icon: const Icon(Icons.mic_none),
+                label: Text(
+                  hasAudio ? l10n.visionVoiceAgain : l10n.visionVoiceRecord,
+                ),
+              ),
+            ],
           ),
         ],
       ),
