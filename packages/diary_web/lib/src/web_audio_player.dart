@@ -6,6 +6,7 @@ import 'package:diary_audio/diary_audio.dart';
 import 'package:web/web.dart' as web;
 
 import 'encrypted_file_store.dart';
+import 'media_session.dart';
 
 /// Wiedergabe im Browser: Die Chunk-Datei wird in den Speicher entschlüsselt,
 /// als `Blob` mit Objekt-URL einem `HTMLAudioElement` übergeben und nach
@@ -39,6 +40,11 @@ class WebAudioPlayer implements DiaryPlayer {
   String? _url;
   Duration? _mediaDuration;
   bool _disposed = false;
+  double _speed = 1.0;
+
+  /// Sperrbildschirm- und Kopfhörersteuerung (D36); der Titel bleibt
+  /// neutral.
+  final MediaSessionBridge mediaSession = MediaSessionBridge();
 
   @override
   Future<void> open({required String fileName}) async {
@@ -70,6 +76,17 @@ class WebAudioPlayer implements DiaryPlayer {
     }).toJS;
     audio.src = url;
     audio.load();
+    mediaSession.attach(
+      onPlay: () => unawaited(play()),
+      onPause: () => unawaited(pause()),
+      seekTo: (p) => unawaited(seek(p)),
+      seekBy: (delta) {
+        final current = Duration(
+          milliseconds: (audio.currentTime * 1000).round(),
+        );
+        unawaited(seek(current + delta));
+      },
+    );
     await metadata.future.timeout(metadataTimeout, onTimeout: () {});
   }
 
@@ -83,10 +100,16 @@ class WebAudioPlayer implements DiaryPlayer {
   void _emitPosition(web.HTMLAudioElement audio) {
     if (_position.isClosed) return;
     _position.add(Duration(milliseconds: (audio.currentTime * 1000).round()));
+    mediaSession.setPosition(
+      position: Duration(milliseconds: (audio.currentTime * 1000).round()),
+      duration: duration,
+      speed: _speed,
+    );
   }
 
   void _emitPlaying(bool value) {
     if (!_playing.isClosed) _playing.add(value);
+    mediaSession.setPlaying(value);
   }
 
   web.HTMLAudioElement get _element {
@@ -110,8 +133,10 @@ class WebAudioPlayer implements DiaryPlayer {
   }
 
   @override
-  Future<void> setSpeed(double speed) async =>
-      _element.playbackRate = PlaybackSpeeds.clamp(speed);
+  Future<void> setSpeed(double speed) async {
+    _speed = PlaybackSpeeds.clamp(speed);
+    _element.playbackRate = _speed;
+  }
 
   @override
   Stream<Duration> get position => _position.stream;
@@ -131,6 +156,7 @@ class WebAudioPlayer implements DiaryPlayer {
       audio.pause();
       audio.removeAttribute('src');
       audio.load();
+      mediaSession.detach();
     }
     final url = _url;
     if (url != null) web.URL.revokeObjectURL(url);

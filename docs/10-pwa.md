@@ -97,6 +97,10 @@ Tests: `packages/diary_web/test` läuft mit `flutter test --platform chrome` im 
 
 Danach die Store-Spikes S1 bis S7 aus `09-roadmap.md`.
 
+## 6a. Sperrbildschirm und Kopfhörer
+
+Die Wiedergabe meldet sich über die Media Session API (D36): Titel nur "Tagebuch", Handler für Abspielen, Pause, Stopp, Springen; Zustand und Fortschritt mitgeführt. Auf iOS zeigt Safari die Steuerung im Sperrbildschirm und im Kontrollzentrum, sobald die Seite Audio abspielt; ohne Installation gilt dasselbe im Browser-Reiter.
+
 ## 7. Offene Fragen
 
 - Modellwahl und Mindestgerät für die Browser-Erkennung (W1); eingebaut ist whisper-base.

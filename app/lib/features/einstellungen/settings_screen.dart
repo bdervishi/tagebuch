@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/routes.dart';
 import '../../data/app_lock.dart';
 import '../../data/day.dart';
+import '../../data/reminder_suggestion.dart';
 import '../../data/settings_notifier.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/app_services.dart';
@@ -17,6 +18,13 @@ import 'transcription_section.dart';
 
 /// Widget-Keys für Tests.
 const Key reminderCalendarKey = Key('settings-reminder-calendar');
+const Key reminderSuggestionKey = Key('settings-reminder-suggestion');
+const Key reminderSuggestionApplyKey = Key(
+  'settings-reminder-suggestion-apply',
+);
+const Key reminderSuggestionDismissKey = Key(
+  'settings-reminder-suggestion-dismiss',
+);
 const Key storageTileKey = Key('settings-storage');
 const Key backupCreateKey = Key('settings-backup-create');
 const Key backupRestoreKey = Key('settings-backup-restore');
@@ -89,6 +97,45 @@ class SettingsScreen extends ConsumerWidget {
                 if (picked != null) await notifier.setReminderTime(picked);
               },
             ),
+            if (ref.watch(reminderSuggestionProvider).value
+                case final suggested?)
+              ListTile(
+                key: reminderSuggestionKey,
+                leading: const Icon(Icons.lightbulb_outline),
+                title: Text(
+                  l10n.reminderSuggestionTitle(
+                    materialL10n.formatTimeOfDay(
+                      suggested,
+                      alwaysUse24HourFormat: alwaysUse24Hour,
+                    ),
+                  ),
+                ),
+                subtitle: Text(l10n.reminderSuggestionSubtitle),
+                trailing: Wrap(
+                  spacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    TextButton(
+                      key: reminderSuggestionApplyKey,
+                      onPressed: () async {
+                        await notifier.setReminderTime(suggested);
+                        await notifier.dismissReminderSuggestion(
+                          ReminderSuggestion.key(suggested),
+                        );
+                      },
+                      child: Text(l10n.reminderSuggestionApply),
+                    ),
+                    IconButton(
+                      key: reminderSuggestionDismissKey,
+                      tooltip: l10n.reminderSuggestionDismiss,
+                      icon: const Icon(Icons.close),
+                      onPressed: () => notifier.dismissReminderSuggestion(
+                        ReminderSuggestion.key(suggested),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ListTile(
               enabled: settings.reminderEnabled && !settings.isSkippedOn(day),
               leading: const Icon(Icons.bedtime_outlined),

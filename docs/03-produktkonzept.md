@@ -173,7 +173,7 @@ Zweiter Hebel neben dem Umfang ist die Kotlin-Brücke aus D1 (b). sherpa-onnx li
 | Mehrere Tagebücher (z. B. "Arbeit", "Briefe an mein Kind") | D9; rein lokal entfällt die Server-Problematik bei Kinderdaten (Recherche Innovationslücken) | Plus |
 | Persönliches Wörterbuch als Kontext für die Engine (die Ersetzung nach der Erkennung ist gebaut, D29) | Abschnitt 6 | kostenlos |
 | Korrektur per Sprache | Abschnitt 6 | kostenlos |
-| Erinnerungs-Vorschlag aus tatsächlichen Aufnahmezeiten | Abschnitt 4 | kostenlos |
+| Erinnerungs-Vorschlag aus tatsächlichen Aufnahmezeiten (gebaut, D36) | Abschnitt 4 | kostenlos |
 | Frage des Tages: kuratierte, neutrale Reflexionsfragen, lokal vorgelesen, abschaltbar | Hilft gegen die leere Seite [4]; neutrale Fragen halten Altersfreigabe 4+, Wellness-Tipps würden 9+ auslösen [43] | kostenlos |
 | Export für Behandelnde: Zeitraum, nur Text, PDF | Bewusste Übergabe durch die Nutzerin, kein Medizinprodukt-Anspruch | kostenlos (Export bleibt frei) |
 | Live-Text während der Aufnahme als Option | D2; standardmäßig aus | kostenlos |

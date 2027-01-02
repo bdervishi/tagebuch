@@ -40,6 +40,7 @@ class AppSettings {
     this.reminderEnabled = true,
     this.reminderTime = const TimeOfDay(hour: 21, minute: 0),
     this.reminderSkippedOn,
+    this.reminderSuggestionDismissed,
     this.reminderPausedUntil,
     this.language = TranscriptionLanguage.deDE,
     this.keepAudio = true,
@@ -87,6 +88,9 @@ class AppSettings {
   /// "Transkription aktiv" (W5): Standard an; aus speichert nur Audio.
   static const keyTranscription = 'transcription';
   static const keyReminderSkippedOn = 'reminderSkippedOn';
+
+  /// Verworfener oder übernommener Erinnerungs-Vorschlag (D36) als `HH:mm`.
+  static const keyReminderSuggestionDismissed = 'reminderSuggestionDismissed';
 
   /// "Geführter Rückblick" (D17): vier Impulse beim Sprechen und Schreiben.
   static const keyGuidedReview = 'guidedReview';
@@ -164,6 +168,9 @@ class AppSettings {
 
   /// Kalendertag, an dem "Heute nicht" gewählt wurde.
   final DateTime? reminderSkippedOn;
+
+  /// Vorschlag (D36), der nicht erneut erscheinen soll, als `HH:mm`.
+  final String? reminderSuggestionDismissed;
 
   /// "Pause bis Datum".
   final DateTime? reminderPausedUntil;
@@ -271,12 +278,14 @@ class AppSettings {
   static Future<AppSettings> load(SettingsRepository repo) async {
     final reminder = await repo.reminder();
     final skipped = await repo.get(keyReminderSkippedOn);
+    final suggestionDismissed = await repo.get(keyReminderSuggestionDismissed);
     return AppSettings(
       reminderEnabled: reminder.enabled,
       reminderTime: TimeOfDay(hour: reminder.hour, minute: reminder.minute),
       reminderSkippedOn: skipped == null
           ? null
           : LocalDay.parse(skipped).startOfDay,
+      reminderSuggestionDismissed: suggestionDismissed,
       reminderPausedUntil: reminder.pausedUntil?.startOfDay,
       language: TranscriptionLanguage.fromTag(await repo.get(keyLanguage)),
       keepAudio: await repo.get(keyKeepAudio) != 'false',
@@ -392,6 +401,7 @@ class AppSettings {
     bool? reminderEnabled,
     TimeOfDay? reminderTime,
     Object? reminderSkippedOn = _unset,
+    Object? reminderSuggestionDismissed = _unset,
     Object? reminderPausedUntil = _unset,
     TranscriptionLanguage? language,
     bool? keepAudio,
@@ -429,6 +439,10 @@ class AppSettings {
       reminderSkippedOn: identical(reminderSkippedOn, _unset)
           ? this.reminderSkippedOn
           : reminderSkippedOn as DateTime?,
+      reminderSuggestionDismissed:
+          identical(reminderSuggestionDismissed, _unset)
+          ? this.reminderSuggestionDismissed
+          : reminderSuggestionDismissed as String?,
       reminderPausedUntil: identical(reminderPausedUntil, _unset)
           ? this.reminderPausedUntil
           : reminderPausedUntil as DateTime?,
@@ -504,6 +518,13 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
 
   Future<void> setReminderTime(TimeOfDay time) =>
       _updateReminder(_current.copyWith(reminderTime: time));
+
+  /// Merkt einen Erinnerungs-Vorschlag (D36) als erledigt, damit derselbe
+  /// Vorschlag nicht wiederkommt.
+  Future<void> dismissReminderSuggestion(String key) => _update(
+    _current.copyWith(reminderSuggestionDismissed: key),
+    (repo) => repo.set(AppSettings.keyReminderSuggestionDismissed, key),
+  );
 
   /// "Heute nicht": die Erinnerung für [day] entfällt einmalig.
   Future<void> skipReminderOn(DateTime day) => _update(

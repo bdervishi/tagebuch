@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:diary_web/diary_web.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:web/web.dart' as web;
 
 import 'support.dart';
 
@@ -40,6 +41,35 @@ void main() {
     expect(() => player.play(), throwsStateError);
     await player.dispose();
     await expectLater(player.open(fileName: 'x.tgbc'), throwsStateError);
+  });
+
+  test('MediaSessionBridge: neutraler Titel, Handler, detach', () async {
+    expect(MediaSessionBridge.isSupported, isTrue, reason: 'Chromium');
+    final bridge = MediaSessionBridge();
+    var played = 0;
+    Duration? seekedTo;
+    Duration? seekedBy;
+    bridge.attach(
+      onPlay: () => played++,
+      onPause: () {},
+      seekTo: (p) => seekedTo = p,
+      seekBy: (d) => seekedBy = d,
+    );
+    final session = web.window.navigator.mediaSession;
+    expect(session.metadata?.title, 'Tagebuch');
+    bridge.setPlaying(true);
+    expect(session.playbackState, 'playing');
+    bridge.setPosition(
+      position: const Duration(seconds: 5),
+      duration: const Duration(seconds: 42),
+      speed: 1.25,
+    );
+    bridge.detach();
+    expect(session.metadata, isNull);
+    expect(session.playbackState, 'none');
+    expect(played, 0);
+    expect(seekedTo, isNull);
+    expect(seekedBy, isNull);
   });
 
   test('WebStorageInfo liefert Schätzung und Status', () async {
