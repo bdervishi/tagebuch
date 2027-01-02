@@ -27,6 +27,10 @@ const Key playButtonKey = Key('player-play');
 const Key playerSliderKey = Key('player-slider');
 const Key retranscribeButtonKey = Key('entry-retranscribe');
 const Key addNoteKey = Key('entry-add-note');
+const Key entryMenuKey = Key('entry-menu');
+const Key entryDeleteAudioKey = Key('entry-delete-audio');
+const Key entryDeleteKey = Key('entry-delete');
+const Key entryDeleteConfirmKey = Key('entry-delete-confirm');
 Key transcriptEditKey(String recordingId) =>
     Key('transcript-edit-$recordingId');
 Key transcriptRestoreKey(String recordingId) =>
@@ -41,8 +45,9 @@ Key transcriptRedoKey(String recordingId) =>
 /// Liste (D17); unten die am selben Tag festgehaltenen Passagen als "Heute
 /// gelesen" (D21). Notizen und Transkripte sind bearbeitbar; ein bearbeiteter
 /// Text trägt "bearbeitet", das Original bleibt und lässt sich
-/// wiederherstellen (D29). Ergänzen, Löschen und Export des Eintrags folgen
-/// mit den Fachpaketen.
+/// wiederherstellen (D29). Das Menü oben rechts löscht das Audio des Tages
+/// oder den ganzen Eintrag mit Rückfrage (D34, Crypto-Shredding); der Export
+/// läuft über Jahrbuch und Vollexport (D31, D32).
 class EntryScreen extends ConsumerWidget {
   const EntryScreen({super.key, required this.entryId, this.jumpTo});
 
@@ -51,12 +56,114 @@ class EntryScreen extends ConsumerWidget {
   /// Position, an der die Wiedergabe beginnt (Suchtreffer).
   final Duration? jumpTo;
 
+  Future<bool> _confirm(
+    BuildContext context, {
+    required String title,
+    required String body,
+  }) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.keepConfirm),
+          ),
+          TextButton(
+            key: entryDeleteConfirmKey,
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.deleteConfirm),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
+  }
+
+  /// Entfernt die Audiodateien des Tages; Text und Notizen bleiben (D34).
+  Future<void> _deleteAudio(
+    BuildContext context,
+    WidgetRef ref,
+    EntryView view,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    if (!await _confirm(
+      context,
+      title: l10n.entryDeleteAudioTitle,
+      body: l10n.entryDeleteAudioBody,
+    )) {
+      return;
+    }
+    final services = await ref.read(appServicesProvider.future);
+    final files = <String>[];
+    for (final r in view.recordings) {
+      if (r.state == RecordingState.audioDeleted) continue;
+      await services.recordings.markAudioDeleted(r.id);
+      files.add(r.fileName);
+    }
+    if (files.isNotEmpty) await services.deleteFiles(files);
+    ref.read(dataVersionProvider.notifier).bump();
+  }
+
+  /// Löscht den Eintrag samt Aufnahmen, Texten und Notizen (D34).
+  Future<void> _deleteEntry(
+    BuildContext context,
+    WidgetRef ref,
+    EntryView view,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final navigator = Navigator.of(context);
+    if (!await _confirm(
+      context,
+      title: l10n.entryDeleteTitle,
+      body: l10n.entryDeleteBody,
+    )) {
+      return;
+    }
+    final services = await ref.read(appServicesProvider.future);
+    final files = await services.entries.delete(view.id);
+    if (files.isNotEmpty) await services.deleteFiles(files);
+    ref.read(dataVersionProvider.notifier).bump();
+    if (navigator.canPop()) navigator.pop();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final view = ref.watch(entryViewProvider(entryId));
+    final loaded = view.value;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.entryTitle)),
+      appBar: AppBar(
+        title: Text(l10n.entryTitle),
+        actions: [
+          if (loaded != null)
+            PopupMenuButton<String>(
+              key: entryMenuKey,
+              tooltip: l10n.entryMenu,
+              onSelected: (value) => switch (value) {
+                'audio' => _deleteAudio(context, ref, loaded),
+                'entry' => _deleteEntry(context, ref, loaded),
+                _ => null,
+              },
+              itemBuilder: (context) => [
+                if (loaded.hasAudio)
+                  PopupMenuItem(
+                    key: entryDeleteAudioKey,
+                    value: 'audio',
+                    child: Text(l10n.entryDeleteAudio),
+                  ),
+                PopupMenuItem(
+                  key: entryDeleteKey,
+                  value: 'entry',
+                  child: Text(l10n.entryDelete),
+                ),
+              ],
+            ),
+        ],
+      ),
       body: SafeArea(
         child: switch (view) {
           AsyncData(value: null) => Center(child: Text(l10n.entryNotFound)),
