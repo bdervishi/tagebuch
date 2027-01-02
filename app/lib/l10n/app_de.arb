@@ -490,6 +490,9 @@
   "writtenAt": "Geschrieben um {time}",
   "@writtenAt": {"placeholders": {"time": {"type": "String"}}},
   "addNote": "Notiz hinzufügen",
+  "addRecording": "Aufnahme hinzufügen",
+  "transcriptSegmentSemantics": "Absatz ab {time}, antippen zum Abspielen",
+  "@transcriptSegmentSemantics": {"placeholders": {"time": {"type": "String"}}},
   "noteEdit": "Bearbeiten",
 
   "transcriptEdit": "Bearbeiten",

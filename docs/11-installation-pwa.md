@@ -56,6 +56,10 @@ Einstellungen, Daten, "Jahrbuch": Ein Kalenderjahr als Buch, nach Monaten und Ta
 
 Einstellungen, Daten, "Alles exportieren": eine ZIP-Datei mit `LIESMICH.txt`, je Tag einer Markdown-Datei, `tagebuch.json` (alle Datensätze ohne Schlüssel) und, wenn gewählt, den Aufnahmen in ihrem Aufnahmeformat (aus dem Browser meist webm). Die Dateien sind unverschlüsselt; zum Wiederherstellen in der App dient das Backup, nicht dieser Export. Im Kalender öffnet "Zufällig" einen beliebigen früheren Eintrag.
 
+## Im Eintrag
+
+"Aufnahme hinzufügen" legt eine weitere Aufnahme zu diesem Tag an, auch für frühere Tage. Hat der Text Absätze, springt ein Tipp auf einen Absatz im Audio dorthin; beim Abspielen ist der laufende Absatz hinterlegt.
+
 ## Löschen
 
 Im Eintrag öffnet das Menü oben rechts "Audio dieses Tages löschen" (Text und Notizen bleiben) und "Eintrag löschen" (alles von diesem Tag). Beides fragt nach und ist danach endgültig; ein früheres Backup enthält die Daten weiterhin.

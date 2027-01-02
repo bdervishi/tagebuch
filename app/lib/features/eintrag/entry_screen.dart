@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/formats.dart';
+import '../../app/motion.dart';
 import '../../app/routes.dart';
 import '../../data/books_view.dart';
 import '../../data/entry_view.dart';
@@ -19,6 +20,7 @@ import '../../widgets/surface_card.dart';
 import '../../widgets/mood_selector.dart';
 import '../lesebuch/day_passages_section.dart';
 import '../rueckblick/prompts.dart';
+import 'player_link.dart';
 import 'retranscribe_sheet.dart';
 import 'transcript_edit_sheet.dart';
 
@@ -27,6 +29,9 @@ const Key playButtonKey = Key('player-play');
 const Key playerSliderKey = Key('player-slider');
 const Key retranscribeButtonKey = Key('entry-retranscribe');
 const Key addNoteKey = Key('entry-add-note');
+const Key addRecordingKey = Key('entry-add-recording');
+Key transcriptSegmentKey(String recordingId, int index) =>
+    Key('transcript-segment-$recordingId-$index');
 const Key entryMenuKey = Key('entry-menu');
 const Key entryDeleteAudioKey = Key('entry-delete-audio');
 const Key entryDeleteKey = Key('entry-delete');
@@ -262,14 +267,23 @@ class _EntryBody extends ConsumerWidget {
           },
           const SizedBox(height: 16),
         ],
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton.icon(
-            key: addNoteKey,
-            onPressed: () => AppRoutes.openWrite(context, view.entry.day),
-            icon: const Icon(Icons.edit_outlined),
-            label: Text(l10n.addNote),
-          ),
+        Wrap(
+          spacing: 4,
+          children: [
+            TextButton.icon(
+              key: addNoteKey,
+              onPressed: () => AppRoutes.openWrite(context, view.entry.day),
+              icon: const Icon(Icons.edit_outlined),
+              label: Text(l10n.addNote),
+            ),
+            TextButton.icon(
+              key: addRecordingKey,
+              onPressed: () =>
+                  AppRoutes.openRecording(context, day: view.entry.day),
+              icon: const Icon(Icons.mic_none),
+              label: Text(l10n.addRecording),
+            ),
+          ],
         ),
         DayPassagesSection(
           passages:
@@ -284,7 +298,7 @@ class _EntryBody extends ConsumerWidget {
 /// Eine Aufnahme: Player (falls Audio vorhanden), Impulsmarken des geführten
 /// Rückblicks und der Text (mit "Bearbeiten", Kennzeichen "bearbeitet" und
 /// "Original wiederherstellen", D29) oder der Hinweis auf den fehlenden Text.
-class _RecordingSection extends ConsumerWidget {
+class _RecordingSection extends ConsumerStatefulWidget {
   const _RecordingSection({
     required this.item,
     required this.view,
@@ -295,7 +309,22 @@ class _RecordingSection extends ConsumerWidget {
   final EntryView view;
   final Duration? initialPosition;
 
-  Future<void> _restore(BuildContext context, WidgetRef ref) async {
+  @override
+  ConsumerState<_RecordingSection> createState() => _RecordingSectionState();
+}
+
+class _RecordingSectionState extends ConsumerState<_RecordingSection> {
+  final PlayerLink _link = PlayerLink();
+
+  RecordingItem get item => widget.item;
+
+  @override
+  void dispose() {
+    _link.dispose();
+    super.dispose();
+  }
+
+  Future<void> _restore() async {
     final services = await ref.read(appServicesProvider.future);
     final restored = await services.transcriptEdit().restoreOriginal(
       item.recording.id,
@@ -304,7 +333,8 @@ class _RecordingSection extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
+    final initialPosition = widget.initialPosition;
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -324,7 +354,11 @@ class _RecordingSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (recording.state != RecordingState.audioDeleted) ...[
-          PlayerCard(recording: recording, initialPosition: initialPosition),
+          PlayerCard(
+            recording: recording,
+            initialPosition: initialPosition,
+            link: _link,
+          ),
           const SizedBox(height: 12),
         ],
         if (marks != null && marks.marks.isNotEmpty) ...[
@@ -388,10 +422,21 @@ class _RecordingSection extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
           ],
-          SelectableText(
-            text,
-            style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
-          ),
+          // Mit Audio und Absätzen: Tipp auf einen Absatz springt an seinen
+          // Anfang, der laufende Absatz ist hervorgehoben (D35); sonst
+          // markierbarer Fließtext.
+          if (recording.state != RecordingState.audioDeleted &&
+              transcript.segments.length > 1)
+            _SegmentedText(
+              recordingId: recording.id,
+              segments: transcript.segments,
+              link: _link,
+            )
+          else
+            SelectableText(
+              text,
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+            ),
           const SizedBox(height: 4),
           Wrap(
             spacing: 4,
@@ -405,7 +450,7 @@ class _RecordingSection extends ConsumerWidget {
               if (edited)
                 TextButton.icon(
                   key: transcriptRestoreKey(recording.id),
-                  onPressed: () => _restore(context, ref),
+                  onPressed: _restore,
                   icon: const Icon(Icons.history, size: 18),
                   label: Text(l10n.transcriptRestore),
                 ),
@@ -421,6 +466,78 @@ class _RecordingSection extends ConsumerWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Der Text als Absätze aus den Segmenten der Erkennung (D35): Tipp springt
+/// an den Anfang des Absatzes und spielt ab; der Absatz, in dem die
+/// Wiedergabe steht, ist leise hinterlegt. Der Screenreader hört je Absatz
+/// die Startzeit.
+class _SegmentedText extends StatelessWidget {
+  const _SegmentedText({
+    required this.recordingId,
+    required this.segments,
+    required this.link,
+  });
+
+  final String recordingId;
+  final List<TranscriptSegment> segments;
+  final PlayerLink link;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return ListenableBuilder(
+      listenable: Listenable.merge([link.position, link.playing]),
+      builder: (context, _) {
+        final current = link.playing.value
+            ? PlayerLink.segmentAt(segments, link.position.value)
+            : null;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < segments.length; i++)
+              if (segments[i].text.trim().isNotEmpty)
+                Semantics(
+                  button: true,
+                  label: l10n.transcriptSegmentSemantics(
+                    formatCounter(segments[i].start),
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      key: transcriptSegmentKey(recordingId, i),
+                      borderRadius: BorderRadius.circular(8),
+                      onTap: () => link.jumpTo(segments[i].start),
+                      child: AnimatedContainer(
+                        duration: Motion.quick,
+                        curve: Motion.easeOut,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: current == i
+                              ? scheme.surfaceContainerHighest
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          segments[i].text.trim(),
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+          ],
+        );
+      },
     );
   }
 }
@@ -677,10 +794,18 @@ class _InfoChip extends StatelessWidget {
 /// nur in den Speicher entschlüsselt (Web: Blob-URL, nativ später direkt aus
 /// den Chunks).
 class PlayerCard extends ConsumerStatefulWidget {
-  const PlayerCard({super.key, required this.recording, this.initialPosition});
+  const PlayerCard({
+    super.key,
+    required this.recording,
+    this.initialPosition,
+    this.link,
+  });
 
   final Recording recording;
   final Duration? initialPosition;
+
+  /// Verbindung zum Text (D35): Sprungwünsche und Position.
+  final PlayerLink? link;
 
   @override
   ConsumerState<PlayerCard> createState() => _PlayerCardState();
@@ -704,7 +829,17 @@ class _PlayerCardState extends ConsumerState<PlayerCard> {
   @override
   void initState() {
     super.initState();
+    widget.link?.seekRequest.addListener(_onSeekRequest);
     unawaited(_open());
+  }
+
+  Future<void> _onSeekRequest() async {
+    final target = widget.link?.seekRequest.value;
+    final player = _player;
+    if (target == null || player == null) return;
+    setState(() => _position = target);
+    await player.seek(target);
+    if (!_playing) await player.play();
   }
 
   Future<void> _open() async {
@@ -718,10 +853,14 @@ class _PlayerCardState extends ConsumerState<PlayerCard> {
       }
       _player = player;
       _positionSub = player.position.listen((p) {
-        if (mounted) setState(() => _position = p);
+        if (!mounted) return;
+        setState(() => _position = p);
+        widget.link?.position.value = p;
       });
       _playingSub = player.playing.listen((p) {
-        if (mounted) setState(() => _playing = p);
+        if (!mounted) return;
+        setState(() => _playing = p);
+        widget.link?.playing.value = p;
       });
       final start = widget.initialPosition;
       if (start != null && start > Duration.zero) {
@@ -736,6 +875,7 @@ class _PlayerCardState extends ConsumerState<PlayerCard> {
 
   @override
   void dispose() {
+    widget.link?.seekRequest.removeListener(_onSeekRequest);
     _positionSub?.cancel();
     _playingSub?.cancel();
     unawaited(_player?.dispose());
@@ -754,6 +894,7 @@ class _PlayerCardState extends ConsumerState<PlayerCard> {
 
   Future<void> _seek(Duration position) async {
     setState(() => _position = position);
+    widget.link?.position.value = position;
     await _player?.seek(position);
   }
 

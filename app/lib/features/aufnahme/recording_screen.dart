@@ -50,10 +50,13 @@ const Duration maxRecordingDuration = Duration(minutes: 5);
 /// "Geführter Rückblick", Hinweis "Kurz und knapp. Stopp speichert.";
 /// sonst identisch (Pegel, Pause, Verwerfen, Transkription im Hintergrund).
 class RecordingScreen extends ConsumerStatefulWidget {
-  const RecordingScreen({super.key, this.quick = false});
+  const RecordingScreen({super.key, this.quick = false, this.day});
 
   /// Sprachnotiz ohne Impulse statt Tagesaufnahme.
   final bool quick;
+
+  /// Kalendertag der Aufnahme (Ergänzen, D35); `null` = heute.
+  final LocalDay? day;
 
   @override
   ConsumerState<RecordingScreen> createState() => _RecordingScreenState();
@@ -128,7 +131,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
             transcribe: settings.transcriptionEnabled,
             dictionary: settings.personalDictionary,
           )
-          .start(locale: settings.language.tag);
+          .start(locale: settings.language.tag, day: widget.day);
       if (!mounted) {
         // Bildschirm schon weg (z. B. sofort abgebrochen): sauber aufräumen.
         await _discard(services, active);

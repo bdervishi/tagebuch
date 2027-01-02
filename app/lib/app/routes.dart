@@ -40,8 +40,12 @@ class EntryRouteArgs {
 /// Argumente der Aufnahme-Route: [quick] öffnet die Aufnahme im Schnellmodus
 /// "Sprachnotiz" (D22): ohne Impulse, sonst identisch.
 class RecordRouteArgs {
-  const RecordRouteArgs({this.quick = false});
+  const RecordRouteArgs({this.quick = false, this.day});
   final bool quick;
+
+  /// Kalendertag, dem die Aufnahme gehört (Ergänzen eines früheren Tags,
+  /// D35); `null` = heute.
+  final LocalDay? day;
 }
 
 /// Argumente der Schreiben-Route (D17): der Kalendertag und optional eine
@@ -127,9 +131,10 @@ abstract final class AppRoutes {
       case record:
         final args = settings.arguments;
         final quick = args is RecordRouteArgs && args.quick;
+        final day = args is RecordRouteArgs ? args.day : null;
         return SheetPageRoute<void>(
           settings: settings,
-          builder: (_) => RecordingScreen(quick: quick),
+          builder: (_) => RecordingScreen(quick: quick, day: day),
         );
       case entry:
         final args = switch (settings.arguments) {
@@ -314,10 +319,13 @@ abstract final class AppRoutes {
   static Future<void> openRecording(
     BuildContext context, {
     bool quick = false,
+    LocalDay? day,
   }) {
     return Navigator.of(context).pushNamed(
       record,
-      arguments: quick ? const RecordRouteArgs(quick: true) : null,
+      arguments: quick || day != null
+          ? RecordRouteArgs(quick: quick, day: day)
+          : null,
     );
   }
 

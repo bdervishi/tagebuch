@@ -430,6 +430,9 @@
   "wordCount": "{count, plural, =0{No words yet} =1{1 word} other{{count} words}}",
   "writtenAt": "Written at {time}",
   "addNote": "Add a note",
+  "addRecording": "Add a recording",
+  "transcriptSegmentSemantics": "Paragraph from {time}, tap to play",
+  "@transcriptSegmentSemantics": {"placeholders": {"time": {"type": "String"}}},
   "noteEdit": "Edit",
 
   "transcriptEdit": "Edit",
