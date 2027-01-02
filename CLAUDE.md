@@ -5,8 +5,8 @@ Lokales Sprach-Tagebuch für iOS und Android: täglich zu einer selbst gewählte
 ## Wo was steht
 
 - `docs/00-anforderungen.md` bis `docs/09-roadmap.md`: Konzept (Anforderungen, Markt, Produkt, Technik, Sicherheit, Transfer, Geschäftsmodell, Name, Roadmap). Sprache Deutsch.
-- `docs/entscheidungen.md`: verbindliche Entscheidungen D1 bis D28. Erst lesen, dann bauen. Abweichungen dort begründen, nicht still im Code.
-- `docs/13-ux-standard.md` und `docs/14-ux-audit.md`: verbindlicher UX-Standard (nach dem Trifti UX Standard 1.0 des Inhabers) und das Audit mit Fundregister. Vor jeder Oberflächenaufgabe beide lesen; neue Bildschirme gegen die Checkliste prüfen, Funde mit PASS/FAIL/NOT TESTED und Beleg eintragen. Dauerhafte Prüfungen: `app/test/contrast_test.dart` (Kontraste), `app/test/keyboard_test.dart` (Tastatur), `app/test/text_scale_test.dart` (200 % Text).
+- `docs/entscheidungen.md`: verbindliche Entscheidungen D1 bis D36. Erst lesen, dann bauen. Abweichungen dort begründen, nicht still im Code.
+- `docs/13-ux-standard.md` und `docs/14-ux-audit.md`: verbindlicher UX-Standard (nach dem Trifti UX Standard 1.0 des Inhabers) und das Audit mit Fundregister. Vor jeder Oberflächenaufgabe beide lesen; neue Bildschirme gegen die Checkliste prüfen, Funde mit PASS/FAIL/NOT TESTED und Beleg eintragen. Dauerhafte Prüfungen: `app/test/contrast_test.dart` (Kontraste), `app/test/keyboard_test.dart` und `app/test/keyboard_screens_test.dart` (Tastatur), `app/test/text_scale_test.dart` (200 % Text).
 - `docs/12-gestaltung.md`: Gestaltung und Bewegung (Tokens in `app/lib/app/motion.dart`, Bausteine `Pressable`, `Reveal`, `SurfaceCard` in `app/lib/widgets/`). Vor jeder neuen Animation oder Karte die Prüfliste dort durchgehen; keine eigenen Dauern oder Kurven im Code.
 - `docs/recherche/`: Rechercheberichte und Faktenprüfung (`verifikation.json`).
 - `docs/ressourcen.md`: kostenlose Dienste aus free-for.dev und wo wir sie einsetzen (CI, iOS-Builds ohne Mac, Übersetzung, Website, Support-Mail) und wo bewusst nicht (Crash-Reporter, Analytics). Vor dem Anbinden eines Dienstes dort nachsehen und eintragen.
